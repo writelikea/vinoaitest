@@ -1,33 +1,15 @@
-# Read index.html (or start from index_14.html if index.html is missing) and apply clean improvements:
-# 1. Generated sites have NO built-in AI widget/bot (all generated sites & pro card are clean/static)
-# 2. Works cleanly in regular Vino chat & quick site builder with an optional gentle signup note ("אם תרצו — אפשר להירשם לחשבון בצד")
-# 3. Cleaner, more organized & crisp studio design (refined slate-navy + royal blue/teal accents, clean spacing)
-
-import os
-
-src_path = "index.html" if os.path.exists("index.html") else "index_14.html"
-with open(src_path, "r", encoding="utf-8") as f:
-    src = f.read()
-
-old_root = """:root {
-  --bg: #111318;
-  --sb: #0c0e12;
-  --card: #181b22;
-  --card2: #20242e;
-  --border: #2e3442;
-  --ink: #f1f3f7;
-  --mute: #9ea5b8;
-  --accent: #e56336;
-  --accent-soft: rgba(229, 99, 54, 0.14);
-  --pro: #26b7ce;
-  --pro-soft: rgba(38, 183, 206, 0.14);
-  --ok: #34c759;
-  --warn: #f5a623;
-  --err: #ff453a;
-  --fs: 15px;
-}"""
-
-new_root = """:root {
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vino Studio — Vino | Vino code | Vino code pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<style>
+:root {
   --bg: #0f131a;
   --sb: #0a0d12;
   --card: #161b24;
@@ -43,165 +25,62 @@ new_root = """:root {
   --warn: #f59e0b;
   --err: #ef4444;
   --fs: 15px;
-}"""
-if old_root in src:
-    src = src.replace(old_root, new_root, 1)
+}
 
-old_build = """function buildSiteHtml(title){
-  const safeTitle = escapeHtml(title);
-  return `<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${safeTitle}</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#111318;color:#f1f3f7;line-height:1.6}
-header{padding:18px 28px;border-bottom:1px solid #2e3442;display:flex;justify-content:space-between;align-items:center}
-.hero{max-width:780px;margin:48px auto;padding:0 24px;text-align:center;display:grid;gap:16px}
-.hero h1{font-size:2.1rem;color:#f1f3f7}
-.btn{background:#e56336;color:#111318;border:0;padding:11px 22px;border-radius:8px;font-weight:700;cursor:pointer;justify-self:center}
-</style>
-</head>
-<body>
-  <header><strong>${safeTitle}</strong><span>Vino Studio</span></header>
-  <section class="hero">
-    <h1>${safeTitle}</h1>
-    <p>אתר מלא שנבנה ב-Vino Studio.</p>
-    <button class="btn" onclick="document.getElementById('out').textContent='האתר פעיל!'">לחץ כאן</button>
-    <p id="out"></p>
-  </section>
-</body>
-</html>`;
-}"""
+[data-contrast="high"] {
+  --bg: #000000;
+  --sb: #000000;
+  --card: #0b0b0b;
+  --card2: #171717;
+  --border: #ffffff;
+  --ink: #ffffff;
+  --mute: #e8e8e8;
+}
 
-new_build = """function buildSiteHtml(title){
-  const safeTitle = escapeHtml(title);
-  return `<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${safeTitle}</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:"Heebo",system-ui,sans-serif}
-body{background:#0f131a;color:#f3f6fb;line-height:1.65}
-header{padding:18px 28px;border-bottom:1px solid #2a3342;display:flex;justify-content:space-between;align-items:center;background:#0a0d12}
-.hero{max-width:780px;margin:52px auto;padding:36px 28px;text-align:center;display:grid;gap:16px;background:#161b24;border:1px solid #2a3342;border-radius:14px}
-.hero h1{font-size:2rem;color:#f3f6fb;font-weight:800}
-.hero p{color:#9ba6ba}
-.btn{background:#3b82f6;color:#ffffff;border:0;padding:11px 24px;border-radius:8px;font-weight:700;cursor:pointer;justify-self:center}
-.btn:hover{filter:brightness(1.08)}
-</style>
-</head>
-<body>
-  <header><strong>${safeTitle}</strong><span style="color:#9ba6ba;font-size:.85rem">נבנה ב-Vino Studio</span></header>
-  <section class="hero">
-    <h1>${safeTitle}</h1>
-    <p>אתר נקי ומסודר ללא AI מובנה בתוך הדף.</p>
-    <button class="btn" id="siteActionBtn">בדיקת פעולה</button>
-    <p id="out" style="color:#22c55e;font-weight:600"></p>
-  </section>
-  <script>
-    document.getElementById('siteActionBtn').addEventListener('click', function(){
-      document.getElementById('out').textContent = 'האתר מוכן ופועל בצורה חלקה.';
-    });
-  <\/script>
-</body>
-</html>`;
-}"""
-if old_build in src:
-    src = src.replace(old_build, new_build, 1)
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-old_send = """  const wantsSite = /בנה\\s*אתר|צור\\s*אתר|אתר\\s*חדש|build\\s*site|create\\s*website/i.test(t);
-  if(wantsSite){
-    const html = buildSiteHtml(t.replace(/בנה\\s*לי\\s*אתר|בנה\\s*אתר|צור\\s*אתר/gi, "").trim() || "האתר שלי");
-    S.files["index.html"] = html;
-    save();
-    c.messages.push({ who: "Vino", text: "בניתי את האתר ושמרתי אותו ב-index.html." });
-    save(); renderMsgs();
-    return;
-  }"""
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Heebo", system-ui, -apple-system, sans-serif;
+  font-size: var(--fs);
+  overflow: hidden;
+  pointer-events: auto;
+}
 
-new_send = """  const wantsSite = /בנה\\s*אתר|צור\\s*אתר|אתר\\s*חדש|build\\s*site|create\\s*website/i.test(t);
-  if(wantsSite){
-    const cleanTitle = t.replace(/בנה\\s*לי\\s*אתר|בנה\\s*אתר|צור\\s*אתר/gi, "").trim() || "האתר שלי";
-    const html = buildSiteHtml(cleanTitle);
-    S.files["index.html"] = html;
-    save();
-    const signupNote = S.currentUserEmail ? "" : " אם תרצו לשמור פרויקטים ושיחות בצורה מסודרת, אפשר להירשם לחשבון דרך התפריט בצד.";
-    c.messages.push({ who: "Vino", text: `בניתי את האתר "${cleanTitle}" ושמרתי אותו ב-index.html (ללא AI מובנה בתוך האתר).${signupNote}` });
-    save(); renderMsgs();
-    return;
-  }"""
-if old_send in src:
-    src = src.replace(old_send, new_send, 1)
+button, input, textarea, select, a, [role="button"], [role="tab"] {
+  font: inherit;
+  color: inherit;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  user-select: auto;
+}
 
-old_quick = """$("vinoQuickSiteBtn").onclick = () => {
-  const name = prompt("איזה אתר לבנות ב-Vino?");
-  if(!name) return;
-  S.files["index.html"] = buildSiteHtml(name.trim());
-  save();
-  alert("האתר נבנה ונשמר ב-index.html.");
-};"""
+[hidden] {
+  display: none !important;
+  pointer-events: none !important;
+}
 
-new_quick = """$("vinoQuickSiteBtn").onclick = () => {
-  const name = prompt("איזה אתר לבנות ב-Vino?");
-  if(!name) return;
-  S.files["index.html"] = buildSiteHtml(name.trim());
-  save();
-  const note = S.currentUserEmail ? "" : "\\nאם תרצו — אפשר להירשם לחשבון בצד לשמירת הנתונים.";
-  alert("האתר נבנה ונשמר ב-index.html (ללא AI מובנה בתוך האתר)." + note);
-};"""
-if old_quick in src:
-    src = src.replace(old_quick, new_quick, 1)
+:focus-visible {
+  outline: 2px solid var(--pro);
+  outline-offset: 2px;
+}
 
-old_bot_btn = """          <button type="button" class="skill-btn" id="aiBotWidgetBtn">
-            <strong>הטמעת צ'אט-בוט באתר</strong>
-            <span>ווידג'ט שאלות ותשובות חי באתר המיוצא</span>
-          </button>"""
-
-new_bot_btn = """          <button type="button" class="skill-btn" id="aiBotWidgetBtn">
-            <strong>הטמעת תיבת מידע קבועה באתר</strong>
-            <span>כרטיס מידע ושעות פעילות באתר (ללא AI מובנה)</span>
-          </button>"""
-if old_bot_btn in src:
-    src = src.replace(old_bot_btn, new_bot_btn, 1)
-
-old_bot_fn = """$("aiBotWidgetBtn").onclick = () => {
-  if(!requirePro()) return;
-  const botHtml = `
-  <div style="position:fixed;bottom:18px;left:18px;background:#181b22;color:#f1f3f7;border:1px solid #2e3442;border-radius:12px;padding:12px;width:245px;z-index:99">
-    <strong>עוזר האתר</strong>
-    <div id="botAns" style="font-size:.82rem;margin:8px 0;color:#9ea5b8">שאל אותי על האתר</div>
-    <button onclick="document.getElementById('botAns').textContent='השירות פעיל 24/7!'" style="background:#26b7ce;color:#090c10;border:0;padding:5px 10px;border-radius:7px;font-weight:700;cursor:pointer">שאל שאלה</button>
-  </div>`;
-  S.files["index.html"] = S.files["index.html"].replace("</body>", botHtml + "\\n</body>");
-  save(); renderFiles(); renderPreview(); logTerm("Added site chatbot widget.");
-};"""
-
-new_bot_fn = """$("aiBotWidgetBtn").onclick = () => {
-  if(!requirePro()) return;
-  const widgetHtml = `
-  <div style="position:fixed;bottom:18px;left:18px;background:#161b24;color:#f3f6fb;border:1px solid #2a3342;border-radius:12px;padding:14px;width:255px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.35)">
-    <strong style="display:block;font-size:.9rem">מרכז מידע מהיר</strong>
-    <div id="botAns" style="font-size:.82rem;margin:8px 0;color:#9ba6ba">מענה קבוע לשאלות נפוצות.</div>
-    <button onclick="document.getElementById('botAns').textContent='שעות פעילות: א׳–ה׳, 09:00–18:00.';" style="background:#14b8a6;color:#081014;border:0;padding:6px 12px;border-radius:7px;font-weight:700;cursor:pointer">הצג שעות פעילות</button>
-  </div>`;
-  S.files["index.html"] = S.files["index.html"].replace("</body>", widgetHtml + "\\n</body>");
-  save(); renderFiles(); renderPreview(); logTerm("Added static quick-info card (no embedded AI).");
-};"""
-if old_bot_fn in src:
-    src = src.replace(old_bot_fn, new_bot_fn, 1)
-
-old_apply = """  const html = (ans && ans.includes("<")) ? ans.replace(/^```[a-zA-Z]*\\n?/, "").replace(/\\n?```$/, "").trim() : buildSiteHtml(cmd.slice(0, 40));"""
-new_apply = """  const rawHtml = (ans && ans.includes("<")) ? ans.replace(/^```[a-zA-Z]*\\n?/, "").replace(/\\n?```$/, "").trim() : buildSiteHtml(cmd.slice(0, 40));
-  const html = rawHtml.replace(/<script[^>]*pollinations[^>]*>[\\s\\S]*?<\\/script>/gi, "");"""
-if old_apply in src:
-    src = src.replace(old_apply, new_apply, 1)
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(src)
-
-print("Generated index.html successfully from", src_path)
+.skip-link {
+  position: fixed;
+  top: -60px;
+  right: 12px;
+  background: var(--accent);
+  color: #111318;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  z-index: 9999;
+}
+.skip

@@ -7,23 +7,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
 <style>
 :root{
-  --bg:#0d0e12;
-  --sb:#090a0d;
-  --card:#14161d;
-  --card2:#1c1f29;
-  --border:#282c3a;
-  --ink:#f1f2f6;
-  --mute:#989eb3;
-  --accent:#ff7849;
-  --accent2:#7c5cff;
-  --pro:#00d4ff;
-  --ok:#22c55e;
-  --warn:#f59e0b;
-  --err:#ef4444;
+  --bg:#0e1015;
+  --sb:#0a0b0f;
+  --card:#151820;
+  --card2:#1c202b;
+  --border:#292e3d;
+  --ink:#eef0f5;
+  --mute:#9ba1b5;
+  --accent:#e86a3e;
+  --accent2:#6d5dfc;
+  --pro:#22b8cf;
+  --ok:#2fb344;
+  --warn:#f59f00;
+  --err:#e03131;
   --fs:15px;
 }
 [data-contrast="high"]{
@@ -71,7 +70,7 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
   top: -60px;
   right: 12px;
   background: var(--accent);
-  color: #000;
+  color: #0e1015;
   padding: 8px 14px;
   border-radius: 8px;
   font-weight: 700;
@@ -92,7 +91,7 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
 
 /* Sidebar */
 .sb {
-  width: 278px;
+  width: 276px;
   background: var(--sb);
   border-left: 1px solid var(--border);
   display: flex;
@@ -116,16 +115,17 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
 }
 .logo {
   font-weight: 800;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   display: flex;
   align-items: center;
   gap: 8px;
+  letter-spacing: -0.01em;
 }
 .mark {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 3px;
-  background: linear-gradient(135deg, var(--accent), var(--pro));
+  background: var(--accent);
 }
 .tier-pill {
   font-size: .7rem;
@@ -143,36 +143,39 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
 .btn {
   background: var(--card2);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 7px 12px;
   cursor: pointer;
   font-size: .83rem;
+  transition: border-color .15s, background .15s;
 }
-.btn:hover { border-color: var(--accent); }
+.btn:hover { border-color: var(--accent); background: #232836; }
 .btn-p {
-  background: linear-gradient(135deg, var(--accent), #ff5e3a);
-  color: #0d0e12;
+  background: var(--accent);
+  color: #0e1015;
   border: 0;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 7px 14px;
   cursor: pointer;
   font-weight: 700;
   font-size: .83rem;
 }
+.btn-p:hover { filter: brightness(1.06); }
 .btn-pro {
-  background: linear-gradient(135deg, var(--pro), var(--accent2));
-  color: #07080b;
+  background: var(--pro);
+  color: #080a0e;
   border: 0;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 7px 14px;
   cursor: pointer;
   font-weight: 800;
   font-size: .83rem;
 }
+.btn-pro:hover { filter: brightness(1.06); }
 .btn-danger {
-  background: rgba(239, 68, 68, .12);
-  border: 1px solid rgba(239, 68, 68, .4);
-  color: #fca5a5;
+  background: rgba(224, 49, 49, .12);
+  border: 1px solid rgba(224, 49, 49, .35);
+  color: #ffa8a8;
   border-radius: 8px;
   padding: 5px 10px;
   cursor: pointer;
@@ -181,22 +184,21 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
 
 .sb-tabs { display: flex; padding: 8px 10px 0; gap: 6px; }
 .sb-tab { flex: 1; background: transparent; border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; font-size: .78rem; cursor: pointer; color: var(--mute); }
-.sb-tab.active { background: var(--card2); color: var(--ink); border-color: var(--accent); }
+.sb-tab.active { background: var(--card2); color: var(--ink); border-color: var(--accent); font-weight: 600; }
 
 .chats { flex: 1; overflow-y: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
-.chat-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 9px; border-radius: 8px; cursor: pointer; color: var(--mute); font-size: .85rem; }
+.chat-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 9px; border-radius: 8px; cursor: pointer; color: var(--mute); font-size: .84rem; }
 .chat-row:hover, .chat-row.active { background: var(--card2); color: var(--ink); }
 .chat-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .del-mini { background: transparent; border: 0; color: var(--mute); cursor: pointer; padding: 2px 6px; border-radius: 5px; font-size: .8rem; }
-.del-mini:hover { color: var(--err); background: rgba(239, 68, 68, .15); }
+.del-mini:hover { color: var(--err); background: rgba(224, 49, 49, .15); }
 
 .sb-foot { padding: 11px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
-.g-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: .78rem; display: flex; flex-direction: column; gap: 4px; }
-.g-row { display: flex; align-items: center; gap: 8px; }
-.g-avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--accent2); display: grid; place-items: center; font-weight: 700; font-size: .78rem; color: #fff; overflow: hidden; flex-shrink: 0; }
-.g-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.g-on { color: var(--ok); font-weight: 700; }
-.g-off { color: var(--warn); font-weight: 700; }
+.acc-card { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; font-size: .78rem; display: flex; flex-direction: column; gap: 4px; }
+.acc-row { display: flex; align-items: center; gap: 8px; }
+.acc-avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--card2); border: 1px solid var(--border); display: grid; place-items: center; font-weight: 700; font-size: .76rem; color: var(--ink); flex-shrink: 0; }
+.acc-on { color: var(--ok); font-weight: 700; }
+.acc-off { color: var(--warn); font-weight: 700; }
 
 /* Main */
 .main {
@@ -226,7 +228,7 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
   display: flex;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 9px;
   padding: 3px;
   gap: 4px;
   flex-wrap: wrap;
@@ -244,19 +246,19 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
   align-items: center;
   gap: 6px;
 }
-.mode-btn.active { background: var(--accent); color: #0d0e12; }
-.mode-btn.pro-tab.active { background: linear-gradient(135deg, var(--pro), var(--accent2)); color: #05070b; }
+.mode-btn.active { background: var(--accent); color: #0e1015; }
+.mode-btn.pro-tab.active { background: var(--pro); color: #080a0e; }
 .price-tag {
-  font-size: .7rem;
+  font-size: .69rem;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .09);
   color: var(--ink);
   font-weight: 700;
 }
 .mode-btn.active .price-tag {
-  background: rgba(0, 0, 0, .25);
-  color: #0d0e12;
+  background: rgba(0, 0, 0, .2);
+  color: #0e1015;
 }
 
 /* Chat View */
@@ -264,30 +266,30 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
 .msgs { flex: 1; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
 .msg { max-width: 780px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
 .who { font-size: .76rem; color: var(--mute); font-weight: 700; }
-.body { line-height: 1.68; font-size: .95rem; white-space: pre-wrap; background: var(--card); border: 1px solid var(--border); padding: 12px 15px; border-radius: 13px; }
-.msg.user .body { background: var(--card2); border-color: rgba(255, 120, 73, .35); align-self: flex-start; max-width: 88%; }
+.body { line-height: 1.68; font-size: .95rem; white-space: pre-wrap; background: var(--card); border: 1px solid var(--border); padding: 12px 15px; border-radius: 12px; }
+.msg.user .body { background: var(--card2); border-color: var(--border); align-self: flex-start; max-width: 88%; }
 .att-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .att-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--sb); border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; font-size: .78rem; }
 .att-chip img { width: 34px; height: 34px; object-fit: cover; border-radius: 5px; }
 
 .in-wrap { border-top: 1px solid var(--border); padding: 12px 16px; background: var(--sb); }
-.in-box { max-width: 780px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.in-box { max-width: 780px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 .in-box textarea { width: 100%; background: transparent; border: 0; resize: none; outline: none; min-height: 42px; max-height: 160px; font-size: .95rem; }
 .in-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 /* Builder (Vino code & Vino code pro) */
 .code-view { flex: 1; display: flex; min-height: 0; overflow: hidden; }
-.files-pane { width: 274px; background: var(--card); border-left: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto; }
+.files-pane { width: 276px; background: var(--card); border-left: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto; }
 .pane-h { padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: .8rem; font-weight: 700; color: var(--mute); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.file-list { max-height: 140px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+.file-list { max-height: 130px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
 .file-row { padding: 6px 8px; border-radius: 6px; cursor: pointer; font-family: "JetBrains Mono", monospace; font-size: .78rem; color: var(--mute); display: flex; justify-content: space-between; align-items: center; }
 .file-row:hover, .file-row.active { background: var(--card2); color: var(--ink); }
 
 .skills-dock { border-top: 1px solid var(--border); padding: 10px; display: flex; flex-direction: column; gap: 6px; background: var(--sb); flex: 1; }
-.dock-title { font-size: .78rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
+.dock-title { font-size: .77rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
 .dock-title.code-t { color: var(--accent); }
 .dock-title.pro-t { color: var(--pro); }
-.skill-btn { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; cursor: pointer; text-align: right; display: flex; flex-direction: column; gap: 2px; }
+.skill-btn { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; cursor: pointer; text-align: right; display: flex; flex-direction: column; gap: 2px; }
 .skill-btn:hover { border-color: var(--pro); }
 .skill-btn.code-skill:hover { border-color: var(--accent); }
 .skill-btn strong { font-size: .8rem; color: var(--ink); }
@@ -295,13 +297,19 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
 
 .editor-pane { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .tool-strip { padding: 6px 10px; background: var(--sb); border-bottom: 1px solid var(--border); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.code-ta { flex: 1; width: 100%; background: var(--bg); border: 0; padding: 14px; resize: none; outline: none; font-family: "JetBrains Mono", monospace; font-size: .86rem; line-height: 1.6; direction: ltr; text-align: left; }
-.term-box { height: 165px; border-top: 1px solid var(--border); background: var(--sb); display: flex; flex-direction: column; }
-.term-out { flex: 1; overflow-y: auto; padding: 8px 12px; font-family: "JetBrains Mono", monospace; font-size: .79rem; line-height: 1.5; white-space: pre-wrap; direction: ltr; text-align: left; color: var(--mute); }
-.term-in { display: flex; border-top: 1px solid var(--border); background: var(--card); gap: 6px; padding: 4px 8px; }
-.term-in input { flex: 1; background: transparent; border: 0; padding: 6px 4px; outline: none; font-family: "JetBrains Mono", monospace; font-size: .82rem; direction: ltr; text-align: left; }
+.code-ta { flex: 1; width: 100%; background: var(--bg); border: 0; padding: 14px; resize: none; outline: none; font-family: "JetBrains Mono", monospace; font-size: .85rem; line-height: 1.6; direction: ltr; text-align: left; }
 
-.preview-pane { width: 42%; border-right: 1px solid var(--border); background: #fff; display: flex; flex-direction: column; flex-shrink: 0; }
+.code-ai-bar { border-top: 1px solid var(--border); background: var(--card); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.code-ai-out { max-height: 110px; overflow-y: auto; font-size: .8rem; color: var(--ink); background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; white-space: pre-wrap; }
+.code-ai-row { display: flex; gap: 6px; align-items: center; }
+.code-ai-row input { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 6px 9px; font-size: .82rem; outline: none; }
+
+.term-box { height: 130px; border-top: 1px solid var(--border); background: var(--sb); display: flex; flex-direction: column; }
+.term-out { flex: 1; overflow-y: auto; padding: 7px 12px; font-family: "JetBrains Mono", monospace; font-size: .78rem; line-height: 1.45; white-space: pre-wrap; direction: ltr; text-align: left; color: var(--mute); }
+.term-in { display: flex; border-top: 1px solid var(--border); background: var(--card); gap: 6px; padding: 4px 8px; }
+.term-in input { flex: 1; background: transparent; border: 0; padding: 5px 4px; outline: none; font-family: "JetBrains Mono", monospace; font-size: .8rem; direction: ltr; text-align: left; }
+
+.preview-pane { width: 40%; border-right: 1px solid var(--border); background: #fff; display: flex; flex-direction: column; flex-shrink: 0; }
 .preview-bar { height: 38px; background: var(--card); border-bottom: 1px solid var(--border); padding: 0 10px; display: flex; align-items: center; justify-content: space-between; font-size: .79rem; color: var(--mute); gap: 6px; }
 .preview-pane iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 
@@ -314,7 +322,7 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
 .modal-bg {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, .84);
+  background: rgba(0, 0, 0, .82);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -326,7 +334,7 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
   background: var(--card);
   color: var(--ink);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 18px;
   width: min(95vw, 720px);
   max-height: 90vh;
@@ -346,10 +354,13 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
 .sql-table th, .sql-table td { border: 1px solid var(--border); padding: 6px 8px; }
 .sql-table th { background: var(--sb); color: var(--pro); }
 
+.song-section { background: var(--sb); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.song-sec-title { font-size: .82rem; font-weight: 700; color: var(--pro); }
+
 .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
-.plan-card { background: var(--sb); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.plan-card { background: var(--sb); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
 .plan-card.featured { border-color: var(--pro); }
-.plan-price { font-size: 1.25rem; font-weight: 800; }
+.plan-price { font-size: 1.22rem; font-weight: 800; }
 .plan-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: .8rem; color: var(--mute); }
 .plan-list li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
 
@@ -397,18 +408,18 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
     </div>
 
     <div class="sb-foot">
-      <div class="g-card">
-        <div class="g-row">
-          <div class="g-avatar" id="gAvatar">G</div>
+      <div class="acc-card">
+        <div class="acc-row">
+          <div class="acc-avatar" id="accAvatar">@</div>
           <div style="min-width:0;flex:1">
-            <div id="gBadge" class="g-off">Google: לא מחובר</div>
-            <div id="gInfo" class="hint" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">התחבר עם משתמש Google אמיתי</div>
+            <div id="accBadge" class="acc-off">חשבון: לא מחובר</div>
+            <div id="accInfo" class="hint" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">כניסה והרשמה עם אימייל וסיסמא</div>
           </div>
         </div>
       </div>
-      <button type="button" class="btn" id="openGoogleBtn">התחברות עם Google</button>
-      <button type="button" class="btn" id="logoutGoogleBtn" hidden>התנתק מ-Google</button>
-      <button type="button" class="btn" id="openAdminBtn">🔐 פאנל ניהול (אימייל וסיסמא)</button>
+      <button type="button" class="btn" id="openAccountBtn">כניסה / הרשמה (אימייל וסיסמא)</button>
+      <button type="button" class="btn" id="logoutAccountBtn" hidden>התנתק מהחשבון</button>
+      <button type="button" class="btn" id="openAdminBtn">פאנל ניהול בעלים</button>
     </div>
   </aside>
 
@@ -419,13 +430,13 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
         <button type="button" class="btn" id="menuBtn" aria-label="פתח תפריט">☰</button>
         <div class="mode-switch" role="tablist" aria-label="בחירת מוצר">
           <button type="button" class="mode-btn active" id="mChat">Vino <span class="price-tag">חינם + אתרים</span></button>
-          <button type="button" class="mode-btn" id="mCode">Vino code <span class="price-tag" id="codePriceTag">7 ימים חינם / ₪9</span></button>
-          <button type="button" class="mode-btn pro-tab" id="mPro">Vino code pro <span class="price-tag" id="proPriceTag">₪19 בתשלום</span></button>
+          <button type="button" class="mode-btn" id="mCode">Vino code <span class="price-tag" id="codePriceTag">ניסיון 7 ימים / ₪9</span></button>
+          <button type="button" class="mode-btn pro-tab" id="mPro">Vino code pro <span class="price-tag" id="proPriceTag">₪19 (בתשלום)</span></button>
         </div>
       </div>
 
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn" id="a11yBtn" aria-label="תפריט נגישות">♿ נגישות</button>
+        <button type="button" class="btn" id="a11yBtn" aria-label="תפריט נגישות">נגישות</button>
         <span style="font-size:.78rem;color:var(--mute)" id="statusLbl">מוכן</span>
       </div>
     </header>
@@ -436,12 +447,12 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
       <div class="in-wrap">
         <div class="in-box">
           <div class="att-strip" id="pendingAtts" hidden></div>
-          <textarea id="promptIn" rows="1" placeholder="שאל את Vino, בקש לבנות אתר, צרף תמונות/קבצים..."></textarea>
+          <textarea id="promptIn" rows="1" placeholder="שאל את Vino, בקש לבנות אתר, צרף תמונות או קבצים..."></textarea>
           <div class="in-foot">
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
               <input type="file" id="chatFileIn" multiple accept="image/*,video/*,audio/*,.txt,.md,.json,.csv,.html,.css,.js,.sql,.py" hidden>
-              <button type="button" class="btn" id="attachChatBtn">📎 צרף תמונה / קובץ</button>
-              <button type="button" class="btn" id="vinoQuickSiteBtn">🌐 בנה אתר ב-Vino</button>
+              <button type="button" class="btn" id="attachChatBtn">צרף תמונה / קובץ</button>
+              <button type="button" class="btn" id="vinoQuickSiteBtn">בנה אתר ב-Vino</button>
             </div>
             <button type="button" class="btn-p" id="sendBtn">שלח</button>
           </div>
@@ -464,44 +475,44 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
 
         <!-- Vino code + Vino code pro Skills Dock -->
         <div class="skills-dock">
-          <div class="dock-title code-t"><span>🛠️ פיצ'רים של Vino code</span></div>
+          <div class="dock-title code-t"><span>פיצ'רים של Vino code</span></div>
           <button type="button" class="skill-btn code-skill" id="build3dBtn">
-            <strong>🧊 מחולל אתרי 3D אינטראקטיביים</strong>
-            <span>יוצר סצנת Three.js תלת-ממדית מלאה באתר</span>
+            <strong>מחולל אתרי 3D אינטראקטיביים</strong>
+            <span>יוצר סצנת Three.js תלת-ממדית באתר</span>
           </button>
           <button type="button" class="skill-btn code-skill" id="seoCardBtn">
-            <strong>🔍 אופטימיזציה SEO ושיתוף חברתי</strong>
-            <span>מוסיף אוטומטית תגיות OpenGraph, מטא ו-SEO לאתר</span>
+            <strong>אופטימיזציה SEO ושיתוף חברתי</strong>
+            <span>מוסיף תגיות OpenGraph, מטא ו-SEO</span>
           </button>
           <button type="button" class="skill-btn code-skill" id="uiThemeBtn">
-            <strong>🎨 מחליף ערכות עיצוב לאתר</strong>
+            <strong>מחליף ערכות עיצוב לאתר</strong>
             <span>מעצב מחדש את האתר בלחיצה אחת</span>
           </button>
 
-          <div class="dock-title pro-t"><span>⚡ סקילים של Vino code pro</span></div>
+          <div class="dock-title pro-t"><span>סקילים של Vino code pro</span></div>
           <button type="button" class="skill-btn" id="openSqlSkillBtn">
-            <strong>🗄️ הרצת SQL אמיתי + AI</strong>
-            <span>מריץ שאילתות SQL חיות על מסד נתונים אמיתי</span>
+            <strong>הרצת SQL אמיתי + AI</strong>
+            <span>מריץ שאילתות SQL חיות על מסד נתונים</span>
           </button>
           <button type="button" class="skill-btn" id="openSongSkillBtn">
-            <strong>🎵 יוצר שירים ומנגינות</strong>
-            <span>מילים + סגנון שיר והשמעה למאזינים (Pro)</span>
+            <strong>יוצר שירים ומנגינות</strong>
+            <span>מילים, סגנון, קצב והשמעה למאזינים</span>
           </button>
           <button type="button" class="skill-btn" id="openTtsSkillBtn">
-            <strong>🎙️ מקריא טקסט וקולות (TTS)</strong>
-            <span>בחירת קול והקראת מילים (Pro)</span>
+            <strong>מקריא טקסט וקולות (TTS)</strong>
+            <span>בחירת קול דיבור והקראת מילים</span>
           </button>
           <button type="button" class="skill-btn" id="openVideoSkillBtn">
-            <strong>🎬 עורך סרטונים חכם לפי הוראות</strong>
-            <span>הוראות מדויקות כגון כתוביות אדומות (Pro)</span>
+            <strong>עורך סרטונים לפי הוראות</strong>
+            <span>הוראות מדויקות כגון כתוביות אדומות</span>
           </button>
           <button type="button" class="skill-btn" id="aiBotWidgetBtn">
-            <strong>🤖 הטמעת צ'אט-בוט חכם באתר</strong>
-            <span>מוסיף ווידג'ט שאלות ותשובות חי באתר שבנית (Pro)</span>
+            <strong>הטמעת צ'אט-בוט באתר</strong>
+            <span>מוסיף ווידג'ט שאלות ותשובות חי</span>
           </button>
           <button type="button" class="skill-btn" id="analyticsWidgetBtn">
-            <strong>📊 לוח מדדי ביצועים ואירועים לאתר</strong>
-            <span>מזריק מעקב קליקים וזמן שהייה לאתר (Pro)</span>
+            <strong>לוח מדדי ביצועים ואירועים</strong>
+            <span>מעקב קליקים וזמן שהייה באתר</span>
           </button>
         </div>
       </div>
@@ -509,16 +520,27 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
       <div class="editor-pane">
         <div class="tool-strip">
           <span id="curFileLbl" style="font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;direction:ltr">index.html</span>
-          <button type="button" class="btn" id="runCodeBtn" style="padding:3px 9px;font-size:.76rem">▶ בנה והרץ</button>
-          <button type="button" class="btn" id="importGithubBtn" style="padding:3px 9px;font-size:.76rem">🔗 ייבוא מ-GitHub</button>
-          <button type="button" class="btn-p" id="dlHtmlBtn" style="padding:3px 10px;font-size:.76rem">⬇ הורד אתר (HTML)</button>
+          <button type="button" class="btn" id="runCodeBtn" style="padding:3px 9px;font-size:.76rem">בנה והרץ</button>
+          <button type="button" class="btn" id="importGithubBtn" style="padding:3px 9px;font-size:.76rem">ייבוא מ-GitHub</button>
+          <button type="button" class="btn-p" id="dlHtmlBtn" style="padding:3px 10px;font-size:.76rem">הורד אתר (HTML)</button>
         </div>
         <textarea class="code-ta" id="codeEditor" spellcheck="false" aria-label="עורך קוד"></textarea>
+
+        <!-- Regular AI Assistant inside Vino code & Vino code pro -->
+        <div class="code-ai-bar">
+          <div class="code-ai-out" id="codeAiOut">עוזר AI רגיל מוכן כאן בתוך העורך — שאל שאלה, בקש הסבר, או הנחה שינוי קוד.</div>
+          <div class="code-ai-row">
+            <input type="text" id="codeAiIn" placeholder="צ'אט AI רגיל (למשל: הסבר לי איך עובד הקוד או עזור לי בניסוח)...">
+            <button type="button" class="btn" id="codeAiAskBtn" style="padding:5px 11px;font-size:.78rem">שאל AI</button>
+            <button type="button" class="btn-p" id="codeAiApplyBtn" style="padding:5px 11px;font-size:.78rem">בנה/עדכן קוד</button>
+          </div>
+        </div>
+
         <div class="term-box">
-          <div class="term-out" id="termOut">Vino code & Pro workspace ready. Build websites in Vino, Vino code, or Vino code pro.</div>
+          <div class="term-out" id="termOut">Vino code & Pro workspace ready.</div>
           <div class="term-in">
-            <input type="text" id="termIn" placeholder="תאר איזה אתר לבנות או איזה שינוי לעשות בקוד...">
-            <button type="button" class="btn-p" id="termSendBtn" style="padding:4px 12px;font-size:.78rem">בנה אתר</button>
+            <input type="text" id="termIn" placeholder="פקודה או תיאור אתר לעדכון הקובץ...">
+            <button type="button" class="btn" id="termSendBtn" style="padding:4px 11px;font-size:.77rem">הרץ</button>
           </div>
         </div>
       </div>
@@ -548,35 +570,54 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
   </main>
 </div>
 
+<!-- User Account Modal (Email + Password ONLY) -->
+<div class="modal-bg" id="accountModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+    <div class="dlg-h">
+      <strong id="accTitle">כניסה והרשמה לחשבון (אימייל וסיסמא)</strong>
+      <button type="button" class="btn" data-close="accountModal">✕</button>
+    </div>
+    <p class="hint">התחבר או צור חשבון באמצעות אימייל וסיסמא בלבד. הסיסמא מאוחסנת כגיבוב (Hash) ולא כטקסט גלוי.</p>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-p" id="accModeLoginBtn">כניסה</button>
+      <button type="button" class="btn" id="accModeRegisterBtn">הרשמה</button>
+    </div>
+    <label class="hint" for="accEmailIn">אימייל:</label>
+    <input type="email" id="accEmailIn" class="inp" placeholder="name@example.com" dir="ltr">
+    <label class="hint" for="accPassIn">סיסמא (לפחות 6 תווים):</label>
+    <input type="password" id="accPassIn" class="inp" placeholder="••••••••" dir="ltr">
+    <button type="button" class="btn-p" id="accSubmitBtn">כניסה לחשבון</button>
+    <div id="accMsg" class="hint"></div>
+  </div>
+</div>
+
 <!-- Owner Admin Panel Modal (Email + Password ONLY for Owner) -->
 <div class="modal-bg" id="adminModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
     <div class="dlg-h">
-      <strong id="adminTitle">🔐 פאנל ניהול — כניסה לבעלים בלבד (אימייל וסיסמא)</strong>
+      <strong id="adminTitle">פאנל ניהול בעלים (אימייל וסיסמא)</strong>
       <button type="button" class="btn" data-close="adminModal">✕</button>
     </div>
     <div id="adminLoginBox" style="display:flex;flex-direction:column;gap:8px">
-      <p class="hint">פאנל זה מיועד רק לבעל האתר. בפעם הראשונה שתתחבר, האימייל והסיסמא שתגדיר יישמרו כפרטי הבעלים שלך.</p>
+      <p class="hint">כניסה לבעל האתר בלבד באמצעות אימייל וסיסמא. בהתחברות הראשונה האימייל והסיסמא יישמרו כפרטי הבעלים.</p>
       <label class="hint" for="adminEmailIn">אימייל מנהל:</label>
       <input type="email" id="adminEmailIn" class="inp" placeholder="owner@example.com" dir="ltr">
       <label class="hint" for="adminPassIn">סיסמת מנהל:</label>
-      <input type="password" id="adminPassIn" class="inp" placeholder="הזן סיסמא חזקה" dir="ltr">
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn-pro" id="adminLoginBtn">כניסה לפאנל הניהול</button>
-      </div>
+      <input type="password" id="adminPassIn" class="inp" placeholder="הזן סיסמא" dir="ltr">
+      <button type="button" class="btn-pro" id="adminLoginBtn">כניסה לפאנל הניהול</button>
       <div id="adminLoginMsg" class="hint" style="color:var(--err)"></div>
     </div>
 
     <div id="adminDashboardBox" hidden style="display:flex;flex-direction:column;gap:10px">
-      <div style="background:rgba(34,197,94,.12);border:1px solid var(--ok);border-radius:10px;padding:10px;font-size:.84rem">
-        ✅ מחובר כבעלים: <strong id="activeOwnerEmailLbl"></strong> — <strong>הכל פתוח עבורך בחינם ללא הגבלה!</strong>
+      <div style="background:rgba(47,179,68,.12);border:1px solid var(--ok);border-radius:9px;padding:10px;font-size:.84rem">
+        מחובר כבעלים: <strong id="activeOwnerEmailLbl"></strong> — גישת בעלים פעילה.
       </div>
       <div class="row-2">
-        <button type="button" class="btn-pro" id="ownerUnlockAllBtn">👑 הפעל גישת VIP חינם לכל הכלים לי</button>
-        <button type="button" class="btn" id="ownerResetTrialBtn">🔄 אפס / הארך ניסיון 7 ימים ל-Vino code</button>
+        <button type="button" class="btn-pro" id="ownerUnlockAllBtn">הפעל גישת בעלים לכל הכלים</button>
+        <button type="button" class="btn" id="ownerResetTrialBtn">אפס ניסיון 7 ימים ל-Vino code</button>
       </div>
       <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px">
-        <strong style="font-size:.86rem">שינוי אימייל או סיסמת בעלים:</strong>
+        <strong style="font-size:.86rem">עדכון אימייל או סיסמת בעלים:</strong>
         <input type="email" id="newOwnerEmailIn" class="inp" placeholder="אימייל בעלים חדש" dir="ltr">
         <input type="password" id="newOwnerPassIn" class="inp" placeholder="סיסמת בעלים חדשה" dir="ltr">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -593,10 +634,10 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
 <div class="modal-bg" id="sqlModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sqlTitle">
     <div class="dlg-h">
-      <strong id="sqlTitle">🗄️ מנוע SQL אמיתי + מחולל שאילתות AI (Vino code pro)</strong>
+      <strong id="sqlTitle">מנוע SQL אמיתי + מחולל שאילתות AI (Vino code pro)</strong>
       <button type="button" class="btn" data-close="sqlModal">✕</button>
     </div>
-    <p class="hint">כתוב בעברית מה תרצה לעשות במסד הנתונים או הרץ SQL ישירות על מסד הנתונים החי:</p>
+    <p class="hint">כתוב הוראה בעברית ליצירת שאילתה או הרץ SQL ישירות על מסד הנתונים:</p>
     <div style="display:flex;gap:6px">
       <input type="text" id="sqlAiPrompt" class="inp" placeholder="למשל: צור טבלת תלמידים עם שם וציון והצג מי קיבל מעל 85">
       <button type="button" class="btn-pro" id="sqlAiGenBtn" style="white-space:nowrap">צור והרץ עם AI</button>
@@ -606,50 +647,62 @@ DELETE FROM products;
 INSERT INTO products VALUES (1, 'Vino', 0), (2, 'Vino code', 9), (3, 'Vino code pro', 19);
 SELECT * FROM products;</textarea>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn-p" id="runRawSqlBtn">▶ הרץ SQL עכשיו</button>
+      <button type="button" class="btn-p" id="runRawSqlBtn">הרץ SQL עכשיו</button>
       <button type="button" class="btn" id="exportSqlSiteBtn">הטמע טבלת SQL באתר שלי</button>
     </div>
     <div id="sqlResultArea" style="overflow-x:auto"></div>
   </div>
 </div>
 
-<!-- 2. Real Song & Melody Generator Modal -->
+<!-- 2. Structured & Clean Song Generator Modal -->
 <div class="modal-bg" id="songModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="songTitle">
     <div class="dlg-h">
-      <strong id="songTitle">🎵 יוצר שירים ומנגינות למאזינים (Vino code pro)</strong>
+      <strong id="songTitle">יוצר שירים ומנגינות למאזינים (Vino code pro)</strong>
       <button type="button" class="btn" data-close="songModal">✕</button>
     </div>
-    <div class="row-2">
-      <div>
-        <label class="hint" for="songStyle">סגנון השיר:</label>
-        <select id="songStyle" class="inp">
-          <option value="rap">ראפ / היפ-הופ ישראלי (95 BPM)</option>
-          <option value="pop">פופ קצבי ומרגש (118 BPM)</option>
-          <option value="chill">צ'יל / Lo-Fi רגוע (80 BPM)</option>
-          <option value="electronic">אלקטרוני אנרגטי (132 BPM)</option>
-        </select>
+
+    <div class="song-section">
+      <div class="song-sec-title">1. הגדרות סגנון, קצב וסולם</div>
+      <div class="row-2">
+        <div>
+          <label class="hint" for="songStyle">סגנון השיר:</label>
+          <select id="songStyle" class="inp">
+            <option value="rap">ראפ / היפ-הופ ישראלי (95 BPM)</option>
+            <option value="pop">פופ קצבי ומרגש (118 BPM)</option>
+            <option value="chill">צ'יל / Lo-Fi רגוע (80 BPM)</option>
+            <option value="electronic">אלקטרוני אנרגטי (132 BPM)</option>
+          </select>
+        </div>
+        <div>
+          <label class="hint" for="songMood">אווירה / סולם:</label>
+          <select id="songMood" class="inp">
+            <option value="minor">מרגש / דרמטי (Am)</option>
+            <option value="major">שמח / מנצח (C Major)</option>
+            <option value="dark">אפל / קשוח (Dm)</option>
+          </select>
+        </div>
       </div>
-      <div>
-        <label class="hint" for="songMood">אווירה / סולם:</label>
-        <select id="songMood" class="inp">
-          <option value="minor">מרגש / דרמטי (Am)</option>
-          <option value="major">שמח / מנצח (C Major)</option>
-          <option value="dark">אפל / קשוח (Dm)</option>
-        </select>
+    </div>
+
+    <div class="song-section">
+      <div class="song-sec-title">2. מילים ונושא השיר</div>
+      <div style="display:flex;gap:6px">
+        <input type="text" id="songTopicIn" class="inp" placeholder="נושא השיר (למשל: התמדה, לילה בתל אביב, חלום)">
+        <button type="button" class="btn" id="genLyricsBtn" style="white-space:nowrap">כתוב מילים עם AI</button>
       </div>
+      <textarea id="songLyricsIn" class="inp" rows="5" placeholder="כתוב או ערוך כאן את מילות השיר..."></textarea>
     </div>
-    <div style="display:flex;gap:6px">
-      <input type="text" id="songTopicIn" class="inp" placeholder="נושא לשיר לכתיבת מילים עם AI...">
-      <button type="button" class="btn" id="genLyricsBtn" style="white-space:nowrap">כתוב מילים עם AI</button>
+
+    <div class="song-section">
+      <div class="song-sec-title">3. נגן והטמעה באתר</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-pro" id="playSongBtn">נגן שיר + ביט למאזינים</button>
+        <button type="button" class="btn" id="stopSongBtn">עצור נגינה</button>
+        <button type="button" class="btn-p" id="embedSongSiteBtn">הוסף נגן שיר לאתר שלי</button>
+      </div>
+      <div id="songStatus" class="hint">מוכן לנגינה.</div>
     </div>
-    <textarea id="songLyricsIn" class="inp" rows="4" placeholder="כתוב כאן את מילות השיר..."></textarea>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn-pro" id="playSongBtn">▶ נגן שיר + ביט למאזינים</button>
-      <button type="button" class="btn" id="stopSongBtn">⏹ עצור</button>
-      <button type="button" class="btn-p" id="embedSongSiteBtn">הוסף נגן שיר לאתר שלי</button>
-    </div>
-    <div id="songStatus" class="hint"></div>
   </div>
 </div>
 
@@ -657,7 +710,7 @@ SELECT * FROM products;</textarea>
 <div class="modal-bg" id="ttsModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ttsTitle">
     <div class="dlg-h">
-      <strong id="ttsTitle">🎙️ מקריא טקסט ובחירת קול דיבור (Vino code pro)</strong>
+      <strong id="ttsTitle">מקריא טקסט ובחירת קול דיבור (Vino code pro)</strong>
       <button type="button" class="btn" data-close="ttsModal">✕</button>
     </div>
     <div class="row-2">
@@ -677,8 +730,8 @@ SELECT * FROM products;</textarea>
     </div>
     <textarea id="ttsTextIn" class="inp" rows="4" placeholder="כתוב מילים והמערכת תקריא אותן בקול..."></textarea>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn-pro" id="speakNowBtn">🔊 הקרא עכשיו</button>
-      <button type="button" class="btn" id="stopSpeakBtn">⏹ עצור</button>
+      <button type="button" class="btn-pro" id="speakNowBtn">הקרא עכשיו</button>
+      <button type="button" class="btn" id="stopSpeakBtn">עצור</button>
       <button type="button" class="btn-p" id="embedTtsSiteBtn">הוסף מקריא קולי לאתר שלי</button>
     </div>
   </div>
@@ -688,14 +741,14 @@ SELECT * FROM products;</textarea>
 <div class="modal-bg" id="videoModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="vidTitle">
     <div class="dlg-h">
-      <strong id="vidTitle">🎬 עורך סרטונים חכם לפי הוראות מדויקות (Vino code pro)</strong>
+      <strong id="vidTitle">עורך סרטונים לפי הוראות מדויקות (Vino code pro)</strong>
       <button type="button" class="btn" data-close="videoModal">✕</button>
     </div>
     <p class="hint">העלה סרטון או טען הדגמה, וכתוב הוראה מדויקת — למשל: <strong>"תשים לי כתוביות אדומות בסרטון שכתוב בהן ברוכים הבאים"</strong>.</p>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <input type="file" id="vidFileIn" accept="video/*" hidden>
-      <button type="button" class="btn" id="pickVidBtn">📁 העלה סרטון</button>
-      <button type="button" class="btn" id="useDemoVidBtn">🎞️ סרטון הדגמה</button>
+      <button type="button" class="btn" id="pickVidBtn">העלה סרטון</button>
+      <button type="button" class="btn" id="useDemoVidBtn">סרטון הדגמה</button>
       <span id="vidFileName" class="hint">לא נבחר קובץ</span>
     </div>
     <div style="display:flex;gap:6px">
@@ -706,25 +759,10 @@ SELECT * FROM products;</textarea>
       <canvas id="vidCanvas" width="640" height="360" style="max-width:100%;height:auto"></canvas>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn-p" id="downloadEditedVidBtn">⬇ הורד סרטון ערוך (WebM)</button>
+      <button type="button" class="btn-p" id="downloadEditedVidBtn">הורד סרטון ערוך (WebM)</button>
       <button type="button" class="btn" id="embedVidSiteBtn">הטמע באתר שלי</button>
     </div>
     <div id="vidEditLog" class="hint"></div>
-  </div>
-</div>
-
-<!-- Google Sign-In Modal -->
-<div class="modal-bg" id="googleModal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="gModalTitle">
-    <div class="dlg-h">
-      <strong id="gModalTitle">התחברות עם חשבון Google אמיתי</strong>
-      <button type="button" class="btn" data-close="googleModal">✕</button>
-    </div>
-    <p class="hint">הזן Web Client ID מ-Google Cloud Console ולחץ על כפתור ההתחברות הרשמי של Google:</p>
-    <input type="text" id="gClientIdIn" class="inp" placeholder="1234567890-xxxx.apps.googleusercontent.com" dir="ltr">
-    <button type="button" class="btn-p" id="saveGClientBtn">שמור וטען כפתור Google</button>
-    <div id="gBtnArea" style="min-height:44px;display:flex;align-items:center"></div>
-    <div class="hint" id="gDiag"></div>
   </div>
 </div>
 
@@ -747,21 +785,21 @@ SELECT * FROM products;</textarea>
       </div>
       <div class="plan-card">
         <strong style="color:var(--accent)">Vino code</strong>
-        <div class="plan-price">7 ימים חינם <span style="font-size:.78rem;color:var(--mute)">ואז ₪9</span></div>
+        <div class="plan-price">ניסיון 7 ימים / ₪9</div>
         <ul class="plan-list">
           <li>ניסיון של 7 ימים ל-Vino code</li>
-          <li>בניית אתרים מתקדמת, 3D, SEO ועיצובים</li>
+          <li>עוזר AI רגיל, 3D, SEO ועיצובים</li>
         </ul>
-        <button type="button" class="btn-p" data-plan-act="code">הפעל 7 ימי ניסיון</button>
+        <button type="button" class="btn-p" data-plan-act="code">הפעל ניסיון 7 ימים</button>
       </div>
       <div class="plan-card featured">
         <strong style="color:var(--pro)">Vino code pro</strong>
-        <div class="plan-price">₪19 <span style="font-size:.78rem;color:var(--mute)">בתשלום (חינם לבעלים)</span></div>
+        <div class="plan-price">₪19 (בתשלום)</div>
         <ul class="plan-list">
           <li>יוצר שירים ומנגינות למאזינים</li>
           <li>מקריא טקסט וקולות (TTS)</li>
-          <li>עורך סרטונים חכם לפי הוראות</li>
-          <li>SQL חי, צ'אט-בוט ולוח מדדים באתר</li>
+          <li>עורך סרטונים לפי הוראות</li>
+          <li>SQL חי, צ'אט-בוט ולוח מדדים</li>
         </ul>
         <button type="button" class="btn-pro" data-plan-act="pro">פתח Vino code pro</button>
       </div>
@@ -786,6 +824,8 @@ SELECT * FROM products;</textarea>
 const $ = id => document.getElementById(id);
 
 const TRIAL_7_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_STORED_CHATS = 40;
+const MAX_STORED_ASSETS = 20;
 
 const S = {
   mode: "chat",
@@ -793,15 +833,15 @@ const S = {
   paidPro: false,
   ownerCreds: null,
   isOwnerLoggedIn: false,
-  gClientId: "",
-  gUser: null,
+  users: [], // { email, passHash }
+  currentUserEmail: null,
   chatsByScope: {},
   activeChatByScope: {},
   assets: [],
   pendingAtts: [],
   files: {
     "index.html": "<!DOCTYPE html>\n<html lang=\"he\" dir=\"rtl\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>האתר שלי ב-Vino</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <main class=\"hero\">\n    <h1>האתר החדש שלי</h1>\n    <p>בניית אתרים זמינה ב-Vino, Vino code ו-Vino code pro.</p>\n    <button id=\"actionBtn\">לחץ לבדיקה</button>\n  </main>\n  <script src=\"app.js\"><\/script>\n</body>\n</html>",
-    "style.css": "*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}\nbody{background:#0b0d14;color:#f4f6fb;min-height:100vh;display:grid;place-items:center;padding:24px}\n.hero{max-width:680px;background:#141824;border:1px solid #2b3248;border-radius:18px;padding:36px;text-align:center;display:grid;gap:16px}\nbutton{background:linear-gradient(135deg,#00d4ff,#7c5cff);color:#05070b;border:0;padding:12px 24px;border-radius:10px;font-weight:800;cursor:pointer;justify-self:center}",
+    "style.css": "*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}\nbody{background:#0e1015;color:#eef0f5;min-height:100vh;display:grid;place-items:center;padding:24px}\n.hero{max-width:680px;background:#151820;border:1px solid #292e3d;border-radius:14px;padding:34px;text-align:center;display:grid;gap:16px}\nbutton{background:#e86a3e;color:#0e1015;border:0;padding:11px 22px;border-radius:8px;font-weight:700;cursor:pointer;justify-self:center}",
     "app.js": "document.getElementById('actionBtn').addEventListener('click', () => {\n  alert('האתר פועל מצוין!');\n});"
   },
   activeFile: "index.html",
@@ -810,32 +850,70 @@ const S = {
 };
 
 try {
-  const raw = JSON.parse(localStorage.getItem("vino_studio_v6") || "null");
+  const raw = JSON.parse(localStorage.getItem("vino_studio_v7") || "null");
   if(raw){
     Object.assign(S, raw);
     S.pendingAtts = [];
+    if(!Array.isArray(S.users)) S.users = [];
   }
 } catch(e){}
 
+/* Bounded & safe persistence so heavy data never crashes storage or UI */
 function save(){
   try {
-    localStorage.setItem("vino_studio_v6", JSON.stringify({
+    const trimmedChats = {};
+    Object.keys(S.chatsByScope || {}).forEach(k => {
+      if(Array.isArray(S.chatsByScope[k])){
+        trimmedChats[k] = S.chatsByScope[k].slice(0, MAX_STORED_CHATS);
+      }
+    });
+    const safeAssets = (S.assets || []).slice(0, MAX_STORED_ASSETS).map(a => ({
+      id: a.id,
+      name: String(a.name || "").slice(0, 120),
+      type: String(a.type || "text/plain").slice(0, 60),
+      dataUrl: (a.dataUrl && a.dataUrl.length < 350000) ? a.dataUrl : "",
+      text: a.text ? String(a.text).slice(0, 4000) : ""
+    }));
+    localStorage.setItem("vino_studio_v7", JSON.stringify({
       mode: S.mode,
       trialStartedAt: S.trialStartedAt,
       paidPro: S.paidPro,
       ownerCreds: S.ownerCreds,
       isOwnerLoggedIn: S.isOwnerLoggedIn,
-      gClientId: S.gClientId,
-      gUser: S.gUser,
-      chatsByScope: S.chatsByScope,
+      users: S.users.slice(0, 100),
+      currentUserEmail: S.currentUserEmail,
+      chatsByScope: trimmedChats,
       activeChatByScope: S.activeChatByScope,
-      assets: S.assets.slice(0, 20),
+      assets: safeAssets,
       files: S.files,
       activeFile: S.activeFile,
       highContrast: S.highContrast,
       fontSize: S.fontSize
     }));
   } catch(e){}
+}
+
+function escapeHtml(str){
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function hashPass(str){
+  let h1 = 2166136261, h2 = 0x811c9dc5;
+  for(let i = 0; i < str.length; i++){
+    const ch = str.charCodeAt(i);
+    h1 ^= ch; h1 = Math.imul(h1, 16777619);
+    h2 ^= ch; h2 = Math.imul(h2, 0x01000193);
+  }
+  return (h1 >>> 0).toString(16) + "_" + (h2 >>> 0).toString(16);
+}
+
+function isValidEmail(em){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);
 }
 
 /* Access Helpers */
@@ -850,14 +928,6 @@ function getTrialDaysLeft(){
   const rem = TRIAL_7_DAYS_MS - (Date.now() - (S.trialStartedAt || 0));
   return Math.max(0, Math.ceil(rem / (24 * 60 * 60 * 1000)));
 }
-function hashPass(str){
-  let h = 2166136261;
-  for(let i = 0; i < str.length; i++){
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0).toString(16);
-}
 
 /* Modals */
 document.querySelectorAll("[data-close]").forEach(btn => {
@@ -866,6 +936,89 @@ document.querySelectorAll("[data-close]").forEach(btn => {
 document.querySelectorAll(".modal-bg").forEach(bg => {
   bg.onclick = e => { if(e.target === bg) bg.hidden = true; };
 });
+
+/* Email + Password Account System (No Google OAuth) */
+let accAuthMode = "login";
+function syncAccountModeButtons(){
+  $("accModeLoginBtn").className = accAuthMode === "login" ? "btn-p" : "btn";
+  $("accModeRegisterBtn").className = accAuthMode === "register" ? "btn-p" : "btn";
+  $("accSubmitBtn").textContent = accAuthMode === "login" ? "כניסה לחשבון" : "הרשמה ויצירת חשבון";
+  $("accMsg").textContent = "";
+}
+
+function renderAccountCard(){
+  if(S.currentUserEmail){
+    $("accBadge").textContent = "מחובר";
+    $("accBadge").className = "acc-on";
+    $("accInfo").textContent = S.currentUserEmail;
+    $("accAvatar").textContent = S.currentUserEmail[0].toUpperCase();
+    $("logoutAccountBtn").hidden = false;
+  } else {
+    $("accBadge").textContent = "לא מחובר";
+    $("accBadge").className = "acc-off";
+    $("accInfo").textContent = "כניסה והרשמה עם אימייל וסיסמא";
+    $("accAvatar").textContent = "@";
+    $("logoutAccountBtn").hidden = true;
+  }
+}
+
+$("openAccountBtn").onclick = () => {
+  accAuthMode = "login";
+  syncAccountModeButtons();
+  $("accEmailIn").value = S.currentUserEmail || "";
+  $("accPassIn").value = "";
+  $("accountModal").hidden = false;
+};
+$("accModeLoginBtn").onclick = () => { accAuthMode = "login"; syncAccountModeButtons(); };
+$("accModeRegisterBtn").onclick = () => { accAuthMode = "register"; syncAccountModeButtons(); };
+
+$("accSubmitBtn").onclick = () => {
+  const em = $("accEmailIn").value.trim().toLowerCase();
+  const pw = $("accPassIn").value;
+  if(!isValidEmail(em)){
+    $("accMsg").style.color = "var(--err)";
+    $("accMsg").textContent = "נא להזין כתובת אימייל תקינה.";
+    return;
+  }
+  if(!pw || pw.length < 6){
+    $("accMsg").style.color = "var(--err)";
+    $("accMsg").textContent = "הסיסמא חייבת להכיל לפחות 6 תווים.";
+    return;
+  }
+  const pwHash = hashPass(pw);
+  const existing = S.users.find(u => u.email === em);
+
+  if(accAuthMode === "register"){
+    if(existing){
+      $("accMsg").style.color = "var(--err)";
+      $("accMsg").textContent = "חשבון עם אימייל זה כבר קיים. עבור ללשונית כניסה.";
+      return;
+    }
+    S.users.push({ email: em, passHash: pwHash });
+    S.currentUserEmail = em;
+    save(); renderAccountCard(); renderSidebarLists(); renderMsgs();
+    $("accountModal").hidden = true;
+  } else {
+    if(!existing){
+      $("accMsg").style.color = "var(--err)";
+      $("accMsg").textContent = "לא נמצא חשבון עם אימייל זה. ניתן להירשם בלשונית הרשמה.";
+      return;
+    }
+    if(existing.passHash !== pwHash){
+      $("accMsg").style.color = "var(--err)";
+      $("accMsg").textContent = "סיסמא שגויה.";
+      return;
+    }
+    S.currentUserEmail = em;
+    save(); renderAccountCard(); renderSidebarLists(); renderMsgs();
+    $("accountModal").hidden = true;
+  }
+};
+
+$("logoutAccountBtn").onclick = () => {
+  S.currentUserEmail = null;
+  save(); renderAccountCard(); renderSidebarLists(); renderMsgs();
+};
 
 /* Owner Admin Panel */
 function renderAdminModalState(){
@@ -880,7 +1033,7 @@ function renderAdminModalState(){
     $("adminDashboardBox").hidden = true;
     $("adminEmailIn").value = S.ownerCreds ? S.ownerCreds.email : "";
     $("adminPassIn").value = "";
-    $("adminLoginMsg").textContent = S.ownerCreds ? "הזן את האימייל והסיסמא של הבעלים." : "הגדר כעת את האימייל והסיסמא הראשונים של הבעלים שלך:";
+    $("adminLoginMsg").textContent = S.ownerCreds ? "הזן אימייל וסיסמא של הבעלים." : "הגדר אימייל וסיסמא ראשונים לבעלים:";
   }
 }
 
@@ -892,21 +1045,21 @@ $("openAdminBtn").onclick = () => {
 $("adminLoginBtn").onclick = () => {
   const em = $("adminEmailIn").value.trim().toLowerCase();
   const pw = $("adminPassIn").value;
-  if(!em || !pw){
-    $("adminLoginMsg").textContent = "יש להזין אימייל וסיסמא.";
+  if(!isValidEmail(em) || !pw || pw.length < 6){
+    $("adminLoginMsg").textContent = "נא להזין אימייל תקין וסיסמא (לפחות 6 תווים).";
     return;
   }
   if(!S.ownerCreds){
     S.ownerCreds = { email: em, passHash: hashPass(pw) };
     S.isOwnerLoggedIn = true;
     save(); updateAccessUI(); renderAdminModalState();
-    $("adminDashMsg").textContent = "פרטי הבעלים נשמרו! כל הפיצ'רים פתוחים עבורך בחינם.";
+    $("adminDashMsg").textContent = "פרטי הבעלים נשמרו.";
     return;
   }
   if(em === S.ownerCreds.email && hashPass(pw) === S.ownerCreds.passHash){
     S.isOwnerLoggedIn = true;
     save(); updateAccessUI(); renderAdminModalState();
-    $("adminDashMsg").textContent = "התחברת כבעלים! הכל פתוח עבורך בחינם.";
+    $("adminDashMsg").textContent = "התחברת כבעלים.";
   } else {
     $("adminLoginMsg").textContent = "אימייל או סיסמא שגויים.";
   }
@@ -915,23 +1068,24 @@ $("adminLoginBtn").onclick = () => {
 $("saveOwnerCredsBtn").onclick = () => {
   const nem = $("newOwnerEmailIn").value.trim().toLowerCase();
   const npw = $("newOwnerPassIn").value;
-  if(!nem){ $("adminDashMsg").textContent = "נא להזין אימייל תקין."; return; }
+  if(!isValidEmail(nem)){ $("adminDashMsg").textContent = "אימייל לא תקין."; return; }
+  if(npw && npw.length < 6){ $("adminDashMsg").textContent = "סיסמא חדשה חייבת להכיל לפחות 6 תווים."; return; }
   S.ownerCreds = { email: nem, passHash: npw ? hashPass(npw) : S.ownerCreds.passHash };
   save();
   $("activeOwnerEmailLbl").textContent = S.ownerCreds.email;
-  $("adminDashMsg").textContent = "פרטי הבעלים עודכנו בהצלחה.";
+  $("adminDashMsg").textContent = "פרטי הבעלים עודכנו.";
 };
 
 $("ownerUnlockAllBtn").onclick = () => {
   S.isOwnerLoggedIn = true;
   save(); updateAccessUI();
-  $("adminDashMsg").textContent = "גישת VIP חינם לכל הכלים פעילה עבורך!";
+  $("adminDashMsg").textContent = "גישת בעלים פעילה לכל הכלים.";
 };
 
 $("ownerResetTrialBtn").onclick = () => {
   S.trialStartedAt = Date.now();
   save(); updateAccessUI();
-  $("adminDashMsg").textContent = "ניסיון 7 ימים ל-Vino code אופס ל-7 ימים מלאים.";
+  $("adminDashMsg").textContent = "ניסיון 7 ימים אופס ל-7 ימים מלאים.";
 };
 
 $("adminLogoutBtn").onclick = () => {
@@ -939,7 +1093,6 @@ $("adminLogoutBtn").onclick = () => {
   save(); updateAccessUI(); renderAdminModalState();
 };
 
-/* Explicit labels: NO "חינם" on Vino code or Vino code pro unless owner is logged in */
 function updateAccessUI(){
   const daysLeft = getTrialDaysLeft();
   if(S.isOwnerLoggedIn){
@@ -962,51 +1115,6 @@ function updateAccessUI(){
     }
   }
 }
-
-/* Google OAuth */
-function renderGoogle(){
-  if(S.gUser && S.gUser.email){
-    $("gBadge").textContent = "Google: מחובר";
-    $("gBadge").className = "g-on";
-    $("gInfo").textContent = `${S.gUser.name} (${S.gUser.email})`;
-    $("logoutGoogleBtn").hidden = false;
-    $("gAvatar").innerHTML = S.gUser.picture ? `<img src="${S.gUser.picture}" alt="">` : (S.gUser.name || "U")[0].toUpperCase();
-  } else {
-    $("gBadge").textContent = "Google: לא מחובר";
-    $("gBadge").className = "g-off";
-    $("gInfo").textContent = S.gClientId ? "Client ID שמור" : "התחבר עם משתמש Google אמיתי";
-    $("logoutGoogleBtn").hidden = true;
-    $("gAvatar").textContent = "G";
-  }
-}
-
-function initGoogleSignIn(){
-  const area = $("gBtnArea"); const diag = $("gDiag"); area.innerHTML = "";
-  if(!S.gClientId){ diag.textContent = "הזן Web Client ID מ-Google Cloud Console."; return; }
-  if(!window.google || !google.accounts || !google.accounts.id){ diag.textContent = "טוען ספריית Google..."; return; }
-  google.accounts.id.initialize({
-    client_id: S.gClientId,
-    callback: (response) => {
-      try {
-        const part = response.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-        const profile = JSON.parse(decodeURIComponent(atob(part).split("").map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join("")));
-        S.gUser = { name: profile.name || "Google User", email: profile.email || "", picture: profile.picture || "" };
-        save(); renderGoogle(); renderSidebarLists(); renderMsgs();
-        $("googleModal").hidden = true;
-      } catch(e){ diag.textContent = "שגיאה בקריאת נתוני Google."; }
-    }
-  });
-  google.accounts.id.renderButton(area, { theme: "filled_blue", size: "large", text: "signin_with", shape: "pill", width: 290 });
-  diag.textContent = `מקור פעיל: ${location.origin}`;
-}
-
-$("openGoogleBtn").onclick = () => { $("gClientIdIn").value = S.gClientId; $("googleModal").hidden = false; initGoogleSignIn(); };
-$("saveGClientBtn").onclick = () => { S.gClientId = $("gClientIdIn").value.trim(); save(); renderGoogle(); initGoogleSignIn(); };
-$("logoutGoogleBtn").onclick = () => {
-  S.gUser = null;
-  if(window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
-  save(); renderGoogle(); renderSidebarLists(); renderMsgs();
-};
 
 /* Mode Switching */
 function setMode(m){
@@ -1050,14 +1158,14 @@ document.querySelectorAll("[data-plan-act]").forEach(btn => {
         $("plansModal").hidden = true;
         setMode("pro");
       } else {
-        alert("מסלול Vino code pro הוא בתשלום (₪19). אם אתה בעל האתר — התחבר בפאנל הניהול (אימייל וסיסמא) כדי לקבל הכל בחינם.");
+        alert("מסלול Vino code pro הוא בתשלום (₪19). אם אתה בעל האתר — התחבר בפאנל הניהול (אימייל וסיסמא).");
       }
     }
   };
 });
 
 /* Sidebar & Chats */
-function scopeKey(){ return (S.gUser && S.gUser.email) ? ("google_" + S.gUser.email) : "guest"; }
+function scopeKey(){ return S.currentUserEmail ? ("user_" + S.currentUserEmail) : "guest"; }
 function getChats(){ const k = scopeKey(); if(!Array.isArray(S.chatsByScope[k])) S.chatsByScope[k] = []; return S.chatsByScope[k]; }
 function getActiveChatId(){ return S.activeChatByScope[scopeKey()] || null; }
 function setActiveChatId(id){ S.activeChatByScope[scopeKey()] = id; }
@@ -1080,7 +1188,7 @@ function renderSidebarLists(){
     title.textContent = c.title;
     title.onclick = () => { setActiveChatId(c.id); save(); renderSidebarLists(); renderMsgs(); $("sb").classList.remove("open"); };
     const del = document.createElement("button");
-    del.type = "button"; del.className = "del-mini"; del.textContent = "🗑";
+    del.type = "button"; del.className = "del-mini"; del.textContent = "✕";
     del.onclick = e => { e.stopPropagation(); S.chatsByScope[scopeKey()] = chats.filter(x => x.id !== c.id); if(getActiveChatId() === c.id) setActiveChatId(null); save(); renderSidebarLists(); renderMsgs(); };
     row.append(title, del); cl.appendChild(row);
   });
@@ -1091,15 +1199,15 @@ function renderSidebarLists(){
     row.className = "chat-row";
     const title = document.createElement("span");
     title.className = "chat-title";
-    title.textContent = (a.type.startsWith("image/") ? "🖼️ " : "📄 ") + a.name;
+    title.textContent = (a.type.startsWith("image/") ? "[תמונה] " : "[קובץ] ") + a.name;
     title.onclick = () => {
       if(a.dataUrl){
-        S.files["index.html"] = S.files["index.html"].replace("</body>", `  <img src="${a.dataUrl}" alt="${a.name}" style="max-width:280px;border-radius:12px;margin:12px">\n</body>`);
+        S.files["index.html"] = S.files["index.html"].replace("</body>", `  <img src="${a.dataUrl}" alt="${escapeHtml(a.name)}" style="max-width:280px;border-radius:12px;margin:12px">\n</body>`);
         renderFiles(); renderPreview();
       }
     };
     const del = document.createElement("button");
-    del.type = "button"; del.className = "del-mini"; del.textContent = "🗑";
+    del.type = "button"; del.className = "del-mini"; del.textContent = "✕";
     del.onclick = () => { S.assets = S.assets.filter(x => x.id !== a.id); save(); renderSidebarLists(); };
     row.append(title, del); al.appendChild(row);
   });
@@ -1114,19 +1222,23 @@ $("clearAllBtn").onclick = () => {
 /* File Upload */
 function handleFilesUpload(fileList, autoEmbedToSite){
   Array.from(fileList).forEach(file => {
+    if(file.size > 4 * 1024 * 1024){
+      alert("הקובץ גדול מ-4MB. בחר קובץ קטן יותר.");
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       const item = {
         id: "a_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         name: file.name,
         type: file.type || "text/plain",
-        dataUrl: file.type.startsWith("image/") ? reader.result : "",
-        text: !file.type.startsWith("image/") ? String(reader.result).slice(0, 8000) : ""
+        dataUrl: file.type.startsWith("image/") ? String(reader.result) : "",
+        text: !file.type.startsWith("image/") ? String(reader.result).slice(0, 6000) : ""
       };
       S.assets.unshift(item);
       if(autoEmbedToSite){
         if(item.dataUrl){
-          S.files["index.html"] = S.files["index.html"].replace("</body>", `  <img src="${item.dataUrl}" alt="${item.name}" style="max-width:300px;border-radius:14px;display:block;margin:16px auto">\n</body>`);
+          S.files["index.html"] = S.files["index.html"].replace("</body>", `  <img src="${item.dataUrl}" alt="${escapeHtml(item.name)}" style="max-width:300px;border-radius:12px;display:block;margin:16px auto">\n</body>`);
           renderFiles(); renderPreview();
         } else {
           S.files[item.name] = item.text; S.activeFile = item.name; renderFiles();
@@ -1144,7 +1256,7 @@ function renderPendingAtts(){
   const strip = $("pendingAtts"); strip.innerHTML = ""; strip.hidden = S.pendingAtts.length === 0;
   S.pendingAtts.forEach(a => {
     const chip = document.createElement("div"); chip.className = "att-chip";
-    chip.innerHTML = (a.dataUrl ? `<img src="${a.dataUrl}" alt="">` : "📄") + `<span>${a.name}</span>`;
+    chip.innerHTML = (a.dataUrl ? `<img src="${a.dataUrl}" alt="">` : "[קובץ]") + `<span>${escapeHtml(a.name)}</span>`;
     strip.appendChild(chip);
   });
 }
@@ -1153,7 +1265,12 @@ $("chatFileIn").onchange = e => { handleFilesUpload(e.target.files, false); e.ta
 $("uploadCodeMediaBtn").onclick = () => $("codeMediaIn").click();
 $("codeMediaIn").onchange = e => { handleFilesUpload(e.target.files, true); e.target.value = ""; };
 
+/* AI Request with rate limit & timeout protection */
+let lastAiCallAt = 0;
 async function askAI(systemPrompt, userPrompt){
+  const now = Date.now();
+  if(now - lastAiCallAt < 1200) return null;
+  lastAiCallAt = now;
   try {
     const ac = new AbortController();
     const tm = setTimeout(() => ac.abort(), 11000);
@@ -1177,17 +1294,17 @@ function getChat(){ return getChats().find(c => c.id === getActiveChatId()) || n
 function renderMsgs(){
   const box = $("msgs"); box.innerHTML = "";
   const c = getChat();
-  const list = c ? c.messages : [{ who: "Vino", text: "ברוך הבא ל-Vino Studio! בניית אתרים זמינה ב-Vino, Vino code ו-Vino code pro. יוצר שירים, מקריא טקסט ועורך סרטונים זמינים ב-Vino code pro." }];
+  const list = c ? c.messages : [{ who: "Vino", text: "ברוך הבא ל-Vino Studio. בניית אתרים זמינה ב-Vino, Vino code ו-Vino code pro." }];
   list.forEach(m => {
     const d = document.createElement("div");
     d.className = "msg " + (m.who === "אתה" ? "user" : "ai");
-    d.innerHTML = `<div class="who">${m.who}</div><div class="body"></div>`;
+    d.innerHTML = `<div class="who">${escapeHtml(m.who)}</div><div class="body"></div>`;
     d.querySelector(".body").textContent = m.text;
     if(m.atts && m.atts.length){
       const strip = document.createElement("div"); strip.className = "att-strip";
       m.atts.forEach(a => {
         const chip = document.createElement("div"); chip.className = "att-chip";
-        chip.innerHTML = (a.dataUrl ? `<img src="${a.dataUrl}" alt="${a.name}">` : "📄") + `<span>${a.name}</span>`;
+        chip.innerHTML = (a.dataUrl ? `<img src="${a.dataUrl}" alt="${escapeHtml(a.name)}">` : "[קובץ]") + `<span>${escapeHtml(a.name)}</span>`;
         strip.appendChild(chip);
       });
       d.querySelector(".body").appendChild(strip);
@@ -1198,25 +1315,26 @@ function renderMsgs(){
 }
 
 function buildSiteHtml(title){
+  const safeTitle = escapeHtml(title);
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
+<title>${safeTitle}</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#0b0e17;color:#f3f5fa;line-height:1.6}
-header{padding:20px 28px;border-bottom:1px solid #1f2638;display:flex;justify-content:space-between;align-items:center}
-.hero{max-width:820px;margin:48px auto;padding:0 24px;text-align:center;display:grid;gap:18px}
-.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#00d4ff,#ff7849);-webkit-background-clip:text;color:transparent}
-.btn{background:linear-gradient(135deg,#00d4ff,#7c5cff);color:#06080f;border:0;padding:12px 26px;border-radius:10px;font-weight:800;cursor:pointer;justify-self:center}
+body{background:#0e1015;color:#eef0f5;line-height:1.6}
+header{padding:18px 28px;border-bottom:1px solid #292e3d;display:flex;justify-content:space-between;align-items:center}
+.hero{max-width:780px;margin:48px auto;padding:0 24px;text-align:center;display:grid;gap:16px}
+.hero h1{font-size:2.1rem;color:#eef0f5}
+.btn{background:#e86a3e;color:#0e1015;border:0;padding:11px 22px;border-radius:8px;font-weight:700;cursor:pointer;justify-self:center}
 </style>
 </head>
 <body>
-  <header><strong>${title}</strong><span>Vino Studio</span></header>
+  <header><strong>${safeTitle}</strong><span>Vino Studio</span></header>
   <section class="hero">
-    <h1>${title}</h1>
+    <h1>${safeTitle}</h1>
     <p>אתר מלא שנבנה ב-Vino Studio.</p>
     <button class="btn" onclick="document.getElementById('out').textContent='האתר פעיל!'">לחץ כאן</button>
     <p id="out"></p>
@@ -1241,13 +1359,13 @@ async function sendMsg(){
     const html = buildSiteHtml(t.replace(/בנה\s*לי\s*אתר|בנה\s*אתר|צור\s*אתר/gi, "").trim() || "האתר שלי");
     S.files["index.html"] = html;
     save();
-    c.messages.push({ who: "Vino", text: "בניתי עבורך את האתר ושמרתי אותו בפרויקט!" });
+    c.messages.push({ who: "Vino", text: "בניתי את האתר ושמרתי אותו ב-index.html." });
     save(); renderMsgs();
     return;
   }
 
   $("statusLbl").textContent = "Vino חושב...";
-  const reply = await askAI("You are Vino, a clear Hebrew assistant.", t);
+  const reply = await askAI("You are Vino, a helpful Hebrew assistant. Reply clearly and concisely.", t);
   c.messages.push({ who: "Vino", text: reply || "הבקשה נקלטה." });
   $("statusLbl").textContent = "מוכן";
   save(); renderMsgs();
@@ -1259,10 +1377,10 @@ $("vinoQuickSiteBtn").onclick = () => {
   if(!name) return;
   S.files["index.html"] = buildSiteHtml(name.trim());
   save();
-  alert("האתר נבנה ונשמר ב-index.html!");
+  alert("האתר נבנה ונשמר ב-index.html.");
 };
 
-/* Code Editor & Site Builder */
+/* Code Editor & Regular AI inside Vino code & Vino code pro */
 function renderFiles(){
   const el = $("fileList"); el.innerHTML = "";
   Object.keys(S.files).forEach(name => {
@@ -1312,23 +1430,40 @@ $("dlHtmlBtn").onclick = () => {
 $("injectImgBtn").onclick = () => {
   const imgs = S.assets.filter(a => a.dataUrl);
   if(!imgs.length){ $("codeMediaIn").click(); return; }
-  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <img src="${imgs[0].dataUrl}" alt="${imgs[0].name}" style="max-width:300px;border-radius:14px;display:block;margin:16px auto">\n</body>`);
+  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <img src="${imgs[0].dataUrl}" alt="${escapeHtml(imgs[0].name)}" style="max-width:300px;border-radius:12px;display:block;margin:16px auto">\n</body>`);
   renderFiles(); renderPreview();
 };
 
-function logTerm(line){ $("termOut").textContent += "\n" + line; $("termOut").scrollTop = $("termOut").scrollHeight; }
+/* Regular AI chat button inside Vino code & Vino code pro */
+$("codeAiAskBtn").onclick = async () => {
+  const q = $("codeAiIn").value.trim(); if(!q) return;
+  $("codeAiOut").textContent = "חושב...";
+  const ans = await askAI("You are a helpful AI assistant in Hebrew. Answer general questions and coding questions clearly.", q);
+  $("codeAiOut").textContent = ans || "הבקשה נקלטה.";
+};
 
-async function runTermPrompt(){
-  const cmd = $("termIn").value.trim(); $("termIn").value = ""; if(!cmd) return;
-  logTerm("$ " + cmd);
+/* Apply code changes / build site from AI */
+async function applyCodeAiPrompt(){
+  const cmd = $("codeAiIn").value.trim(); $("codeAiIn").value = ""; if(!cmd) return;
+  $("codeAiOut").textContent = "מעדכן את הקוד...";
   S.files[S.activeFile] = $("codeEditor").value;
   const ans = await askAI(
-    "You are a website builder. Return ONLY complete valid Hebrew RTL HTML (with embedded CSS/JS). No markdown.",
+    "You are a web developer. Return ONLY complete valid Hebrew RTL HTML (with embedded CSS/JS). No markdown fences.",
     `Current file:\n${S.files[S.activeFile].slice(0, 3000)}\n\nRequest: ${cmd}`
   );
   const html = (ans && ans.includes("<")) ? ans.replace(/^```[a-zA-Z]*\n?/, "").replace(/\n?```$/, "").trim() : buildSiteHtml(cmd.slice(0, 40));
   S.files[S.activeFile] = html; $("codeEditor").value = html; save(); renderPreview();
+  $("codeAiOut").textContent = `עודכן הקובץ ${S.activeFile}.`;
   logTerm("Updated " + S.activeFile);
+}
+$("codeAiApplyBtn").onclick = applyCodeAiPrompt;
+$("codeAiIn").onkeydown = e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); applyCodeAiPrompt(); } };
+
+function logTerm(line){ $("termOut").textContent += "\n" + line; $("termOut").scrollTop = $("termOut").scrollHeight; }
+async function runTermPrompt(){
+  const cmd = $("termIn").value.trim(); $("termIn").value = ""; if(!cmd) return;
+  $("codeAiIn").value = cmd;
+  await applyCodeAiPrompt();
 }
 $("termIn").onkeydown = e => { if(e.key === "Enter") runTermPrompt(); };
 $("termSendBtn").onclick = runTermPrompt;
@@ -1342,7 +1477,7 @@ $("importGithubBtn").onclick = async () => {
     const res = await fetch(rawUrl);
     if(res.ok){
       const code = await res.text();
-      const fname = rawUrl.split("/").pop() || "imported.html";
+      const fname = (rawUrl.split("/").pop() || "imported.html").replace(/[^a-zA-Z0-9._-]/g, "_");
       S.files[fname] = code; S.activeFile = fname; save(); renderFiles(); renderPreview();
       logTerm("Imported " + fname);
     }
@@ -1351,7 +1486,7 @@ $("importGithubBtn").onclick = async () => {
 
 /* Extra Vino code Features */
 $("build3dBtn").onclick = () => {
-  S.files["index.html"] = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>3D Site</title><style>body{margin:0;background:#06080f;color:#fff;overflow:hidden}.hud{position:fixed;top:18px;right:18px;background:rgba(15,20,35,.85);border:1px solid #00d4ff;padding:16px;border-radius:14px}</style></head><body><div class="hud"><h3>אתר 3D</h3><p>נוצר ב-Vino code</p></div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script><script>const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000),r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);const m=new THREE.Mesh(new THREE.TorusKnotGeometry(1.3,.4,120,18),new THREE.MeshStandardMaterial({color:0xff7849}));s.add(m);const l=new THREE.PointLight(0x00d4ff,2,40);l.position.set(4,4,6);s.add(l,new THREE.AmbientLight(0x444466));c.position.z=5;(function a(){requestAnimationFrame(a);m.rotation.x+=.01;m.rotation.y+=.015;r.render(s,c);})();<\/script></body></html>`;
+  S.files["index.html"] = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>3D Site</title><style>body{margin:0;background:#0e1015;color:#eef0f5;overflow:hidden}.hud{position:fixed;top:18px;right:18px;background:#151820;border:1px solid #292e3d;padding:14px 18px;border-radius:10px}</style></head><body><div class="hud"><h3>אתר 3D</h3><p>נוצר ב-Vino code</p></div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script><script>const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000),r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);const m=new THREE.Mesh(new THREE.TorusKnotGeometry(1.3,.4,120,18),new THREE.MeshStandardMaterial({color:0xe86a3e}));s.add(m);const l=new THREE.PointLight(0x22b8cf,2,40);l.position.set(4,4,6);s.add(l,new THREE.AmbientLight(0x444466));c.position.z=5;(function a(){requestAnimationFrame(a);m.rotation.x+=.01;m.rotation.y+=.015;r.render(s,c);})();<\/script></body></html>`;
   save(); renderFiles(); renderPreview(); logTerm("Added 3D scene.");
 };
 
@@ -1364,9 +1499,9 @@ $("seoCardBtn").onclick = () => {
 let themeIdx = 0;
 $("uiThemeBtn").onclick = () => {
   const themes = [
-    "<style>body{filter:hue-rotate(0deg)}</style>",
-    "<style>body{background:#090d16 !important;border-top:4px solid #00d4ff}</style>",
-    "<style>body{background:#140c16 !important;border-top:4px solid #ff7849}</style>"
+    "<style>body{background:#0e1015 !important;color:#eef0f5 !important}</style>",
+    "<style>body{background:#11161d !important;color:#f1f5f9 !important}</style>",
+    "<style>body{background:#161214 !important;color:#f8fafc !important}</style>"
   ];
   themeIdx = (themeIdx + 1) % themes.length;
   S.files["index.html"] = S.files["index.html"].replace("</body>", themes[themeIdx] + "\n</body>");
@@ -1400,12 +1535,12 @@ async function executeSqlQuery(sqlText){
     if(!results.length){ area.innerHTML = "<div class='hint' style='color:var(--ok)'>השאילתה בוצעה בהצלחה.</div>"; lastSqlHtmlTable = "<p>בוצע בהצלחה.</p>"; return; }
     let outHtml = "";
     results.forEach(res => {
-      let tbl = "<table class='sql-table'><thead><tr>" + res.columns.map(c => `<th>${c}</th>`).join("") + "</tr></thead><tbody>";
-      res.values.forEach(row => { tbl += "<tr>" + row.map(v => `<td>${v === null ? "NULL" : v}</td>`).join("") + "</tr>"; });
+      let tbl = "<table class='sql-table'><thead><tr>" + res.columns.map(c => `<th>${escapeHtml(c)}</th>`).join("") + "</tr></thead><tbody>";
+      res.values.forEach(row => { tbl += "<tr>" + row.map(v => `<td>${v === null ? "NULL" : escapeHtml(v)}</td>`).join("") + "</tr>"; });
       tbl += "</tbody></table>"; outHtml += tbl;
     });
     area.innerHTML = outHtml; lastSqlHtmlTable = outHtml;
-  } catch(err){ area.innerHTML = `<div class='hint' style='color:var(--err)'>שגיאת SQL: ${err.message}</div>`; }
+  } catch(err){ area.innerHTML = `<div class='hint' style='color:var(--err)'>שגיאת SQL: ${escapeHtml(err.message)}</div>`; }
 }
 $("openSqlSkillBtn").onclick = () => { if(requirePro()) $("sqlModal").hidden = false; };
 $("runRawSqlBtn").onclick = () => executeSqlQuery($("sqlCodeIn").value);
@@ -1417,14 +1552,18 @@ $("sqlAiGenBtn").onclick = async () => {
 $("exportSqlSiteBtn").onclick = () => {
   if(!lastSqlHtmlTable) executeSqlQuery($("sqlCodeIn").value);
   setTimeout(() => {
-    S.files["index.html"] = S.files["index.html"].replace("</body>", `  <section style="max-width:800px;margin:20px auto;padding:16px;background:#141824;border-radius:12px"><h3>SQL Data</h3>${lastSqlHtmlTable}</section>\n</body>`);
+    S.files["index.html"] = S.files["index.html"].replace("</body>", `  <section style="max-width:800px;margin:20px auto;padding:16px;background:#151820;border-radius:12px"><h3>SQL Data</h3>${lastSqlHtmlTable}</section>\n</body>`);
     $("sqlModal").hidden = true; renderFiles(); renderPreview();
   }, 250);
 };
 
-/* Pro Skill 2: Song Generator */
+/* Pro Skill 2: Improved & Clean Song Generator */
 let audioCtx = null, songTimer = null;
-function stopSong(){ if(songTimer){ clearInterval(songTimer); songTimer = null; } if("speechSynthesis" in window) speechSynthesis.cancel(); $("songStatus").textContent = "נעצר."; }
+function stopSong(){
+  if(songTimer){ clearInterval(songTimer); songTimer = null; }
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  $("songStatus").textContent = "הנגינה נעצרה.";
+}
 function playSynthBeatAndMelody(style, mood){
   stopSong();
   const AudioCtor = window.AudioContext || window.webkitAudioContext; if(!AudioCtor) return;
@@ -1438,37 +1577,38 @@ function playSynthBeatAndMelody(style, mood){
     const now = audioCtx.currentTime;
     if(step % 4 === 0){
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.frequency.setValueAtTime(140, now); o.frequency.exponentialRampToValueAtTime(38, now + 0.16);
-      g.gain.setValueAtTime(0.4, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-      o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.19);
+      o.frequency.setValueAtTime(135, now); o.frequency.exponentialRampToValueAtTime(38, now + 0.15);
+      g.gain.setValueAtTime(0.35, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+      o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.18);
     }
     const m = audioCtx.createOscillator(), mg = audioCtx.createGain();
-    m.type = style === "electronic" ? "sawtooth" : "sine";
+    m.type = style === "electronic" ? "sawtooth" : "triangle";
     m.frequency.setValueAtTime(notes[step % notes.length], now);
-    mg.gain.setValueAtTime(0.12, now); mg.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-    m.connect(mg); mg.connect(audioCtx.destination); m.start(now); m.stop(now + 0.26);
+    mg.gain.setValueAtTime(0.11, now); mg.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    m.connect(mg); mg.connect(audioCtx.destination); m.start(now); m.stop(now + 0.25);
     step++;
   }, stepMs);
 }
 $("openSongSkillBtn").onclick = () => { if(requirePro()) $("songModal").hidden = false; };
 $("stopSongBtn").onclick = stopSong;
 $("genLyricsBtn").onclick = async () => {
-  const topic = $("songTopicIn").value.trim() || "מוזיקה וחלומות";
-  const lyrics = await askAI("Write a short 6-line Hebrew song.", topic);
-  $("songLyricsIn").value = lyrics || "עולים על הביט, הקצב מדבר\nכל מילה היא ניצחון, שום דבר לא נשבר\nשיר חדש נולד עכשיו למאזינים\nעם קצב אמיתי וצלילים חדים!";
+  const topic = $("songTopicIn").value.trim() || "התמדה ודרך חדשה";
+  const style = $("songStyle").value;
+  const lyrics = await askAI(`Write clean, rhyming Hebrew song lyrics (6 lines) in ${style} style about: ${topic}. No extra commentary.`, topic);
+  $("songLyricsIn").value = lyrics || `צועד קדימה בקצב מדויק\nכל אתגר הופך למדויק\nמילה אחרי מילה, בונה את הדרך\nבלי לוותר, ממשיך עד הערך\nקצב עולה, הצליל מתבהר\nשיר חדש נשמע עכשיו ברור יותר.`;
 };
 $("playSongBtn").onclick = () => {
   const style = $("songStyle").value, mood = $("songMood").value, lyrics = $("songLyricsIn").value.trim();
   playSynthBeatAndMelody(style, mood);
-  $("songStatus").textContent = "מנגן שיר למאזינים...";
+  $("songStatus").textContent = `מנגן (${style}, ${mood})...`;
   if(lyrics && "speechSynthesis" in window){
     const u = new SpeechSynthesisUtterance(lyrics); u.lang = /[א-ת]/.test(lyrics) ? "he-IL" : "en-US";
     u.onend = stopSong; speechSynthesis.speak(u);
   }
 };
 $("embedSongSiteBtn").onclick = () => {
-  const lyrics = $("songLyricsIn").value.trim() || "שיר מקורי";
-  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <section style="max-width:660px;margin:20px auto;padding:18px;background:#141824;border-radius:14px;text-align:center"><h3>🎵 נגן שיר</h3><p style="white-space:pre-wrap;margin:10px 0">${lyrics}</p><button onclick="const u=new SpeechSynthesisUtterance(this.previousElementSibling.textContent);u.lang='he-IL';speechSynthesis.speak(u);" style="background:#00d4ff;color:#000;border:0;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer">▶ השמע</button></section>\n</body>`);
+  const lyrics = escapeHtml($("songLyricsIn").value.trim() || "שיר מקורי");
+  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <section style="max-width:660px;margin:20px auto;padding:18px;background:#151820;border:1px solid #292e3d;border-radius:12px;text-align:center"><h3>נגן שיר</h3><p style="white-space:pre-wrap;margin:10px 0">${lyrics}</p><button onclick="const u=new SpeechSynthesisUtterance(this.previousElementSibling.textContent);u.lang='he-IL';speechSynthesis.speak(u);" style="background:#22b8cf;color:#080a0e;border:0;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer">השמע</button></section>\n</body>`);
   $("songModal").hidden = true; renderFiles(); renderPreview();
 };
 
@@ -1500,7 +1640,7 @@ $("speakNowBtn").onclick = () => {
 };
 $("embedTtsSiteBtn").onclick = () => {
   const txt = $("ttsTextIn").value.trim() || "שלום!";
-  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <div style="max-width:660px;margin:16px auto;padding:14px;background:#141824;border-radius:12px;display:flex;justify-content:space-between;align-items:center"><span>🎙️ ${txt}</span><button onclick="const u=new SpeechSynthesisUtterance(${JSON.stringify(txt)});u.lang='he-IL';speechSynthesis.speak(u);" style="background:#ff7849;color:#000;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer">🔊 הקרא</button></div>\n</body>`);
+  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <div style="max-width:660px;margin:16px auto;padding:14px;background:#151820;border:1px solid #292e3d;border-radius:12px;display:flex;justify-content:space-between;align-items:center"><span>${escapeHtml(txt)}</span><button onclick="const u=new SpeechSynthesisUtterance(${JSON.stringify(txt)});u.lang='he-IL';speechSynthesis.speak(u);" style="background:#e86a3e;color:#0e1015;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer">הקרא</button></div>\n</body>`);
   $("ttsModal").hidden = true; renderFiles(); renderPreview();
 };
 
@@ -1543,24 +1683,20 @@ function startVideoCanvasLoop(){
     if(vidHasRealSource && vidElement.readyState >= 2){
       ctx.drawImage(vidElement, 0, 0, canvas.width, canvas.height);
     } else {
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, "#0f172a"); grad.addColorStop(1, "#1e1b4b");
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      for(let i = 0; i < 5; i++){
-        ctx.beginPath();
-        ctx.arc(320 + Math.cos(t + i) * 150, 180 + Math.sin(t * 1.2 + i) * 75, 24 + i * 4, 0, Math.PI * 2);
-        ctx.fillStyle = i % 2 === 0 ? "rgba(0,212,255,0.28)" : "rgba(255,120,73,0.28)";
-        ctx.fill();
-      }
+      ctx.fillStyle = "#11141c"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+      ctx.arc(320 + Math.cos(t) * 120, 180 + Math.sin(t) * 60, 32, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(232,106,62,0.35)";
+      ctx.fill();
     }
     ctx.restore();
     if(vidEditState.subtitleText){
       ctx.save();
-      ctx.font = "800 28px Heebo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      const y = vidEditState.subtitlePos === "top" ? 52 : (vidEditState.subtitlePos === "center" ? canvas.height / 2 : canvas.height - 46);
+      ctx.font = "800 26px Heebo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const y = vidEditState.subtitlePos === "top" ? 50 : (vidEditState.subtitlePos === "center" ? canvas.height / 2 : canvas.height - 44);
       const w = ctx.measureText(vidEditState.subtitleText).width;
       ctx.fillStyle = "rgba(0,0,0,0.75)";
-      ctx.fillRect((canvas.width - w) / 2 - 18, y - 22, w + 36, 44);
+      ctx.fillRect((canvas.width - w) / 2 - 16, y - 20, w + 32, 40);
       ctx.fillStyle = vidEditState.subtitleColor;
       ctx.fillText(vidEditState.subtitleText, canvas.width / 2, y);
       ctx.restore();
@@ -1601,7 +1737,7 @@ $("downloadEditedVidBtn").onclick = () => {
 };
 $("embedVidSiteBtn").onclick = () => {
   const dataUrl = $("vidCanvas").toDataURL("image/png");
-  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <div style="text-align:center;margin:20px"><img src="${dataUrl}" style="max-width:420px;border-radius:12px"></div>\n</body>`);
+  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <div style="text-align:center;margin:20px"><img src="${dataUrl}" alt="סרטון" style="max-width:420px;border-radius:12px"></div>\n</body>`);
   $("videoModal").hidden = true; renderFiles(); renderPreview();
 };
 
@@ -1609,10 +1745,10 @@ $("embedVidSiteBtn").onclick = () => {
 $("aiBotWidgetBtn").onclick = () => {
   if(!requirePro()) return;
   const botHtml = `
-  <div style="position:fixed;bottom:18px;left:18px;background:#141824;color:#fff;border:1px solid #00d4ff;border-radius:14px;padding:12px;width:250px;z-index:99">
-    <strong>🤖 עוזר האתר</strong>
-    <div id="botAns" style="font-size:.82rem;margin:8px 0;color:#cbd5e1">שאל אותי על האתר</div>
-    <button onclick="document.getElementById('botAns').textContent='השירות פעיל 24/7!'" style="background:#00d4ff;color:#000;border:0;padding:5px 10px;border-radius:7px;font-weight:700;cursor:pointer">שאל שאלה</button>
+  <div style="position:fixed;bottom:18px;left:18px;background:#151820;color:#eef0f5;border:1px solid #292e3d;border-radius:12px;padding:12px;width:245px;z-index:99">
+    <strong>עוזר האתר</strong>
+    <div id="botAns" style="font-size:.82rem;margin:8px 0;color:#9ba1b5">שאל אותי על האתר</div>
+    <button onclick="document.getElementById('botAns').textContent='השירות פעיל 24/7!'" style="background:#22b8cf;color:#080a0e;border:0;padding:5px 10px;border-radius:7px;font-weight:700;cursor:pointer">שאל שאלה</button>
   </div>`;
   S.files["index.html"] = S.files["index.html"].replace("</body>", botHtml + "\n</body>");
   save(); renderFiles(); renderPreview(); logTerm("Added site chatbot widget.");
@@ -1653,7 +1789,7 @@ document.querySelectorAll("[data-legal]").forEach(btn => {
 /* Boot */
 if(S.highContrast){ document.documentElement.dataset.contrast = "high"; document.documentElement.style.fontSize = S.fontSize + "px"; }
 updateAccessUI();
-renderGoogle();
+renderAccountCard();
 renderSidebarLists();
 renderMsgs();
 if(S.mode !== "chat") setMode(S.mode);

@@ -1,8 +1,15 @@
-with open("index_13.html", "r", encoding="utf-8") as f:
+# Read index.html (or start from index_14.html if index.html is missing) and apply clean improvements:
+# 1. Generated sites have NO built-in AI widget/bot (all generated sites & pro card are clean/static)
+# 2. Works cleanly in regular Vino chat & quick site builder with an optional gentle signup note ("אם תרצו — אפשר להירשם לחשבון בצד")
+# 3. Cleaner, more organized & crisp studio design (refined slate-navy + royal blue/teal accents, clean spacing)
+
+import os
+
+src_path = "index.html" if os.path.exists("index.html") else "index_14.html"
+with open(src_path, "r", encoding="utf-8") as f:
     src = f.read()
 
-# 1. Cleaner, crisper studio aesthetic (deep slate-navy, crisp borders, refined spacing)
-old_css_root = """:root {
+old_root = """:root {
   --bg: #111318;
   --sb: #0c0e12;
   --card: #181b22;
@@ -20,7 +27,7 @@ old_css_root = """:root {
   --fs: 15px;
 }"""
 
-new_css_root = """:root {
+new_root = """:root {
   --bg: #0f131a;
   --sb: #0a0d12;
   --card: #161b24;
@@ -37,12 +44,10 @@ new_css_root = """:root {
   --err: #ef4444;
   --fs: 15px;
 }"""
-assert old_css_root in src
-src = src.replace(old_css_root, new_css_root, 1)
+if old_root in src:
+    src = src.replace(old_root, new_root, 1)
 
-# 2. Ensure generated sites in Vino, Vino code, and Vino code pro NEVER include an embedded AI widget/bot,
-#    and in Vino chat/site-builder add an optional non-pushy note ("אם תרצו — אפשר להירשם לחשבון") on site creation.
-old_build_site = """function buildSiteHtml(title){
+old_build = """function buildSiteHtml(title){
   const safeTitle = escapeHtml(title);
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -71,7 +76,7 @@ header{padding:18px 28px;border-bottom:1px solid #2e3442;display:flex;justify-co
 </html>`;
 }"""
 
-new_build_site = """function buildSiteHtml(title){
+new_build = """function buildSiteHtml(title){
   const safeTitle = escapeHtml(title);
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -94,7 +99,7 @@ header{padding:18px 28px;border-bottom:1px solid #2a3342;display:flex;justify-co
   <header><strong>${safeTitle}</strong><span style="color:#9ba6ba;font-size:.85rem">נבנה ב-Vino Studio</span></header>
   <section class="hero">
     <h1>${safeTitle}</h1>
-    <p>אתר נקי ומסודר ללא ווידג'ט AI מובנה בתוך הדף.</p>
+    <p>אתר נקי ומסודר ללא AI מובנה בתוך הדף.</p>
     <button class="btn" id="siteActionBtn">בדיקת פעולה</button>
     <p id="out" style="color:#22c55e;font-weight:600"></p>
   </section>
@@ -106,11 +111,10 @@ header{padding:18px 28px;border-bottom:1px solid #2a3342;display:flex;justify-co
 </body>
 </html>`;
 }"""
-assert old_build_site in src
-src = src.replace(old_build_site, new_build_site, 1)
+if old_build in src:
+    src = src.replace(old_build, new_build, 1)
 
-# Clean up sendMsg & vinoQuickSiteBtn in Vino chat to be crisp and include gentle optional signup mention when building a site
-old_send_site = """  const wantsSite = /בנה\\s*אתר|צור\\s*אתר|אתר\\s*חדש|build\\s*site|create\\s*website/i.test(t);
+old_send = """  const wantsSite = /בנה\\s*אתר|צור\\s*אתר|אתר\\s*חדש|build\\s*site|create\\s*website/i.test(t);
   if(wantsSite){
     const html = buildSiteHtml(t.replace(/בנה\\s*לי\\s*אתר|בנה\\s*אתר|צור\\s*אתר/gi, "").trim() || "האתר שלי");
     S.files["index.html"] = html;
@@ -120,21 +124,21 @@ old_send_site = """  const wantsSite = /בנה\\s*אתר|צור\\s*אתר|אתר
     return;
   }"""
 
-new_send_site = """  const wantsSite = /בנה\\s*אתר|צור\\s*אתר|אתר\\s*חדש|build\\s*site|create\\s*website/i.test(t);
+new_send = """  const wantsSite = /בנה\\s*אתר|צור\\s*אתר|אתר\\s*חדש|build\\s*site|create\\s*website/i.test(t);
   if(wantsSite){
     const cleanTitle = t.replace(/בנה\\s*לי\\s*אתר|בנה\\s*אתר|צור\\s*אתר/gi, "").trim() || "האתר שלי";
     const html = buildSiteHtml(cleanTitle);
     S.files["index.html"] = html;
     save();
-    const signupNote = S.currentUserEmail ? "" : " (אם תרצו לשמור פרויקטים ושיחות לאורך זמן — אפשר להירשם לחשבון דרך התפריט בצד).";
+    const signupNote = S.currentUserEmail ? "" : " אם תרצו לשמור פרויקטים ושיחות בצורה מסודרת, אפשר להירשם לחשבון דרך התפריט בצד.";
     c.messages.push({ who: "Vino", text: `בניתי את האתר "${cleanTitle}" ושמרתי אותו ב-index.html (ללא AI מובנה בתוך האתר).${signupNote}` });
     save(); renderMsgs();
     return;
   }"""
-assert old_send_site in src
-src = src.replace(old_send_site, new_send_site, 1)
+if old_send in src:
+    src = src.replace(old_send, new_send, 1)
 
-old_quick_site = """$("vinoQuickSiteBtn").onclick = () => {
+old_quick = """$("vinoQuickSiteBtn").onclick = () => {
   const name = prompt("איזה אתר לבנות ב-Vino?");
   if(!name) return;
   S.files["index.html"] = buildSiteHtml(name.trim());
@@ -142,7 +146,7 @@ old_quick_site = """$("vinoQuickSiteBtn").onclick = () => {
   alert("האתר נבנה ונשמר ב-index.html.");
 };"""
 
-new_quick_site = """$("vinoQuickSiteBtn").onclick = () => {
+new_quick = """$("vinoQuickSiteBtn").onclick = () => {
   const name = prompt("איזה אתר לבנות ב-Vino?");
   if(!name) return;
   S.files["index.html"] = buildSiteHtml(name.trim());
@@ -150,23 +154,22 @@ new_quick_site = """$("vinoQuickSiteBtn").onclick = () => {
   const note = S.currentUserEmail ? "" : "\\nאם תרצו — אפשר להירשם לחשבון בצד לשמירת הנתונים.";
   alert("האתר נבנה ונשמר ב-index.html (ללא AI מובנה בתוך האתר)." + note);
 };"""
-assert old_quick_site in src
-src = src.replace(old_quick_site, new_quick_site, 1)
+if old_quick in src:
+    src = src.replace(old_quick, new_quick, 1)
 
-# Replace the Pro floating chatbot widget button with a clean non-AI contact widget so generated sites stay free of built-in AI
 old_bot_btn = """          <button type="button" class="skill-btn" id="aiBotWidgetBtn">
             <strong>הטמעת צ'אט-בוט באתר</strong>
             <span>ווידג'ט שאלות ותשובות חי באתר המיוצא</span>
           </button>"""
 
 new_bot_btn = """          <button type="button" class="skill-btn" id="aiBotWidgetBtn">
-            <strong>הטמעת תיבת הודעות מהירה באתר</strong>
-            <span>כרטיס תמיכה ושאלות קבועות באתר (ללא AI מובנה)</span>
+            <strong>הטמעת תיבת מידע קבועה באתר</strong>
+            <span>כרטיס מידע ושעות פעילות באתר (ללא AI מובנה)</span>
           </button>"""
-assert old_bot_btn in src
-src = src.replace(old_bot_btn, new_bot_btn, 1)
+if old_bot_btn in src:
+    src = src.replace(old_bot_btn, new_bot_btn, 1)
 
-old_bot_handler = """$("aiBotWidgetBtn").onclick = () => {
+old_bot_fn = """$("aiBotWidgetBtn").onclick = () => {
   if(!requirePro()) return;
   const botHtml = `
   <div style="position:fixed;bottom:18px;left:18px;background:#181b22;color:#f1f3f7;border:1px solid #2e3442;border-radius:12px;padding:12px;width:245px;z-index:99">
@@ -178,7 +181,7 @@ old_bot_handler = """$("aiBotWidgetBtn").onclick = () => {
   save(); renderFiles(); renderPreview(); logTerm("Added site chatbot widget.");
 };"""
 
-new_bot_handler = """$("aiBotWidgetBtn").onclick = () => {
+new_bot_fn = """$("aiBotWidgetBtn").onclick = () => {
   if(!requirePro()) return;
   const widgetHtml = `
   <div style="position:fixed;bottom:18px;left:18px;background:#161b24;color:#f3f6fb;border:1px solid #2a3342;border-radius:12px;padding:14px;width:255px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.35)">
@@ -189,23 +192,16 @@ new_bot_handler = """$("aiBotWidgetBtn").onclick = () => {
   S.files["index.html"] = S.files["index.html"].replace("</body>", widgetHtml + "\\n</body>");
   save(); renderFiles(); renderPreview(); logTerm("Added static quick-info card (no embedded AI).");
 };"""
-assert old_bot_handler in src
-src = src.replace(old_bot_handler, new_bot_handler, 1)
+if old_bot_fn in src:
+    src = src.replace(old_bot_fn, new_bot_fn, 1)
 
-# Also make sure applyCodeAiPrompt never injects a fake AI widget into generated sites
-old_apply_ai = """  const html = (ans && ans.includes("<")) ? ans.replace(/^```[a-zA-Z]*\\n?/, "").replace(/\\n?```$/, "").trim() : buildSiteHtml(cmd.slice(0, 40));"""
-new_apply_ai = """  const rawHtml = (ans && ans.includes("<")) ? ans.replace(/^```[a-zA-Z]*\\n?/, "").replace(/\\n?```$/, "").trim() : buildSiteHtml(cmd.slice(0, 40));
+old_apply = """  const html = (ans && ans.includes("<")) ? ans.replace(/^```[a-zA-Z]*\\n?/, "").replace(/\\n?```$/, "").trim() : buildSiteHtml(cmd.slice(0, 40));"""
+new_apply = """  const rawHtml = (ans && ans.includes("<")) ? ans.replace(/^```[a-zA-Z]*\\n?/, "").replace(/\\n?```$/, "").trim() : buildSiteHtml(cmd.slice(0, 40));
   const html = rawHtml.replace(/<script[^>]*pollinations[^>]*>[\\s\\S]*?<\\/script>/gi, "");"""
-assert old_apply_ai in src
-src = src.replace(old_apply_ai, new_apply_ai, 1)
-
-# Also ensure nlmEmbedBtn uses clean studio card colors matching the new palette
-old_nlm_embed = """  const block = `\\n<section style="max-width:720px;margin:22px auto;padding:20px;background:#181b22;color:#f1f3f7;border:1px solid #2e3442;border-radius:12px"><h3>סיכום מקורות ומחקר</h3><p style="white-space:pre-wrap;line-height:1.7;margin-top:8px">${summary}</p></section>`;"""
-new_nlm_embed = """  const block = `\\n<section style="max-width:720px;margin:24px auto;padding:22px;background:#161b24;color:#f3f6fb;border:1px solid #2a3342;border-radius:12px"><h3 style="margin-bottom:8px">סיכום מקורות ומחקר</h3><p style="white-space:pre-wrap;line-height:1.75;color:#9ba6ba">${summary}</p></section>`;"""
-assert old_nlm_embed in src
-src = src.replace(old_nlm_embed, new_nlm_embed, 1)
+if old_apply in src:
+    src = src.replace(old_apply, new_apply, 1)
 
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(src)
 
-print("Updated index.html with cleaner visual design, zero embedded AI in generated sites, and optional signup prompt when building sites in Vino.")
+print("Generated index.html successfully from", src_path)

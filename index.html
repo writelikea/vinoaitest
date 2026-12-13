@@ -1,268 +1,211 @@
-with open("index.html", "r", encoding="utf-8") as f:
+with open("index_13.html", "r", encoding="utf-8") as f:
     src = f.read()
 
-# 1. Add unique AI profile indicators & NotebookLM + Nano Banana 3 modals + dock buttons
-old_code_ai_bar = """        <!-- Regular AI Assistant inside Vino code & Vino code pro -->
-        <div class="code-ai-bar">
-          <div class="code-ai-out" id="codeAiOut">עוזר AI רגיל מוכן כאן בתוך העורך — שאל שאלה, בקש הסבר, או הנחה שינוי קוד.</div>
-          <div class="code-ai-row">
-            <input type="text" id="codeAiIn" placeholder="צ'אט AI רגיל (למשל: הסבר לי איך עובד הקוד או עזור לי בניסוח)...">
-            <button type="button" class="btn" id="codeAiAskBtn" style="padding:5px 11px;font-size:.78rem">שאל AI</button>
-            <button type="button" class="btn-p" id="codeAiApplyBtn" style="padding:5px 11px;font-size:.78rem">בנה/עדכן קוד</button>
-          </div>
-        </div>"""
-
-new_code_ai_bar = """        <!-- Unique AI per workspace (Vino code vs Vino code pro) -->
-        <div class="code-ai-bar">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <strong id="uniqueAiBadge" style="font-size:.78rem;color:var(--accent)">Vino code AI — מנוע בניה, ארכיטקטורה, תלת-ממד ו-SEO</strong>
-            <span class="hint" id="uniqueAiSub">מתמקד במבנה קוד, עיצוב ממשק, אופטימיזציה ותיקון באגים</span>
-          </div>
-          <div class="code-ai-out" id="codeAiOut">עוזר ה-AI הייחודי של המסלול מוכן כאן — שאל שאלה מקצועית או הנחה שינוי קוד.</div>
-          <div class="code-ai-row">
-            <input type="text" id="codeAiIn" placeholder="הנחה את ה-AI הייחודי של המסלול (שאלה, תכנון, או בנייה ועדכון קוד)...">
-            <button type="button" class="btn" id="codeAiAskBtn" style="padding:5px 11px;font-size:.78rem">שאל AI</button>
-            <button type="button" class="btn-p" id="codeAiApplyBtn" style="padding:5px 11px;font-size:.78rem">בנה/עדכן קוד</button>
-          </div>
-        </div>"""
-
-assert old_code_ai_bar in src, "code-ai-bar not found"
-src = src.replace(old_code_ai_bar, new_code_ai_bar, 1)
-
-old_pro_dock_end = """          <button type="button" class="skill-btn" id="openFormBuilderBtn">
-            <strong>מחולל טפסים ודפי נחיתה Pro</strong>
-            <span>יצירת טופס יצירת קשר ודף נחיתה מלא</span>
-          </button>
-        </div>"""
-
-new_pro_dock_end = """          <button type="button" class="skill-btn" id="openFormBuilderBtn">
-            <strong>מחולל טפסים ודפי נחיתה Pro</strong>
-            <span>יצירת טופס יצירת קשר ודף נחיתה מלא</span>
-          </button>
-          <button type="button" class="skill-btn" id="openNotebookLmBtn">
-            <strong>סטודיו מקורות ומחקר (בסגנון NotebookLM)</strong>
-            <span>סיכום מקורות, מדריך לימוד, פודקאסט ושאלות מהמקורות</span>
-          </button>
-          <button type="button" class="skill-btn" id="openNanoBananaBtn">
-            <strong>סטודיו ויז'ואל וסגנונות (בסגנון Nano Banana 3)</strong>
-            <span>מחולל קונספטים, פלטות, סצנות והטמעה באתר</span>
-          </button>
-        </div>"""
-
-assert old_pro_dock_end in src, "pro dock end not found"
-src = src.replace(old_pro_dock_end, new_pro_dock_end, 1)
-
-modals_to_insert = """
-<!-- 6. NotebookLM-style Sources & Study Studio Modal -->
-<div class="modal-bg" id="notebookLmModal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="nlmTitle">
-    <div class="dlg-h">
-      <strong id="nlmTitle">סטודיו מקורות ומחקר — בסגנון NotebookLM (Vino code pro)</strong>
-      <button type="button" class="btn" data-close="notebookLmModal">✕</button>
-    </div>
-    <p class="hint">הדבק מקורות, סיכומים או חומר לימוד. המערכת תייצר תקציר מבוסס מקורות, נקודות מפתח, תסריט פודקאסט ושאלות הבנה, ותוכל להטמיע כרטיסי לימוד באתר.</p>
-    <textarea id="nlmSourcesIn" class="inp" rows="5" placeholder="הדבק כאן טקסט מקור, מאמר, סיכום שיעור או הערות פרויקט..."></textarea>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn-pro" id="nlmAnalyzeBtn">נתח מקורות וסכם</button>
-      <button type="button" class="btn" id="nlmPodcastBtn">צור תסריט פודקאסט</button>
-      <button type="button" class="btn" id="nlmQuizBtn">צור שאלות מתוך המקורות</button>
-      <button type="button" class="btn-p" id="nlmEmbedBtn">הטמע כרטיס ידע באתר</button>
-    </div>
-    <div id="nlmOut" class="code-ai-out" style="max-height:190px">הזן מקורות ולחץ על אחת הפעולות.</div>
-  </div>
-</div>
-
-<!-- 7. Nano Banana 3-style Visual & Scene Studio Modal -->
-<div class="modal-bg" id="nanoBananaModal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="nbTitle">
-    <div class="dlg-h">
-      <strong id="nbTitle">סטודיו ויז'ואל וסגנונות — בסגנון Nano Banana 3 (Vino code pro)</strong>
-      <button type="button" class="btn" data-close="nanoBananaModal">✕</button>
-    </div>
-    <p class="hint">בחר סגנון ויז'ואל, צבעוניות והרכב סצנה ליצירת באנר/כרטיס ויז'ואלי מהיר עם תצוגה מקדימה והטמעה ישירה באתר.</p>
-    <div class="row-3">
-      <div>
-        <label class="hint" for="nbPromptIn">נושא הסצנה / המוצר:</label>
-        <input type="text" id="nbPromptIn" class="inp" placeholder="למשל: השקת אפליקציה חדשנית">
-      </div>
-      <div>
-        <label class="hint" for="nbStyleSel">סגנון ויז'ואלי:</label>
-        <select id="nbStyleSel" class="inp">
-          <option value="neon-studio">סטודיו דיגיטלי מודרני</option>
-          <option value="clean-editorial">עריכה נקייה ומינימלית</option>
-          <option value="bold-poster">פוסטר השקה נועז</option>
-          <option value="warm-craft">אומנות ויצירה חמה</option>
-        </select>
-      </div>
-      <div>
-        <label class="hint" for="nbAccentSel">צבע דומיננטי:</label>
-        <select id="nbAccentSel" class="inp">
-          <option value="#e56336">כתום סטודיו</option>
-          <option value="#26b7ce">טורקיז Pro</option>
-          <option value="#f5a623">זהב חם</option>
-          <option value="#34c759">ירוק חי</option>
-        </select>
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn-pro" id="nbRenderBtn">צור יצירה ויז'ואלית</button>
-      <button type="button" class="btn-p" id="nbEmbedSiteBtn">הטמע באתר שלי</button>
-    </div>
-    <canvas id="nbCanvas" width="640" height="260" style="width:100%;max-height:260px;border-radius:10px;border:1px solid var(--border);background:#111318"></canvas>
-  </div>
-</div>
-"""
-
-src = src.replace("<!-- Plans Modal -->", modals_to_insert + "\n<!-- Plans Modal -->", 1)
-
-old_set_mode_tail = """  updateAccessUI();
-  save();
-  if(m !== "chat"){ renderFiles(); renderPreview(); }
+# 1. Cleaner, crisper studio aesthetic (deep slate-navy, crisp borders, refined spacing)
+old_css_root = """:root {
+  --bg: #111318;
+  --sb: #0c0e12;
+  --card: #181b22;
+  --card2: #20242e;
+  --border: #2e3442;
+  --ink: #f1f3f7;
+  --mute: #9ea5b8;
+  --accent: #e56336;
+  --accent-soft: rgba(229, 99, 54, 0.14);
+  --pro: #26b7ce;
+  --pro-soft: rgba(38, 183, 206, 0.14);
+  --ok: #34c759;
+  --warn: #f5a623;
+  --err: #ff453a;
+  --fs: 15px;
 }"""
 
-new_set_mode_tail = """  syncUniqueAiForMode(m);
-  updateAccessUI();
-  save();
-  if(m !== "chat"){ renderFiles(); renderPreview(); }
+new_css_root = """:root {
+  --bg: #0f131a;
+  --sb: #0a0d12;
+  --card: #161b24;
+  --card2: #1e2531;
+  --border: #2a3342;
+  --ink: #f3f6fb;
+  --mute: #9ba6ba;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --pro: #14b8a6;
+  --pro-soft: rgba(20, 184, 166, 0.14);
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --err: #ef4444;
+  --fs: 15px;
+}"""
+assert old_css_root in src
+src = src.replace(old_css_root, new_css_root, 1)
+
+# 2. Ensure generated sites in Vino, Vino code, and Vino code pro NEVER include an embedded AI widget/bot,
+#    and in Vino chat/site-builder add an optional non-pushy note ("אם תרצו — אפשר להירשם לחשבון") on site creation.
+old_build_site = """function buildSiteHtml(title){
+  const safeTitle = escapeHtml(title);
+  return `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${safeTitle}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#111318;color:#f1f3f7;line-height:1.6}
+header{padding:18px 28px;border-bottom:1px solid #2e3442;display:flex;justify-content:space-between;align-items:center}
+.hero{max-width:780px;margin:48px auto;padding:0 24px;text-align:center;display:grid;gap:16px}
+.hero h1{font-size:2.1rem;color:#f1f3f7}
+.btn{background:#e56336;color:#111318;border:0;padding:11px 22px;border-radius:8px;font-weight:700;cursor:pointer;justify-self:center}
+</style>
+</head>
+<body>
+  <header><strong>${safeTitle}</strong><span>Vino Studio</span></header>
+  <section class="hero">
+    <h1>${safeTitle}</h1>
+    <p>אתר מלא שנבנה ב-Vino Studio.</p>
+    <button class="btn" onclick="document.getElementById('out').textContent='האתר פעיל!'">לחץ כאן</button>
+    <p id="out"></p>
+  </section>
+</body>
+</html>`;
 }"""
 
-assert old_set_mode_tail in src, "setMode tail not found"
-src = src.replace(old_set_mode_tail, new_set_mode_tail, 1)
+new_build_site = """function buildSiteHtml(title){
+  const safeTitle = escapeHtml(title);
+  return `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${safeTitle}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Heebo",system-ui,sans-serif}
+body{background:#0f131a;color:#f3f6fb;line-height:1.65}
+header{padding:18px 28px;border-bottom:1px solid #2a3342;display:flex;justify-content:space-between;align-items:center;background:#0a0d12}
+.hero{max-width:780px;margin:52px auto;padding:36px 28px;text-align:center;display:grid;gap:16px;background:#161b24;border:1px solid #2a3342;border-radius:14px}
+.hero h1{font-size:2rem;color:#f3f6fb;font-weight:800}
+.hero p{color:#9ba6ba}
+.btn{background:#3b82f6;color:#ffffff;border:0;padding:11px 24px;border-radius:8px;font-weight:700;cursor:pointer;justify-self:center}
+.btn:hover{filter:brightness(1.08)}
+</style>
+</head>
+<body>
+  <header><strong>${safeTitle}</strong><span style="color:#9ba6ba;font-size:.85rem">נבנה ב-Vino Studio</span></header>
+  <section class="hero">
+    <h1>${safeTitle}</h1>
+    <p>אתר נקי ומסודר ללא ווידג'ט AI מובנה בתוך הדף.</p>
+    <button class="btn" id="siteActionBtn">בדיקת פעולה</button>
+    <p id="out" style="color:#22c55e;font-weight:600"></p>
+  </section>
+  <script>
+    document.getElementById('siteActionBtn').addEventListener('click', function(){
+      document.getElementById('out').textContent = 'האתר מוכן ופועל בצורה חלקה.';
+    });
+  <\/script>
+</body>
+</html>`;
+}"""
+assert old_build_site in src
+src = src.replace(old_build_site, new_build_site, 1)
 
-js_additions = """
-/* Unique AI per mode (Vino code vs Vino code pro) */
-function syncUniqueAiForMode(m){
-  if(m === "pro"){
-    $("uniqueAiBadge").textContent = "Vino code pro AI — מנוע מחקר מקורות, מדיה, SQL וצמיחה";
-    $("uniqueAiBadge").style.color = "var(--pro)";
-    $("uniqueAiSub").textContent = "מתמקד בניתוח מקורות, קול/שיר/וידאו, מסדי נתונים ודפי נחיתה מתקדמים";
-  } else {
-    $("uniqueAiBadge").textContent = "Vino code AI — מנוע בניה, ארכיטקטורה, תלת-ממד ו-SEO";
-    $("uniqueAiBadge").style.color = "var(--accent)";
-    $("uniqueAiSub").textContent = "מתמקד במבנה קוד, עיצוב ממשק, אופטימיזציה ותיקון באגים";
-  }
-}
+# Clean up sendMsg & vinoQuickSiteBtn in Vino chat to be crisp and include gentle optional signup mention when building a site
+old_send_site = """  const wantsSite = /בנה\\s*אתר|צור\\s*אתר|אתר\\s*חדש|build\\s*site|create\\s*website/i.test(t);
+  if(wantsSite){
+    const html = buildSiteHtml(t.replace(/בנה\\s*לי\\s*אתר|בנה\\s*אתר|צור\\s*אתר/gi, "").trim() || "האתר שלי");
+    S.files["index.html"] = html;
+    save();
+    c.messages.push({ who: "Vino", text: "בניתי את האתר ושמרתי אותו ב-index.html." });
+    save(); renderMsgs();
+    return;
+  }"""
 
-function getUniqueAiRole(){
-  if(S.mode === "pro"){
-    return "You are Vino code pro AI: an advanced creative, research, data, and media engineering assistant in Hebrew. Give structured, high-value answers tailored to source synthesis, audio/video/song workflows, SQL data, and landing conversion.";
-  }
-  return "You are Vino code AI: a precision web architecture, UI/UX, 3D/interactive HTML/CSS/JS, SEO, and code-quality assistant in Hebrew. Give concise, practical engineering answers.";
-}
+new_send_site = """  const wantsSite = /בנה\\s*אתר|צור\\s*אתר|אתר\\s*חדש|build\\s*site|create\\s*website/i.test(t);
+  if(wantsSite){
+    const cleanTitle = t.replace(/בנה\\s*לי\\s*אתר|בנה\\s*אתר|צור\\s*אתר/gi, "").trim() || "האתר שלי";
+    const html = buildSiteHtml(cleanTitle);
+    S.files["index.html"] = html;
+    save();
+    const signupNote = S.currentUserEmail ? "" : " (אם תרצו לשמור פרויקטים ושיחות לאורך זמן — אפשר להירשם לחשבון דרך התפריט בצד).";
+    c.messages.push({ who: "Vino", text: `בניתי את האתר "${cleanTitle}" ושמרתי אותו ב-index.html (ללא AI מובנה בתוך האתר).${signupNote}` });
+    save(); renderMsgs();
+    return;
+  }"""
+assert old_send_site in src
+src = src.replace(old_send_site, new_send_site, 1)
 
-$("codeAiAskBtn").onclick = async () => {
-  const q = $("codeAiIn").value.trim(); if(!q) return;
-  $("codeAiOut").textContent = "חושב...";
-  const ans = await askAI(getUniqueAiRole(), q);
-  $("codeAiOut").textContent = ans || "הבקשה נקלטה.";
-};
+old_quick_site = """$("vinoQuickSiteBtn").onclick = () => {
+  const name = prompt("איזה אתר לבנות ב-Vino?");
+  if(!name) return;
+  S.files["index.html"] = buildSiteHtml(name.trim());
+  save();
+  alert("האתר נבנה ונשמר ב-index.html.");
+};"""
 
-/* NotebookLM-style Sources & Research Studio (Pro) */
-$("openNotebookLmBtn").onclick = () => { if(requirePro()) $("notebookLmModal").hidden = false; };
+new_quick_site = """$("vinoQuickSiteBtn").onclick = () => {
+  const name = prompt("איזה אתר לבנות ב-Vino?");
+  if(!name) return;
+  S.files["index.html"] = buildSiteHtml(name.trim());
+  save();
+  const note = S.currentUserEmail ? "" : "\\nאם תרצו — אפשר להירשם לחשבון בצד לשמירת הנתונים.";
+  alert("האתר נבנה ונשמר ב-index.html (ללא AI מובנה בתוך האתר)." + note);
+};"""
+assert old_quick_site in src
+src = src.replace(old_quick_site, new_quick_site, 1)
 
-function getNlmText(){
-  return $("nlmSourcesIn").value.trim() || "מקור לדוגמה: בניית מוצר דיגיטלי מחייבת מבנה ברור, בדיקת משתמשים והתמדה.";
-}
+# Replace the Pro floating chatbot widget button with a clean non-AI contact widget so generated sites stay free of built-in AI
+old_bot_btn = """          <button type="button" class="skill-btn" id="aiBotWidgetBtn">
+            <strong>הטמעת צ'אט-בוט באתר</strong>
+            <span>ווידג'ט שאלות ותשובות חי באתר המיוצא</span>
+          </button>"""
 
-$("nlmAnalyzeBtn").onclick = async () => {
-  const srcTxt = getNlmText();
-  $("nlmOut").textContent = "מסכם מקורות...";
-  const aiRes = await askAI(
-    "You are a research synthesizer like NotebookLM in Hebrew. Summarize the provided sources with clear bullet points, key concepts, and a 2-sentence takeaway.",
-    srcTxt.slice(0, 3500)
-  );
-  if(aiRes){ $("nlmOut").textContent = aiRes; return; }
-  const sentences = srcTxt.split(/[.!?\n]+/).map(s => s.trim()).filter(Boolean).slice(0, 4);
-  $("nlmOut").textContent = "סיכום מקורות:\\n• " + sentences.join("\\n• ");
-};
+new_bot_btn = """          <button type="button" class="skill-btn" id="aiBotWidgetBtn">
+            <strong>הטמעת תיבת הודעות מהירה באתר</strong>
+            <span>כרטיס תמיכה ושאלות קבועות באתר (ללא AI מובנה)</span>
+          </button>"""
+assert old_bot_btn in src
+src = src.replace(old_bot_btn, new_bot_btn, 1)
 
-$("nlmPodcastBtn").onclick = async () => {
-  const srcTxt = getNlmText();
-  $("nlmOut").textContent = "מכין תסריט פודקאסט...";
-  const aiRes = await askAI(
-    "Create a short two-host Hebrew podcast dialogue (מנחה 1 and מנחה 2) discussing the key insights from the given source text.",
-    srcTxt.slice(0, 3000)
-  );
-  $("nlmOut").textContent = aiRes || ("מנחה 1: בוא נסתכל על הנקודה המרכזית מתוך המקור:\\n" + srcTxt.slice(0, 220) + "\\nמנחה 2: זה בדיוק מה שהופך את הנושא למעשי וברור.");
-};
-
-$("nlmQuizBtn").onclick = async () => {
-  const srcTxt = getNlmText();
-  $("nlmOut").textContent = "מייצר שאלות מתוך המקורות...";
-  const aiRes = await askAI(
-    "Generate 3 clear comprehension questions in Hebrew based strictly on the provided source text.",
-    srcTxt.slice(0, 3000)
-  );
-  $("nlmOut").textContent = aiRes || "1. מהו הרעיון המרכזי שמופיע במקור?\\n2. אילו דוגמאות או פעולות מוזכרות בו?\\n3. כיצד ניתן ליישם את המידע בפועל?";
-};
-
-$("nlmEmbedBtn").onclick = () => {
-  const summary = escapeHtml($("nlmOut").textContent.trim() || getNlmText().slice(0, 260));
-  const block = `\\n<section style="max-width:720px;margin:22px auto;padding:20px;background:#181b22;color:#f1f3f7;border:1px solid #2e3442;border-radius:12px"><h3>סיכום מקורות ומחקר</h3><p style="white-space:pre-wrap;line-height:1.7;margin-top:8px">${summary}</p></section>`;
-  S.files["index.html"] = S.files["index.html"].replace("</body>", block + "\\n</body>");
-  $("notebookLmModal").hidden = true;
-  save(); renderFiles(); renderPreview(); logTerm("Embedded NotebookLM-style research block.");
-};
-
-/* Nano Banana 3-style Visual & Scene Studio (Pro) */
-$("openNanoBananaBtn").onclick = () => {
+old_bot_handler = """$("aiBotWidgetBtn").onclick = () => {
   if(!requirePro()) return;
-  $("nanoBananaModal").hidden = false;
-  renderNanoBananaCanvas();
-};
+  const botHtml = `
+  <div style="position:fixed;bottom:18px;left:18px;background:#181b22;color:#f1f3f7;border:1px solid #2e3442;border-radius:12px;padding:12px;width:245px;z-index:99">
+    <strong>עוזר האתר</strong>
+    <div id="botAns" style="font-size:.82rem;margin:8px 0;color:#9ea5b8">שאל אותי על האתר</div>
+    <button onclick="document.getElementById('botAns').textContent='השירות פעיל 24/7!'" style="background:#26b7ce;color:#090c10;border:0;padding:5px 10px;border-radius:7px;font-weight:700;cursor:pointer">שאל שאלה</button>
+  </div>`;
+  S.files["index.html"] = S.files["index.html"].replace("</body>", botHtml + "\\n</body>");
+  save(); renderFiles(); renderPreview(); logTerm("Added site chatbot widget.");
+};"""
 
-function renderNanoBananaCanvas(){
-  const canvas = $("nbCanvas"); if(!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const topic = $("nbPromptIn").value.trim() || "סטודיו ויז'ואלי מתקדם";
-  const style = $("nbStyleSel").value;
-  const accent = $("nbAccentSel").value;
+new_bot_handler = """$("aiBotWidgetBtn").onclick = () => {
+  if(!requirePro()) return;
+  const widgetHtml = `
+  <div style="position:fixed;bottom:18px;left:18px;background:#161b24;color:#f3f6fb;border:1px solid #2a3342;border-radius:12px;padding:14px;width:255px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.35)">
+    <strong style="display:block;font-size:.9rem">מרכז מידע מהיר</strong>
+    <div id="botAns" style="font-size:.82rem;margin:8px 0;color:#9ba6ba">מענה קבוע לשאלות נפוצות.</div>
+    <button onclick="document.getElementById('botAns').textContent='שעות פעילות: א׳–ה׳, 09:00–18:00.';" style="background:#14b8a6;color:#081014;border:0;padding:6px 12px;border-radius:7px;font-weight:700;cursor:pointer">הצג שעות פעילות</button>
+  </div>`;
+  S.files["index.html"] = S.files["index.html"].replace("</body>", widgetHtml + "\\n</body>");
+  save(); renderFiles(); renderPreview(); logTerm("Added static quick-info card (no embedded AI).");
+};"""
+assert old_bot_handler in src
+src = src.replace(old_bot_handler, new_bot_handler, 1)
 
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  if(style === "clean-editorial"){
-    ctx.fillStyle = "#f5f6f8"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = accent; ctx.fillRect(36, 36, 10, canvas.height - 72);
-    ctx.fillStyle = "#14171f";
-  } else if(style === "bold-poster"){
-    ctx.fillStyle = "#0c0e12"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(520, 130, 125, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#ffffff";
-  } else if(style === "warm-craft"){
-    ctx.fillStyle = "#1b1512"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
-    ctx.fillStyle = "#f7f2ee";
-  } else {
-    ctx.fillStyle = "#111318"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = accent; ctx.fillRect(0, canvas.height - 8, canvas.width, 8);
-    ctx.fillStyle = "#f1f3f7";
-  }
+# Also make sure applyCodeAiPrompt never injects a fake AI widget into generated sites
+old_apply_ai = """  const html = (ans && ans.includes("<")) ? ans.replace(/^```[a-zA-Z]*\\n?/, "").replace(/\\n?```$/, "").trim() : buildSiteHtml(cmd.slice(0, 40));"""
+new_apply_ai = """  const rawHtml = (ans && ans.includes("<")) ? ans.replace(/^```[a-zA-Z]*\\n?/, "").replace(/\\n?```$/, "").trim() : buildSiteHtml(cmd.slice(0, 40));
+  const html = rawHtml.replace(/<script[^>]*pollinations[^>]*>[\\s\\S]*?<\\/script>/gi, "");"""
+assert old_apply_ai in src
+src = src.replace(old_apply_ai, new_apply_ai, 1)
 
-  ctx.font = "800 28px Heebo, sans-serif";
-  ctx.textAlign = "right";
-  ctx.fillText(topic.slice(0, 42), canvas.width - 64, 118);
-  ctx.font = "500 16px Heebo, sans-serif";
-  ctx.fillStyle = style === "clean-editorial" ? "#464e62" : "#b4bccf";
-  ctx.fillText("סגנון: " + style + " • Vino code pro Visual Studio", canvas.width - 64, 156);
-}
-
-$("nbRenderBtn").onclick = renderNanoBananaCanvas;
-$("nbPromptIn").oninput = renderNanoBananaCanvas;
-$("nbStyleSel").onchange = renderNanoBananaCanvas;
-$("nbAccentSel").onchange = renderNanoBananaCanvas;
-
-$("nbEmbedSiteBtn").onclick = () => {
-  renderNanoBananaCanvas();
-  const dataUrl = $("nbCanvas").toDataURL("image/png");
-  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <div style="text-align:center;margin:20px"><img src="${dataUrl}" alt="יצירה ויזואלית" style="max-width:640px;width:100%;border-radius:12px;border:1px solid #2e3442"></div>\\n</body>`);
-  $("nanoBananaModal").hidden = true;
-  save(); renderFiles(); renderPreview(); logTerm("Embedded Nano Banana 3 visual card.");
-};
-"""
-
-src = src.replace("/* Accessibility & Israeli Law */", js_additions + "\n/* Accessibility & Israeli Law */", 1)
-src = src.replace("updateAccessUI();", "syncUniqueAiForMode(S.mode);\nupdateAccessUI();", 1)
+# Also ensure nlmEmbedBtn uses clean studio card colors matching the new palette
+old_nlm_embed = """  const block = `\\n<section style="max-width:720px;margin:22px auto;padding:20px;background:#181b22;color:#f1f3f7;border:1px solid #2e3442;border-radius:12px"><h3>סיכום מקורות ומחקר</h3><p style="white-space:pre-wrap;line-height:1.7;margin-top:8px">${summary}</p></section>`;"""
+new_nlm_embed = """  const block = `\\n<section style="max-width:720px;margin:24px auto;padding:22px;background:#161b24;color:#f3f6fb;border:1px solid #2a3342;border-radius:12px"><h3 style="margin-bottom:8px">סיכום מקורות ומחקר</h3><p style="white-space:pre-wrap;line-height:1.75;color:#9ba6ba">${summary}</p></section>`;"""
+assert old_nlm_embed in src
+src = src.replace(old_nlm_embed, new_nlm_embed, 1)
 
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(src)
 
-print("Successfully added unique AI per workspace, NotebookLM-style studio, and Nano Banana 3-style visual studio.")
+print("Updated index.html with cleaner visual design, zero embedded AI in generated sites, and optional signup prompt when building sites in Vino.")

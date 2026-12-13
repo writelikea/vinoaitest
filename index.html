@@ -83,4 +83,2539 @@ button, input, textarea, select, a, [role="button"], [role="tab"] {
   font-weight: 700;
   z-index: 9999;
 }
-.skip
+.skip-link:focus {
+  top: 10px;
+}
+
+/* Main Workspace Grid */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* Sidebar */
+.sb {
+  width: 278px;
+  background: var(--sb);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 40;
+  pointer-events: auto;
+}
+
+.sb-top {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.06rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.tier-pill {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  color: var(--mute);
+}
+.tier-pill.code { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.tier-pill.pro { border-color: var(--pro); color: var(--pro); background: var(--pro-soft); }
+.tier-pill.owner { border-color: var(--ok); color: var(--ok); }
+
+.btn {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 11px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.btn:hover {
+  border-color: var(--accent);
+  background: #262b38;
+}
+
+.btn-p {
+  background: var(--accent);
+  color: #111318;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 13px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+.btn-p:hover { filter: brightness(1.06); }
+
+.btn-pro {
+  background: var(--pro);
+  color: #090c10;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 13px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+.btn-pro:hover { filter: brightness(1.06); }
+
+.btn-danger {
+  background: rgba(255, 69, 58, 0.12);
+  border: 1px solid rgba(255, 69, 58, 0.35);
+  color: #ffb3ae;
+  border-radius: 7px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.sb-tabs {
+  display: flex;
+  padding: 8px 10px 0;
+  gap: 6px;
+}
+.sb-tab {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: var(--mute);
+}
+.sb-tab.active {
+  background: var(--card2);
+  color: var(--ink);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.chats {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.chat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--mute);
+  font-size: 0.84rem;
+}
+.chat-row:hover, .chat-row.active {
+  background: var(--card2);
+  color: var(--ink);
+}
+.chat-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.del-mini {
+  background: transparent;
+  border: 0;
+  color: var(--mute);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+}
+.del-mini:hover {
+  color: var(--err);
+  background: rgba(255, 69, 58, 0.15);
+}
+
+.sb-foot {
+  padding: 11px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.acc-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+}
+.acc-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.acc-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.76rem;
+  flex-shrink: 0;
+}
+.acc-on { color: var(--ok); font-weight: 700; }
+.acc-off { color: var(--warn); font-weight: 700; }
+
+/* Main Column */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg);
+  position: relative;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.bar {
+  min-height: 54px;
+  border-bottom: 1px solid var(--border);
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--sb);
+  position: relative;
+  z-index: 35;
+}
+
+.mode-switch {
+  display: flex;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mode-btn.active {
+  background: var(--accent);
+  color: #111318;
+}
+.mode-btn.pro-tab.active {
+  background: var(--pro);
+  color: #090c10;
+}
+
+.price-tag {
+  font-size: 0.69rem;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  font-weight: 700;
+}
+.mode-btn.active .price-tag {
+  background: rgba(0, 0, 0, 0.2);
+  color: #111318;
+}
+
+/* Vino Chat */
+.chat-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.msg {
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.who {
+  font-size: 0.76rem;
+  color: var(--mute);
+  font-weight: 700;
+}
+.body {
+  line-height: 1.68;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 12px 15px;
+  border-radius: 10px;
+}
+.msg.user .body {
+  background: var(--card2);
+  align-self: flex-start;
+  max-width: 88%;
+}
+.att-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.att-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--sb);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 0.78rem;
+}
+.att-chip img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.in-wrap {
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+  background: var(--sb);
+}
+.in-box {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.in-box textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  resize: none;
+  outline: none;
+  min-height: 42px;
+  max-height: 160px;
+  font-size: 0.95rem;
+}
+.in-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Builder (Vino code & Vino code pro) */
+.code-view {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.files-pane {
+  width: 288px;
+  background: var(--card);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.pane-h {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mute);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.file-list {
+  max-height: 118px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.file-row {
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--mute);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.file-row:hover, .file-row.active {
+  background: var(--card2);
+  color: var(--ink);
+}
+
+.skills-dock {
+  border-top: 1px solid var(--border);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--sb);
+  flex: 1;
+}
+
+.dock-title {
+  font-size: 0.77rem;
+  font-weight: 800;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+.dock-title.code-t { color: var(--accent); }
+.dock-title.pro-t { color: var(--pro); }
+
+.skill-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  cursor: pointer;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.skill-btn:hover { border-color: var(--pro); }
+.skill-btn.code-skill:hover { border-color: var(--accent); }
+.skill-btn strong { font-size: 0.8rem; color: var(--ink); }
+.skill-btn span { font-size: 0.7rem; color: var(--mute); }
+
+.editor-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tool-strip {
+  padding: 6px 10px;
+  background: var(--sb);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.code-ta {
+  flex: 1;
+  width: 100%;
+  background: var(--bg);
+  border: 0;
+  padding: 14px;
+  resize: none;
+  outline: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  direction: ltr;
+  text-align: left;
+}
+
+.code-ai-bar {
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.code-ai-out {
+  max-height: 105px;
+  overflow-y: auto;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  white-space: pre-wrap;
+}
+.code-ai-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.code-ai-row input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.term-box {
+  height: 120px;
+  border-top: 1px solid var(--border);
+  background: var(--sb);
+  display: flex;
+  flex-direction: column;
+}
+.term-out {
+  flex: 1;
+  overflow-y: auto;
+  padding: 7px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  direction: ltr;
+  text-align: left;
+  color: var(--mute);
+}
+.term-in {
+  display: flex;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  gap: 6px;
+  padding: 4px 8px;
+}
+.term-in input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  padding: 5px 4px;
+  outline: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  direction: ltr;
+  text-align: left;
+}
+
+.preview-pane {
+  width: 39%;
+  border-right: 1px solid var(--border);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.preview-bar {
+  height: 38px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.79rem;
+  color: var(--mute);
+  gap: 6px;
+}
+.preview-pane iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #ffffff;
+}
+
+/* Footer */
+.legal-bar {
+  border-top: 1px solid var(--border);
+  background: var(--sb);
+  padding: 5px 14px;
+  font-size: 0.74rem;
+  color: var(--mute);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: relative;
+  z-index: 35;
+}
+.legal-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.link-btn {
+  background: transparent;
+  border: 0;
+  color: var(--pro);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.74rem;
+}
+
+/* Modals */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  padding: 14px;
+  pointer-events: auto;
+}
+.modal-card {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 18px;
+  width: min(95vw, 740px);
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  z-index: 510;
+  pointer-events: auto;
+}
+.dlg-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.inp {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 0.86rem;
+}
+.hint {
+  font-size: 0.8rem;
+  color: var(--mute);
+  line-height: 1.55;
+}
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.sql-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  direction: ltr;
+  text-align: left;
+  margin-top: 8px;
+}
+.sql-table th, .sql-table td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+}
+.sql-table th {
+  background: var(--sb);
+  color: var(--pro);
+}
+
+.song-section {
+  background: var(--sb);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.song-sec-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--pro);
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip-btn {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.chip-btn.active {
+  border-color: var(--pro);
+  background: var(--pro-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 10px;
+}
+.plan-card {
+  background: var(--sb);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-card.featured {
+  border-color: var(--pro);
+}
+.plan-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.plan-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--mute);
+}
+.plan-list li::before {
+  content: "✓ ";
+  color: var(--ok);
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .sb {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    transform: translateX(100%);
+    transition: transform 0.2s ease;
+  }
+  .sb.open { transform: translateX(0); }
+  .code-view { flex-direction: column; overflow-y: auto; }
+  .files-pane, .preview-pane { width: 100%; border: 0; border-top: 1px solid var(--border); }
+  .preview-pane { min-height: 300px; }
+  .row-2, .row-3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a href="#mainContent" class="skip-link">דלג לתוכן המרכזי</a>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sb" id="sb" aria-label="סרגל ניווט ושיחות">
+    <div class="sb-top">
+      <div class="brand">
+        <div class="logo"><span class="mark"></span><span>Vino Studio</span></div>
+        <span class="tier-pill" id="tierBadge">Vino (חינם)</span>
+      </div>
+      <button type="button" class="btn-p" id="newChatBtn">+ שיחה חדשה</button>
+    </div>
+
+    <div class="sb-tabs" role="tablist">
+      <button type="button" class="sb-tab active" id="tabChats">שיחות (<span id="chatCount">0</span>)</button>
+      <button type="button" class="sb-tab" id="tabAssets">קבצים ומדיה (<span id="assetCount">0</span>)</button>
+    </div>
+
+    <div class="chats" id="chatList"></div>
+    <div class="chats" id="assetList" hidden></div>
+
+    <div style="padding:0 10px 8px;display:flex;gap:6px">
+      <button type="button" class="btn-danger" id="clearAllBtn" style="flex:1">מחק הכל</button>
+      <button type="button" class="btn" id="openPlansBtn" style="flex:1">מסלולים</button>
+    </div>
+
+    <div class="sb-foot">
+      <div class="acc-card">
+        <div class="acc-row">
+          <div class="acc-avatar" id="accAvatar">@</div>
+          <div style="min-width:0;flex:1">
+            <div id="accBadge" class="acc-off">חשבון: לא מחובר</div>
+            <div id="accInfo" class="hint" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">כניסה והרשמה עם אימייל וסיסמא</div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn" id="openAccountBtn">כניסה / הרשמה (אימייל וסיסמא)</button>
+      <button type="button" class="btn" id="logoutAccountBtn" hidden>התנתק מהחשבון</button>
+      <button type="button" class="btn" id="openAdminBtn">פאנל ניהול בעלים</button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main" id="mainContent">
+    <header class="bar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="menuBtn" aria-label="פתח תפריט">☰</button>
+        <div class="mode-switch" role="tablist" aria-label="בחירת מוצר">
+          <button type="button" class="mode-btn active" id="mChat">Vino <span class="price-tag">חינם + אתרים</span></button>
+          <button type="button" class="mode-btn" id="mCode">Vino code <span class="price-tag" id="codePriceTag">ניסיון 7 ימים / ₪9</span></button>
+          <button type="button" class="mode-btn pro-tab" id="mPro">Vino code pro <span class="price-tag" id="proPriceTag">₪19 (בתשלום)</span></button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn" id="a11yBtn" aria-label="תפריט נגישות">נגישות</button>
+        <span style="font-size:.78rem;color:var(--mute)" id="statusLbl">מוכן</span>
+      </div>
+    </header>
+
+    <!-- 1. Vino Chat -->
+    <section class="chat-view" id="chatView">
+      <div class="msgs" id="msgs"></div>
+      <div class="in-wrap">
+        <div class="in-box">
+          <div class="att-strip" id="pendingAtts" hidden></div>
+          <textarea id="promptIn" rows="1" placeholder="שאל את Vino, בקש לבנות אתר, צרף תמונות או קבצים..."></textarea>
+          <div class="in-foot">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <input type="file" id="chatFileIn" multiple accept="image/*,video/*,audio/*,.txt,.md,.json,.csv,.html,.css,.js,.sql,.py" hidden>
+              <button type="button" class="btn" id="attachChatBtn">צרף תמונה / קובץ</button>
+              <button type="button" class="btn" id="vinoQuickSiteBtn">בנה אתר ב-Vino</button>
+            </div>
+            <button type="button" class="btn-p" id="sendBtn">שלח</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Vino code & Vino code pro -->
+    <section class="code-view" id="codeView" hidden>
+      <div class="files-pane">
+        <div class="pane-h">
+          <span>קבצי הפרויקט</span>
+          <div style="display:flex;gap:4px">
+            <button type="button" class="btn" id="addFileBtn" style="padding:2px 7px;font-size:.74rem">+ קובץ</button>
+            <button type="button" class="btn" id="uploadCodeMediaBtn" style="padding:2px 7px;font-size:.74rem">+ מדיה</button>
+            <input type="file" id="codeMediaIn" multiple accept="image/*,video/*,audio/*,.json,.txt,.html,.css,.js,.sql" hidden>
+          </div>
+        </div>
+        <div class="file-list" id="fileList"></div>
+
+        <!-- Vino code + Vino code pro Features Dock -->
+        <div class="skills-dock">
+          <div class="dock-title code-t"><span>פיצ'רים של Vino code</span></div>
+          <button type="button" class="skill-btn code-skill" id="build3dBtn">
+            <strong>מחולל אתרי 3D אינטראקטיביים</strong>
+            <span>סצנת Three.js תלת-ממדית עם שליטה בתנועה</span>
+          </button>
+          <button type="button" class="skill-btn code-skill" id="seoCardBtn">
+            <strong>אופטימיזציה SEO ושיתוף חברתי</strong>
+            <span>תגיות מטא, OpenGraph, Schema ו-Canonical</span>
+          </button>
+          <button type="button" class="skill-btn code-skill" id="uiThemeBtn">
+            <strong>מחליף ערכות עיצוב לאתר</strong>
+            <span>עיצוב סטודיו, כהה קלאסי, בהיר נקי או אלגנטי</span>
+          </button>
+          <button type="button" class="skill-btn code-skill" id="responsiveNavBtn">
+            <strong>הוספת תפריט ניווט ורספונסיביות</strong>
+            <span>סרגל ניווט מסודר למחשב ולנייד</span>
+          </button>
+          <button type="button" class="skill-btn code-skill" id="codeAuditBtn">
+            <strong>בדיקת איכות ואבטחת קוד</strong>
+            <span>בדיקת שגיאות נפוצות, נגישות ותקינות מבנה</span>
+          </button>
+
+          <div class="dock-title pro-t"><span>פיצ'רים של Vino code pro</span></div>
+          <button type="button" class="skill-btn" id="openSqlSkillBtn">
+            <strong>הרצת SQL אמיתי + AI</strong>
+            <span>מסד נתונים SQLite חי, טבלאות וייצוא לאתר</span>
+          </button>
+          <button type="button" class="skill-btn" id="openSongSkillBtn">
+            <strong>יוצר שירים ומנגינות</strong>
+            <span>מבנה שיר, בתים ופזמון, ביט חי והשמעה</span>
+          </button>
+          <button type="button" class="skill-btn" id="openTtsSkillBtn">
+            <strong>מקריא טקסט וקולות (TTS)</strong>
+            <span>בחירת קול, מהירות וגובה צליל והטמעה באתר</span>
+          </button>
+          <button type="button" class="skill-btn" id="openVideoSkillBtn">
+            <strong>עורך סרטונים לפי הוראות</strong>
+            <span>כתוביות מותאמות, צבעים, מיקום וייצוא WebM</span>
+          </button>
+          <button type="button" class="skill-btn" id="aiBotWidgetBtn">
+            <strong>הטמעת תיבת מידע קבועה באתר</strong>
+            <span>כרטיס מידע ושעות פעילות באתר (ללא AI מובנה)</span>
+          </button>
+          <button type="button" class="skill-btn" id="analyticsWidgetBtn">
+            <strong>לוח מדדי ביצועים ואירועים</strong>
+            <span>מעקב קליקים, גלילה וזמן שהייה במבקרים</span>
+          </button>
+          <button type="button" class="skill-btn" id="openFormBuilderBtn">
+            <strong>מחולל טפסים ודפי נחיתה Pro</strong>
+            <span>יצירת טופס יצירת קשר ודף נחיתה מלא</span>
+          </button>
+          <button type="button" class="skill-btn" id="openNotebookLmBtn">
+            <strong>סטודיו מקורות ומחקר (בסגנון NotebookLM)</strong>
+            <span>סיכום מקורות, מדריך לימוד, פודקאסט ושאלות מהמקורות</span>
+          </button>
+          <button type="button" class="skill-btn" id="openNanoBananaBtn">
+            <strong>סטודיו ויז'ואל וסגנונות (בסגנון Nano Banana 3)</strong>
+            <span>מחולל קונספטים, פלטות, סצנות והטמעה באתר</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-pane">
+        <div class="tool-strip">
+          <span id="curFileLbl" style="font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;direction:ltr">index.html</span>
+          <button type="button" class="btn" id="runCodeBtn" style="padding:3px 9px;font-size:.76rem">בנה והרץ</button>
+          <button type="button" class="btn" id="importGithubBtn" style="padding:3px 9px;font-size:.76rem">ייבוא מ-GitHub</button>
+          <button type="button" class="btn-p" id="dlHtmlBtn" style="padding:3px 10px;font-size:.76rem">הורד אתר (HTML)</button>
+        </div>
+        <textarea class="code-ta" id="codeEditor" spellcheck="false" aria-label="עורך קוד"></textarea>
+
+        <!-- Unique AI per workspace (Vino code vs Vino code pro) -->
+        <div class="code-ai-bar">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong id="uniqueAiBadge" style="font-size:.78rem;color:var(--accent)">Vino code AI — מנוע בניה, ארכיטקטורה, תלת-ממד ו-SEO</strong>
+            <span class="hint" id="uniqueAiSub">מתמקד במבנה קוד, עיצוב ממשק, אופטימיזציה ותיקון באגים</span>
+          </div>
+          <div class="code-ai-out" id="codeAiOut">עוזר ה-AI הייחודי של המסלול מוכן כאן — שאל שאלה מקצועית או הנחה שינוי קוד.</div>
+          <div class="code-ai-row">
+            <input type="text" id="codeAiIn" placeholder="הנחה את ה-AI הייחודי של המסלול (שאלה, תכנון, או בנייה ועדכון קוד)...">
+            <button type="button" class="btn" id="codeAiAskBtn" style="padding:5px 11px;font-size:.78rem">שאל AI</button>
+            <button type="button" class="btn-p" id="codeAiApplyBtn" style="padding:5px 11px;font-size:.78rem">בנה/עדכן קוד</button>
+          </div>
+        </div>
+
+        <div class="term-box">
+          <div class="term-out" id="termOut">Vino code & Pro workspace ready.</div>
+          <div class="term-in">
+            <input type="text" id="termIn" placeholder="פקודה או תיאור אתר לעדכון הקובץ...">
+            <button type="button" class="btn" id="termSendBtn" style="padding:4px 11px;font-size:.77rem">הרץ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-pane">
+        <div class="preview-bar">
+          <span>תצוגה חיה של האתר</span>
+          <div style="display:flex;gap:5px">
+            <button type="button" class="btn" id="injectImgBtn" style="padding:2px 7px;font-size:.73rem">הטמע תמונה</button>
+            <button type="button" class="btn" id="refreshPrevBtn" style="padding:2px 7px;font-size:.73rem">רענן</button>
+          </div>
+        </div>
+        <iframe id="prevFrame" title="תצוגה מקדימה של האתר" sandbox="allow-scripts"></iframe>
+      </div>
+    </section>
+
+    <!-- Israeli Law Compliance Footer -->
+    <footer class="legal-bar">
+      <span>© 2026 Vino Studio | תקן נגישות ת"י 5568 (WCAG 2.1 AA), חוק הגנת הפרטיות וחוק הגנת הצרכן</span>
+      <div class="legal-links">
+        <button type="button" class="link-btn" data-legal="a11y">הצהרת נגישות</button>
+        <button type="button" class="link-btn" data-legal="privacy">מדיניות פרטיות</button>
+        <button type="button" class="link-btn" data-legal="terms">תקנון וביטול עסקה (14 יום)</button>
+        <button type="button" class="link-btn" data-legal="cancel">ביטול מנוי מיידי</button>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- User Account Modal (Email + Password ONLY) -->
+<div class="modal-bg" id="accountModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+    <div class="dlg-h">
+      <strong id="accTitle">כניסה והרשמה לחשבון (אימייל וסיסמא)</strong>
+      <button type="button" class="btn" data-close="accountModal">✕</button>
+    </div>
+    <p class="hint">התחבר או צור חשבון באמצעות אימייל וסיסמא בלבד. הסיסמא מאוחסנת כגיבוב (Hash) ולא כטקסט גלוי.</p>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="btn-p" id="accModeLoginBtn">כניסה</button>
+      <button type="button" class="btn" id="accModeRegisterBtn">הרשמה</button>
+    </div>
+    <label class="hint" for="accEmailIn">אימייל:</label>
+    <input type="email" id="accEmailIn" class="inp" placeholder="name@example.com" dir="ltr">
+    <label class="hint" for="accPassIn">סיסמא (לפחות 6 תווים):</label>
+    <input type="password" id="accPassIn" class="inp" placeholder="••••••••" dir="ltr">
+    <button type="button" class="btn-p" id="accSubmitBtn">כניסה לחשבון</button>
+    <div id="accMsg" class="hint"></div>
+  </div>
+</div>
+
+<!-- Owner Admin Panel Modal (Email + Password ONLY for Owner) -->
+<div class="modal-bg" id="adminModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="dlg-h">
+      <strong id="adminTitle">פאנל ניהול בעלים (אימייל וסיסמא)</strong>
+      <button type="button" class="btn" data-close="adminModal">✕</button>
+    </div>
+    <div id="adminLoginBox" style="display:flex;flex-direction:column;gap:8px">
+      <p class="hint">כניסה לבעל האתר בלבד באמצעות אימייל וסיסמא. בהתחברות הראשונה האימייל והסיסמא יישמרו כפרטי הבעלים.</p>
+      <label class="hint" for="adminEmailIn">אימייל מנהל:</label>
+      <input type="email" id="adminEmailIn" class="inp" placeholder="owner@example.com" dir="ltr">
+      <label class="hint" for="adminPassIn">סיסמת מנהל:</label>
+      <input type="password" id="adminPassIn" class="inp" placeholder="הזן סיסמא" dir="ltr">
+      <button type="button" class="btn-pro" id="adminLoginBtn">כניסה לפאנל הניהול</button>
+      <div id="adminLoginMsg" class="hint" style="color:var(--err)"></div>
+    </div>
+
+    <div id="adminDashboardBox" hidden style="display:flex;flex-direction:column;gap:10px">
+      <div style="background:rgba(52,199,89,0.12);border:1px solid var(--ok);border-radius:8px;padding:10px;font-size:.84rem">
+        מחובר כבעלים: <strong id="activeOwnerEmailLbl"></strong> — גישת בעלים פעילה.
+      </div>
+      <div class="row-2">
+        <button type="button" class="btn-pro" id="ownerUnlockAllBtn">הפעל גישת בעלים לכל הכלים</button>
+        <button type="button" class="btn" id="ownerResetTrialBtn">אפס ניסיון 7 ימים ל-Vino code</button>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px">
+        <strong style="font-size:.86rem">עדכון אימייל או סיסמת בעלים:</strong>
+        <input type="email" id="newOwnerEmailIn" class="inp" placeholder="אימייל בעלים חדש" dir="ltr">
+        <input type="password" id="newOwnerPassIn" class="inp" placeholder="סיסמת בעלים חדשה" dir="ltr">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-p" id="saveOwnerCredsBtn">שמור פרטי בעלים</button>
+          <button type="button" class="btn" id="adminLogoutBtn">התנתק מפאנל הניהול</button>
+        </div>
+      </div>
+      <div id="adminDashMsg" class="hint" style="color:var(--ok)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. Real SQL + AI Modal -->
+<div class="modal-bg" id="sqlModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sqlTitle">
+    <div class="dlg-h">
+      <strong id="sqlTitle">מנוע SQL אמיתי + מחולל שאילתות AI (Vino code pro)</strong>
+      <button type="button" class="btn" data-close="sqlModal">✕</button>
+    </div>
+    <p class="hint">כתוב הוראה בעברית ליצירת שאילתה או הרץ SQL ישירות על מסד הנתונים:</p>
+    <div style="display:flex;gap:6px">
+      <input type="text" id="sqlAiPrompt" class="inp" placeholder="למשל: צור טבלת תלמידים עם שם וציון והצג מי קיבל מעל 85">
+      <button type="button" class="btn-pro" id="sqlAiGenBtn" style="white-space:nowrap">צור והרץ עם AI</button>
+    </div>
+    <textarea id="sqlCodeIn" class="inp" rows="5" dir="ltr">CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, name TEXT, price REAL);
+DELETE FROM products;
+INSERT INTO products VALUES (1, 'Vino', 0), (2, 'Vino code', 9), (3, 'Vino code pro', 19);
+SELECT * FROM products;</textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn-p" id="runRawSqlBtn">הרץ SQL עכשיו</button>
+      <button type="button" class="btn" id="exportSqlSiteBtn">הטמע טבלת SQL באתר שלי</button>
+    </div>
+    <div id="sqlResultArea" style="overflow-x:auto"></div>
+  </div>
+</div>
+
+<!-- 2. Structured & Organized Song Generator Modal -->
+<div class="modal-bg" id="songModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="songTitle">
+    <div class="dlg-h">
+      <strong id="songTitle">יוצר שירים ומנגינות למאזינים (Vino code pro)</strong>
+      <button type="button" class="btn" data-close="songModal">✕</button>
+    </div>
+
+    <div class="song-section">
+      <div class="song-sec-title">1. הגדרות סגנון, קצב וסולם</div>
+      <div class="row-3">
+        <div>
+          <label class="hint" for="songStyle">סגנון השיר:</label>
+          <select id="songStyle" class="inp">
+            <option value="rap">ראפ / היפ-הופ (95 BPM)</option>
+            <option value="pop">פופ קצבי (118 BPM)</option>
+            <option value="chill">צ'יל / Lo-Fi (80 BPM)</option>
+            <option value="electronic">אלקטרוני (132 BPM)</option>
+          </select>
+        </div>
+        <div>
+          <label class="hint" for="songMood">אווירה / סולם:</label>
+          <select id="songMood" class="inp">
+            <option value="minor">מרגש / דרמטי (Am)</option>
+            <option value="major">שמח / מנצח (C Major)</option>
+            <option value="dark">אפל / קשוח (Dm)</option>
+          </select>
+        </div>
+        <div>
+          <label class="hint" for="songStructure">מבנה השיר:</label>
+          <select id="songStructure" class="inp">
+            <option value="verse-chorus">בית + פזמון + בית</option>
+            <option value="hook-verse">פזמון פתיחה + שני בתים</option>
+            <option value="story">סיפור רציף (3 קטעים)</option>
+          </select>
+        </div>
+      </div>
+      <div class="chip-row" aria-label="נושאים מהירים לשיר">
+        <button type="button" class="chip-btn" data-song-topic="התמדה ובנייה עצמית">התמדה ובנייה</button>
+        <button type="button" class="chip-btn" data-song-topic="לילה בעיר הגדולה">לילה בעיר</button>
+        <button type="button" class="chip-btn" data-song-topic="חברות אמת ודרך משותפת">חברות ודרך</button>
+        <button type="button" class="chip-btn" data-song-topic="ניצחון אחרי תקופה קשה">ניצחון וצמיחה</button>
+      </div>
+    </div>
+
+    <div class="song-section">
+      <div class="song-sec-title">2. כתיבת מילים וסידור בית / פזמון</div>
+      <div style="display:flex;gap:6px">
+        <input type="text" id="songTopicIn" class="inp" placeholder="נושא השיר (למשל: התמדה, לילה בעיר, חלום)">
+        <button type="button" class="btn" id="genLyricsBtn" style="white-space:nowrap">כתוב מילים עם AI</button>
+      </div>
+      <textarea id="songLyricsIn" class="inp" rows="6" placeholder="מילות השיר יופיעו כאן מסודרות לפי בתים ופזמון..."></textarea>
+    </div>
+
+    <div class="song-section">
+      <div class="song-sec-title">3. השמעה למאזינים והטמעה באתר</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-pro" id="playSongBtn">נגן שיר + ביט למאזינים</button>
+        <button type="button" class="btn" id="stopSongBtn">עצור נגינה</button>
+        <button type="button" class="btn-p" id="embedSongSiteBtn">הוסף נגן שיר לאתר שלי</button>
+      </div>
+      <div id="songStatus" class="hint">מוכן לנגינה.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Real Voice / TTS Narrator Modal -->
+<div class="modal-bg" id="ttsModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ttsTitle">
+    <div class="dlg-h">
+      <strong id="ttsTitle">מקריא טקסט ובחירת קול דיבור (Vino code pro)</strong>
+      <button type="button" class="btn" data-close="ttsModal">✕</button>
+    </div>
+    <div class="row-2">
+      <div>
+        <label class="hint" for="ttsVoiceSelect">בחר קול דיבור:</label>
+        <select id="ttsVoiceSelect" class="inp"></select>
+      </div>
+      <div>
+        <label class="hint" for="ttsPresetSelect">סגנון דיבור:</label>
+        <select id="ttsPresetSelect" class="inp">
+          <option value="normal">טבעי וברור (1.0)</option>
+          <option value="fast">אנרגטי ומהיר (1.25)</option>
+          <option value="deep">עמוק ורגוע (0.9)</option>
+          <option value="story">מספר סיפורים (0.85)</option>
+        </select>
+      </div>
+    </div>
+    <textarea id="ttsTextIn" class="inp" rows="4" placeholder="כתוב מילים והמערכת תקריא אותן בקול..."></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn-pro" id="speakNowBtn">הקרא עכשיו</button>
+      <button type="button" class="btn" id="stopSpeakBtn">עצור</button>
+      <button type="button" class="btn-p" id="embedTtsSiteBtn">הוסף מקריא קולי לאתר שלי</button>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Real Video Editor Modal -->
+<div class="modal-bg" id="videoModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="vidTitle">
+    <div class="dlg-h">
+      <strong id="vidTitle">עורך סרטונים לפי הוראות מדויקות (Vino code pro)</strong>
+      <button type="button" class="btn" data-close="videoModal">✕</button>
+    </div>
+    <p class="hint">העלה סרטון או טען הדגמה, וכתוב הוראה מדויקת — למשל: <strong>"תשים לי כתוביות אדומות בסרטון שכתוב בהן ברוכים הבאים"</strong>.</p>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input type="file" id="vidFileIn" accept="video/*" hidden>
+      <button type="button" class="btn" id="pickVidBtn">העלה סרטון</button>
+      <button type="button" class="btn" id="useDemoVidBtn">סרטון הדגמה</button>
+      <span id="vidFileName" class="hint">לא נבחר קובץ</span>
+    </div>
+    <div style="display:flex;gap:6px">
+      <input type="text" id="vidInstructionIn" class="inp" placeholder="דוגמה: תשים לי כתוביות אדומות למטה שכתוב בהן ברוכים הבאים">
+      <button type="button" class="btn-pro" id="applyVidEditBtn" style="white-space:nowrap">ערוך סרטון</button>
+    </div>
+    <div style="background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--border);display:grid;place-items:center">
+      <canvas id="vidCanvas" width="640" height="360" style="max-width:100%;height:auto"></canvas>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn-p" id="downloadEditedVidBtn">הורד סרטון ערוך (WebM)</button>
+      <button type="button" class="btn" id="embedVidSiteBtn">הטמע באתר שלי</button>
+    </div>
+    <div id="vidEditLog" class="hint"></div>
+  </div>
+</div>
+
+<!-- 5. Pro Landing & Contact Form Generator Modal -->
+<div class="modal-bg" id="formBuilderModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="formBuilderTitle">
+    <div class="dlg-h">
+      <strong id="formBuilderTitle">מחולל טפסים ודפי נחיתה Pro (Vino code pro)</strong>
+      <button type="button" class="btn" data-close="formBuilderModal">✕</button>
+    </div>
+    <label class="hint" for="lpBrandIn">שם המותג או הפרויקט:</label>
+    <input type="text" id="lpBrandIn" class="inp" placeholder="למשל: סטודיו וינה">
+    <label class="hint" for="lpHeadlineIn">כותרת ראשית לדף הנחיתה:</label>
+    <input type="text" id="lpHeadlineIn" class="inp" placeholder="למשל: בונים מוצרים דיגיטליים מהר ומדויק">
+    <label class="hint" for="lpCtaIn">טקסט כפתור קריאה לפעולה:</label>
+    <input type="text" id="lpCtaIn" class="inp" placeholder="למשל: שלח פנייה עכשיו">
+    <button type="button" class="btn-pro" id="applyLpBtn">בנה דף נחיתה וטופס באתר</button>
+  </div>
+</div>
+
+
+<!-- 6. NotebookLM-style Sources & Study Studio Modal -->
+<div class="modal-bg" id="notebookLmModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="nlmTitle">
+    <div class="dlg-h">
+      <strong id="nlmTitle">סטודיו מקורות ומחקר — בסגנון NotebookLM (Vino code pro)</strong>
+      <button type="button" class="btn" data-close="notebookLmModal">✕</button>
+    </div>
+    <p class="hint">הדבק מקורות, סיכומים או חומר לימוד. המערכת תייצר תקציר מבוסס מקורות, נקודות מפתח, תסריט פודקאסט ושאלות הבנה, ותוכל להטמיע כרטיסי לימוד באתר.</p>
+    <textarea id="nlmSourcesIn" class="inp" rows="5" placeholder="הדבק כאן טקסט מקור, מאמר, סיכום שיעור או הערות פרויקט..."></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn-pro" id="nlmAnalyzeBtn">נתח מקורות וסכם</button>
+      <button type="button" class="btn" id="nlmPodcastBtn">צור תסריט פודקאסט</button>
+      <button type="button" class="btn" id="nlmQuizBtn">צור שאלות מתוך המקורות</button>
+      <button type="button" class="btn-p" id="nlmEmbedBtn">הטמע כרטיס ידע באתר</button>
+    </div>
+    <div id="nlmOut" class="code-ai-out" style="max-height:190px">הזן מקורות ולחץ על אחת הפעולות.</div>
+  </div>
+</div>
+
+<!-- 7. Nano Banana 3-style Visual & Scene Studio Modal -->
+<div class="modal-bg" id="nanoBananaModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="nbTitle">
+    <div class="dlg-h">
+      <strong id="nbTitle">סטודיו ויז'ואל וסגנונות — בסגנון Nano Banana 3 (Vino code pro)</strong>
+      <button type="button" class="btn" data-close="nanoBananaModal">✕</button>
+    </div>
+    <p class="hint">בחר סגנון ויז'ואל, צבעוניות והרכב סצנה ליצירת באנר/כרטיס ויז'ואלי מהיר עם תצוגה מקדימה והטמעה ישירה באתר.</p>
+    <div class="row-3">
+      <div>
+        <label class="hint" for="nbPromptIn">נושא הסצנה / המוצר:</label>
+        <input type="text" id="nbPromptIn" class="inp" placeholder="למשל: השקת אפליקציה חדשנית">
+      </div>
+      <div>
+        <label class="hint" for="nbStyleSel">סגנון ויז'ואלי:</label>
+        <select id="nbStyleSel" class="inp">
+          <option value="neon-studio">סטודיו דיגיטלי מודרני</option>
+          <option value="clean-editorial">עריכה נקייה ומינימלית</option>
+          <option value="bold-poster">פוסטר השקה נועז</option>
+          <option value="warm-craft">אומנות ויצירה חמה</option>
+        </select>
+      </div>
+      <div>
+        <label class="hint" for="nbAccentSel">צבע דומיננטי:</label>
+        <select id="nbAccentSel" class="inp">
+          <option value="#e56336">כתום סטודיו</option>
+          <option value="#26b7ce">טורקיז Pro</option>
+          <option value="#f5a623">זהב חם</option>
+          <option value="#34c759">ירוק חי</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn-pro" id="nbRenderBtn">צור יצירה ויז'ואלית</button>
+      <button type="button" class="btn-p" id="nbEmbedSiteBtn">הטמע באתר שלי</button>
+    </div>
+    <canvas id="nbCanvas" width="640" height="260" style="width:100%;max-height:260px;border-radius:10px;border:1px solid var(--border);background:#111318"></canvas>
+  </div>
+</div>
+
+<!-- Plans Modal -->
+<div class="modal-bg" id="plansModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="plansTitle">
+    <div class="dlg-h">
+      <strong id="plansTitle">מסלולים וניסיון — Vino Studio</strong>
+      <button type="button" class="btn" data-close="plansModal">✕</button>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <strong>Vino</strong>
+        <div class="plan-price">חינם</div>
+        <ul class="plan-list">
+          <li>צ'אט AI + העלאת קבצים ותמונות</li>
+          <li>בניית אתרים בסיסית ב-Vino</li>
+        </ul>
+        <button type="button" class="btn" data-plan-act="free">עבור ל-Vino</button>
+      </div>
+      <div class="plan-card">
+        <strong style="color:var(--accent)">Vino code</strong>
+        <div class="plan-price">ניסיון 7 ימים / ₪9</div>
+        <ul class="plan-list">
+          <li>ניסיון של 7 ימים ל-Vino code</li>
+          <li>עוזר AI רגיל, 3D, SEO, ניווט, בדיקת קוד ועיצובים</li>
+        </ul>
+        <button type="button" class="btn-p" data-plan-act="code">הפעל ניסיון 7 ימים</button>
+      </div>
+      <div class="plan-card featured">
+        <strong style="color:var(--pro)">Vino code pro</strong>
+        <div class="plan-price">₪19 (בתשלום)</div>
+        <ul class="plan-list">
+          <li>יוצר שירים ומנגינות למאזינים</li>
+          <li>מקריא טקסט וקולות (TTS)</li>
+          <li>עורך סרטונים לפי הוראות</li>
+          <li>SQL חי, צ'אט-בוט, מדדים וטפסים</li>
+        </ul>
+        <button type="button" class="btn-pro" data-plan-act="pro">פתח Vino code pro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Legal Modal -->
+<div class="modal-bg" id="infoModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="dlg-h">
+      <strong id="infoTitle">מידע משפטי ונגישות</strong>
+      <button type="button" class="btn" data-close="infoModal">✕</button>
+    </div>
+    <div id="infoBody" class="hint" style="white-space:pre-wrap;color:var(--ink)"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+
+const TRIAL_7_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_STORED_CHATS = 40;
+const MAX_STORED_ASSETS = 20;
+
+const S = {
+  mode: "chat",
+  trialStartedAt: Date.now(),
+  paidPro: false,
+  ownerCreds: null,
+  isOwnerLoggedIn: false,
+  users: [],
+  currentUserEmail: null,
+  chatsByScope: {},
+  activeChatByScope: {},
+  assets: [],
+  pendingAtts: [],
+  files: {
+    "index.html": "<!DOCTYPE html>\n<html lang=\"he\" dir=\"rtl\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>האתר שלי ב-Vino</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <main class=\"hero\">\n    <h1>האתר החדש שלי</h1>\n    <p>בניית אתרים זמינה ב-Vino, Vino code ו-Vino code pro.</p>\n    <button id=\"actionBtn\">לחץ לבדיקה</button>\n  </main>\n  <script src=\"app.js\"><\/script>\n</body>\n</html>",
+    "style.css": "*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}\nbody{background:#111318;color:#f1f3f7;min-height:100vh;display:grid;place-items:center;padding:24px}\n.hero{max-width:680px;background:#181b22;border:1px solid #2e3442;border-radius:12px;padding:34px;text-align:center;display:grid;gap:16px}\nbutton{background:#e56336;color:#111318;border:0;padding:11px 22px;border-radius:8px;font-weight:700;cursor:pointer;justify-self:center}",
+    "app.js": "document.getElementById('actionBtn').addEventListener('click', () => {\n  alert('האתר פועל מצוין!');\n});"
+  },
+  activeFile: "index.html",
+  highContrast: false,
+  fontSize: 15
+};
+
+try {
+  const raw = JSON.parse(localStorage.getItem("vino_studio_v8") || "null");
+  if(raw){
+    Object.assign(S, raw);
+    S.pendingAtts = [];
+    if(!Array.isArray(S.users)) S.users = [];
+  }
+} catch(e){}
+
+function save(){
+  try {
+    const trimmedChats = {};
+    Object.keys(S.chatsByScope || {}).forEach(k => {
+      if(Array.isArray(S.chatsByScope[k])){
+        trimmedChats[k] = S.chatsByScope[k].slice(0, MAX_STORED_CHATS);
+      }
+    });
+    const safeAssets = (S.assets || []).slice(0, MAX_STORED_ASSETS).map(a => ({
+      id: a.id,
+      name: String(a.name || "").slice(0, 120),
+      type: String(a.type || "text/plain").slice(0, 60),
+      dataUrl: (a.dataUrl && a.dataUrl.length < 350000) ? a.dataUrl : "",
+      text: a.text ? String(a.text).slice(0, 4000) : ""
+    }));
+    localStorage.setItem("vino_studio_v8", JSON.stringify({
+      mode: S.mode,
+      trialStartedAt: S.trialStartedAt,
+      paidPro: S.paidPro,
+      ownerCreds: S.ownerCreds,
+      isOwnerLoggedIn: S.isOwnerLoggedIn,
+      users: S.users.slice(0, 100),
+      currentUserEmail: S.currentUserEmail,
+      chatsByScope: trimmedChats,
+      activeChatByScope: S.activeChatByScope,
+      assets: safeAssets,
+      files: S.files,
+      activeFile: S.activeFile,
+      highContrast: S.highContrast,
+      fontSize: S.fontSize
+    }));
+  } catch(e){}
+}
+
+function escapeHtml(str){
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function hashPass(str){
+  let h1 = 2166136261, h2 = 0x811c9dc5;
+  for(let i = 0; i < str.length; i++){
+    const ch = str.charCodeAt(i);
+    h1 ^= ch; h1 = Math.imul(h1, 16777619);
+    h2 ^= ch; h2 = Math.imul(h2, 0x01000193);
+  }
+  return (h1 >>> 0).toString(16) + "_" + (h2 >>> 0).toString(16);
+}
+
+function isValidEmail(em){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);
+}
+
+/* Access Helpers */
+function hasCodeAccess(){
+  if(S.isOwnerLoggedIn) return true;
+  return (Date.now() - (S.trialStartedAt || 0)) <= TRIAL_7_DAYS_MS;
+}
+function hasProAccess(){
+  return Boolean(S.isOwnerLoggedIn || S.paidPro);
+}
+function getTrialDaysLeft(){
+  const rem = TRIAL_7_DAYS_MS - (Date.now() - (S.trialStartedAt || 0));
+  return Math.max(0, Math.ceil(rem / (24 * 60 * 60 * 1000)));
+}
+
+/* Modals */
+document.querySelectorAll("[data-close]").forEach(btn => {
+  btn.onclick = () => { $(btn.dataset.close).hidden = true; };
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.onclick = e => { if(e.target === bg) bg.hidden = true; };
+});
+
+/* Email + Password Account System (No Google OAuth) */
+let accAuthMode = "login";
+function syncAccountModeButtons(){
+  $("accModeLoginBtn").className = accAuthMode === "login" ? "btn-p" : "btn";
+  $("accModeRegisterBtn").className = accAuthMode === "register" ? "btn-p" : "btn";
+  $("accSubmitBtn").textContent = accAuthMode === "login" ? "כניסה לחשבון" : "הרשמה ויצירת חשבון";
+  $("accMsg").textContent = "";
+}
+
+function renderAccountCard(){
+  if(S.currentUserEmail){
+    $("accBadge").textContent = "מחובר";
+    $("accBadge").className = "acc-on";
+    $("accInfo").textContent = S.currentUserEmail;
+    $("accAvatar").textContent = S.currentUserEmail[0].toUpperCase();
+    $("logoutAccountBtn").hidden = false;
+  } else {
+    $("accBadge").textContent = "לא מחובר";
+    $("accBadge").className = "acc-off";
+    $("accInfo").textContent = "כניסה והרשמה עם אימייל וסיסמא";
+    $("accAvatar").textContent = "@";
+    $("logoutAccountBtn").hidden = true;
+  }
+}
+
+$("openAccountBtn").onclick = () => {
+  accAuthMode = "login";
+  syncAccountModeButtons();
+  $("accEmailIn").value = S.currentUserEmail || "";
+  $("accPassIn").value = "";
+  $("accountModal").hidden = false;
+};
+$("accModeLoginBtn").onclick = () => { accAuthMode = "login"; syncAccountModeButtons(); };
+$("accModeRegisterBtn").onclick = () => { accAuthMode = "register"; syncAccountModeButtons(); };
+
+$("accSubmitBtn").onclick = () => {
+  const em = $("accEmailIn").value.trim().toLowerCase();
+  const pw = $("accPassIn").value;
+  if(!isValidEmail(em)){
+    $("accMsg").style.color = "var(--err)";
+    $("accMsg").textContent = "נא להזין כתובת אימייל תקינה.";
+    return;
+  }
+  if(!pw || pw.length < 6){
+    $("accMsg").style.color = "var(--err)";
+    $("accMsg").textContent = "הסיסמא חייבת להכיל לפחות 6 תווים.";
+    return;
+  }
+  const pwHash = hashPass(pw);
+  const existing = S.users.find(u => u.email === em);
+
+  if(accAuthMode === "register"){
+    if(existing){
+      $("accMsg").style.color = "var(--err)";
+      $("accMsg").textContent = "חשבון עם אימייל זה כבר קיים. עבור ללשונית כניסה.";
+      return;
+    }
+    S.users.push({ email: em, passHash: pwHash });
+    S.currentUserEmail = em;
+    save(); renderAccountCard(); renderSidebarLists(); renderMsgs();
+    $("accountModal").hidden = true;
+  } else {
+    if(!existing){
+      $("accMsg").style.color = "var(--err)";
+      $("accMsg").textContent = "לא נמצא חשבון עם אימייל זה. ניתן להירשם בלשונית הרשמה.";
+      return;
+    }
+    if(existing.passHash !== pwHash){
+      $("accMsg").style.color = "var(--err)";
+      $("accMsg").textContent = "סיסמא שגויה.";
+      return;
+    }
+    S.currentUserEmail = em;
+    save(); renderAccountCard(); renderSidebarLists(); renderMsgs();
+    $("accountModal").hidden = true;
+  }
+};
+
+$("logoutAccountBtn").onclick = () => {
+  S.currentUserEmail = null;
+  save(); renderAccountCard(); renderSidebarLists(); renderMsgs();
+};
+
+/* Owner Admin Panel */
+function renderAdminModalState(){
+  if(S.isOwnerLoggedIn && S.ownerCreds){
+    $("adminLoginBox").hidden = true;
+    $("adminDashboardBox").hidden = false;
+    $("activeOwnerEmailLbl").textContent = S.ownerCreds.email;
+    $("newOwnerEmailIn").value = S.ownerCreds.email;
+    $("newOwnerPassIn").value = "";
+  } else {
+    $("adminLoginBox").hidden = false;
+    $("adminDashboardBox").hidden = true;
+    $("adminEmailIn").value = S.ownerCreds ? S.ownerCreds.email : "";
+    $("adminPassIn").value = "";
+    $("adminLoginMsg").textContent = S.ownerCreds ? "הזן אימייל וסיסמא של הבעלים." : "הגדר אימייל וסיסמא ראשונים לבעלים:";
+  }
+}
+
+$("openAdminBtn").onclick = () => {
+  renderAdminModalState();
+  $("adminModal").hidden = false;
+};
+
+$("adminLoginBtn").onclick = () => {
+  const em = $("adminEmailIn").value.trim().toLowerCase();
+  const pw = $("adminPassIn").value;
+  if(!isValidEmail(em) || !pw || pw.length < 6){
+    $("adminLoginMsg").textContent = "נא להזין אימייל תקין וסיסמא (לפחות 6 תווים).";
+    return;
+  }
+  if(!S.ownerCreds){
+    S.ownerCreds = { email: em, passHash: hashPass(pw) };
+    S.isOwnerLoggedIn = true;
+    save(); syncUniqueAiForMode(S.mode);
+updateAccessUI(); renderAdminModalState();
+    $("adminDashMsg").textContent = "פרטי הבעלים נשמרו.";
+    return;
+  }
+  if(em === S.ownerCreds.email && hashPass(pw) === S.ownerCreds.passHash){
+    S.isOwnerLoggedIn = true;
+    save(); updateAccessUI(); renderAdminModalState();
+    $("adminDashMsg").textContent = "התחברת כבעלים.";
+  } else {
+    $("adminLoginMsg").textContent = "אימייל או סיסמא שגויים.";
+  }
+};
+
+$("saveOwnerCredsBtn").onclick = () => {
+  const nem = $("newOwnerEmailIn").value.trim().toLowerCase();
+  const npw = $("newOwnerPassIn").value;
+  if(!isValidEmail(nem)){ $("adminDashMsg").textContent = "אימייל לא תקין."; return; }
+  if(npw && npw.length < 6){ $("adminDashMsg").textContent = "סיסמא חדשה חייבת להכיל לפחות 6 תווים."; return; }
+  S.ownerCreds = { email: nem, passHash: npw ? hashPass(npw) : S.ownerCreds.passHash };
+  save();
+  $("activeOwnerEmailLbl").textContent = S.ownerCreds.email;
+  $("adminDashMsg").textContent = "פרטי הבעלים עודכנו.";
+};
+
+$("ownerUnlockAllBtn").onclick = () => {
+  S.isOwnerLoggedIn = true;
+  save(); updateAccessUI();
+  $("adminDashMsg").textContent = "גישת בעלים פעילה לכל הכלים.";
+};
+
+$("ownerResetTrialBtn").onclick = () => {
+  S.trialStartedAt = Date.now();
+  save(); updateAccessUI();
+  $("adminDashMsg").textContent = "ניסיון 7 ימים אופס ל-7 ימים מלאים.";
+};
+
+$("adminLogoutBtn").onclick = () => {
+  S.isOwnerLoggedIn = false;
+  save(); updateAccessUI(); renderAdminModalState();
+};
+
+function updateAccessUI(){
+  const daysLeft = getTrialDaysLeft();
+  if(S.isOwnerLoggedIn){
+    $("codePriceTag").textContent = "בעלים • חינם";
+    $("proPriceTag").textContent = "בעלים • חינם";
+    $("tierBadge").textContent = "בעלים • חינם";
+    $("tierBadge").className = "tier-pill owner";
+  } else {
+    $("codePriceTag").textContent = daysLeft > 0 ? `ניסיון ${daysLeft} ימים / ₪9` : "₪9 (בתשלום)";
+    $("proPriceTag").textContent = S.paidPro ? "פעיל" : "₪19 (בתשלום)";
+    if(S.mode === "pro"){
+      $("tierBadge").textContent = "Vino code pro";
+      $("tierBadge").className = "tier-pill pro";
+    } else if(S.mode === "code"){
+      $("tierBadge").textContent = "Vino code";
+      $("tierBadge").className = "tier-pill code";
+    } else {
+      $("tierBadge").textContent = "Vino (חינם)";
+      $("tierBadge").className = "tier-pill";
+    }
+  }
+}
+
+/* Mode Switching */
+function setMode(m){
+  if(m === "code" && !hasCodeAccess()){
+    $("plansModal").hidden = false;
+    return;
+  }
+  if(m === "pro" && !hasProAccess()){
+    $("plansModal").hidden = false;
+    return;
+  }
+  S.mode = m;
+  $("mChat").classList.toggle("active", m === "chat");
+  $("mCode").classList.toggle("active", m === "code");
+  $("mPro").classList.toggle("active", m === "pro");
+  $("chatView").hidden = m !== "chat";
+  $("codeView").hidden = m === "chat";
+  syncUniqueAiForMode(m);
+  updateAccessUI();
+  save();
+  if(m !== "chat"){ renderFiles(); renderPreview(); }
+}
+
+$("mChat").onclick = () => setMode("chat");
+$("mCode").onclick = () => setMode("code");
+$("mPro").onclick = () => setMode("pro");
+$("openPlansBtn").onclick = () => { $("plansModal").hidden = false; };
+
+document.querySelectorAll("[data-plan-act]").forEach(btn => {
+  btn.onclick = () => {
+    const act = btn.dataset.planAct;
+    if(act === "free"){
+      $("plansModal").hidden = true;
+      setMode("chat");
+    } else if(act === "code"){
+      if(!S.trialStartedAt) S.trialStartedAt = Date.now();
+      save();
+      $("plansModal").hidden = true;
+      setMode("code");
+    } else if(act === "pro"){
+      if(hasProAccess()){
+        $("plansModal").hidden = true;
+        setMode("pro");
+      } else {
+        alert("מסלול Vino code pro הוא בתשלום (₪19). אם אתה בעל האתר — התחבר בפאנל הניהול (אימייל וסיסמא).");
+      }
+    }
+  };
+});
+
+/* Sidebar & Chats */
+function scopeKey(){ return S.currentUserEmail ? ("user_" + S.currentUserEmail) : "guest"; }
+function getChats(){ const k = scopeKey(); if(!Array.isArray(S.chatsByScope[k])) S.chatsByScope[k] = []; return S.chatsByScope[k]; }
+function getActiveChatId(){ return S.activeChatByScope[scopeKey()] || null; }
+function setActiveChatId(id){ S.activeChatByScope[scopeKey()] = id; }
+
+$("menuBtn").onclick = () => $("sb").classList.toggle("open");
+$("tabChats").onclick = () => { $("tabChats").classList.add("active"); $("tabAssets").classList.remove("active"); $("chatList").hidden = false; $("assetList").hidden = true; };
+$("tabAssets").onclick = () => { $("tabAssets").classList.add("active"); $("tabChats").classList.remove("active"); $("chatList").hidden = true; $("assetList").hidden = false; };
+
+function renderSidebarLists(){
+  const chats = getChats();
+  $("chatCount").textContent = chats.length;
+  $("assetCount").textContent = S.assets.length;
+  const cl = $("chatList"); cl.innerHTML = "";
+  const aid = getActiveChatId();
+  chats.forEach(c => {
+    const row = document.createElement("div");
+    row.className = "chat-row" + (c.id === aid ? " active" : "");
+    const title = document.createElement("span");
+    title.className = "chat-title";
+    title.textContent = c.title;
+    title.onclick = () => { setActiveChatId(c.id); save(); renderSidebarLists(); renderMsgs(); $("sb").classList.remove("open"); };
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "del-mini"; del.textContent = "✕";
+    del.onclick = e => { e.stopPropagation(); S.chatsByScope[scopeKey()] = chats.filter(x => x.id !== c.id); if(getActiveChatId() === c.id) setActiveChatId(null); save(); renderSidebarLists(); renderMsgs(); };
+    row.append(title, del); cl.appendChild(row);
+  });
+
+  const al = $("assetList"); al.innerHTML = "";
+  S.assets.forEach(a => {
+    const row = document.createElement("div");
+    row.className = "chat-row";
+    const title = document.createElement("span");
+    title.className = "chat-title";
+    title.textContent = (a.type.startsWith("image/") ? "[תמונה] " : "[קובץ] ") + a.name;
+    title.onclick = () => {
+      if(a.dataUrl){
+        S.files["index.html"] = S.files["index.html"].replace("</body>", `  <img src="${a.dataUrl}" alt="${escapeHtml(a.name)}" style="max-width:280px;border-radius:12px;margin:12px">\n</body>`);
+        renderFiles(); renderPreview();
+      }
+    };
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "del-mini"; del.textContent = "✕";
+    del.onclick = () => { S.assets = S.assets.filter(x => x.id !== a.id); save(); renderSidebarLists(); };
+    row.append(title, del); al.appendChild(row);
+  });
+}
+
+$("newChatBtn").onclick = () => { setActiveChatId(null); save(); renderSidebarLists(); renderMsgs(); };
+$("clearAllBtn").onclick = () => {
+  if(!confirm("למחוק את כל השיחות והקבצים?")) return;
+  S.chatsByScope[scopeKey()] = []; setActiveChatId(null); S.assets = []; save(); renderSidebarLists(); renderMsgs();
+};
+
+/* File Upload */
+function handleFilesUpload(fileList, autoEmbedToSite){
+  Array.from(fileList).forEach(file => {
+    if(file.size > 4 * 1024 * 1024){
+      alert("הקובץ גדול מ-4MB. בחר קובץ קטן יותר.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const item = {
+        id: "a_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name: file.name,
+        type: file.type || "text/plain",
+        dataUrl: file.type.startsWith("image/") ? String(reader.result) : "",
+        text: !file.type.startsWith("image/") ? String(reader.result).slice(0, 6000) : ""
+      };
+      S.assets.unshift(item);
+      if(autoEmbedToSite){
+        if(item.dataUrl){
+          S.files["index.html"] = S.files["index.html"].replace("</body>", `  <img src="${item.dataUrl}" alt="${escapeHtml(item.name)}" style="max-width:300px;border-radius:12px;display:block;margin:16px auto">\n</body>`);
+          renderFiles(); renderPreview();
+        } else {
+          S.files[item.name] = item.text; S.activeFile = item.name; renderFiles();
+        }
+      } else {
+        S.pendingAtts.push(item); renderPendingAtts();
+      }
+      save(); renderSidebarLists();
+    };
+    if(file.type.startsWith("image/")) reader.readAsDataURL(file);
+    else reader.readAsText(file);
+  });
+}
+function renderPendingAtts(){
+  const strip = $("pendingAtts"); strip.innerHTML = ""; strip.hidden = S.pendingAtts.length === 0;
+  S.pendingAtts.forEach(a => {
+    const chip = document.createElement("div"); chip.className = "att-chip";
+    chip.innerHTML = (a.dataUrl ? `<img src="${a.dataUrl}" alt="">` : "[קובץ]") + `<span>${escapeHtml(a.name)}</span>`;
+    strip.appendChild(chip);
+  });
+}
+$("attachChatBtn").onclick = () => $("chatFileIn").click();
+$("chatFileIn").onchange = e => { handleFilesUpload(e.target.files, false); e.target.value = ""; };
+$("uploadCodeMediaBtn").onclick = () => $("codeMediaIn").click();
+$("codeMediaIn").onchange = e => { handleFilesUpload(e.target.files, true); e.target.value = ""; };
+
+/* AI Request with rate limit & timeout protection */
+let lastAiCallAt = 0;
+async function askAI(systemPrompt, userPrompt){
+  const now = Date.now();
+  if(now - lastAiCallAt < 1200) return null;
+  lastAiCallAt = now;
+  try {
+    const ac = new AbortController();
+    const tm = setTimeout(() => ac.abort(), 11000);
+    const res = await fetch("https://text.pollinations.ai/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }],
+        model: "openai"
+      }),
+      signal: ac.signal
+    });
+    clearTimeout(tm);
+    if(res.ok){ const txt = (await res.text() || "").trim(); if(txt) return txt; }
+  } catch(e){}
+  return null;
+}
+
+/* Vino Chat + Website Builder in Vino */
+function getChat(){ return getChats().find(c => c.id === getActiveChatId()) || null; }
+function renderMsgs(){
+  const box = $("msgs"); box.innerHTML = "";
+  const c = getChat();
+  const list = c ? c.messages : [{ who: "Vino", text: "ברוך הבא ל-Vino Studio. בניית אתרים זמינה ב-Vino, Vino code ו-Vino code pro." }];
+  list.forEach(m => {
+    const d = document.createElement("div");
+    d.className = "msg " + (m.who === "אתה" ? "user" : "ai");
+    d.innerHTML = `<div class="who">${escapeHtml(m.who)}</div><div class="body"></div>`;
+    d.querySelector(".body").textContent = m.text;
+    if(m.atts && m.atts.length){
+      const strip = document.createElement("div"); strip.className = "att-strip";
+      m.atts.forEach(a => {
+        const chip = document.createElement("div"); chip.className = "att-chip";
+        chip.innerHTML = (a.dataUrl ? `<img src="${a.dataUrl}" alt="${escapeHtml(a.name)}">` : "[קובץ]") + `<span>${escapeHtml(a.name)}</span>`;
+        strip.appendChild(chip);
+      });
+      d.querySelector(".body").appendChild(strip);
+    }
+    box.appendChild(d);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function buildSiteHtml(title){
+  const safeTitle = escapeHtml(title);
+  return `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${safeTitle}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Heebo",system-ui,sans-serif}
+body{background:#0f131a;color:#f3f6fb;line-height:1.65}
+header{padding:18px 28px;border-bottom:1px solid #2a3342;display:flex;justify-content:space-between;align-items:center;background:#0a0d12}
+.hero{max-width:780px;margin:52px auto;padding:36px 28px;text-align:center;display:grid;gap:16px;background:#161b24;border:1px solid #2a3342;border-radius:14px}
+.hero h1{font-size:2rem;color:#f3f6fb;font-weight:800}
+.hero p{color:#9ba6ba}
+.btn{background:#3b82f6;color:#ffffff;border:0;padding:11px 24px;border-radius:8px;font-weight:700;cursor:pointer;justify-self:center}
+.btn:hover{filter:brightness(1.08)}
+</style>
+</head>
+<body>
+  <header><strong>${safeTitle}</strong><span style="color:#9ba6ba;font-size:.85rem">נבנה ב-Vino Studio</span></header>
+  <section class="hero">
+    <h1>${safeTitle}</h1>
+    <p>אתר נקי ומסודר ללא AI מובנה בתוך הדף.</p>
+    <button class="btn" id="siteActionBtn">בדיקת פעולה</button>
+    <p id="out" style="color:#22c55e;font-weight:600"></p>
+  </section>
+  <script>
+    document.getElementById('siteActionBtn').addEventListener('click', function(){
+      document.getElementById('out').textContent = 'האתר מוכן ופועל בצורה חלקה.';
+    });
+  <\/script>
+</body>
+</html>`;
+}
+
+async function sendMsg(){
+  const t = $("promptIn").value.trim();
+  if(!t && S.pendingAtts.length === 0) return;
+  const chats = getChats();
+  let c = getChat();
+  if(!c){ c = { id: "c_" + Date.now(), title: (t || S.pendingAtts[0].name).slice(0, 34), messages: [] }; chats.unshift(c); setActiveChatId(c.id); }
+  const attsCopy = [...S.pendingAtts]; S.pendingAtts = []; renderPendingAtts();
+  c.messages.push({ who: "אתה", text: t || "(קבצים מצורפים)", atts: attsCopy });
+  $("promptIn").value = "";
+  save(); renderSidebarLists(); renderMsgs();
+
+  const wantsSite = /בנה\s*אתר|צור\s*אתר|אתר\s*חדש|build\s*site|create\s*website/i.test(t);
+  if(wantsSite){
+    const cleanTitle = t.replace(/בנה\s*לי\s*אתר|בנה\s*אתר|צור\s*אתר/gi, "").trim() || "האתר שלי";
+    const html = buildSiteHtml(cleanTitle);
+    S.files["index.html"] = html;
+    save();
+    const signupNote = S.currentUserEmail ? "" : " אם תרצו לשמור פרויקטים ושיחות בצורה מסודרת, אפשר להירשם לחשבון דרך התפריט בצד.";
+    c.messages.push({ who: "Vino", text: `בניתי את האתר "${cleanTitle}" ושמרתי אותו ב-index.html (ללא AI מובנה בתוך האתר).${signupNote}` });
+    save(); renderMsgs();
+    return;
+  }
+
+  $("statusLbl").textContent = "Vino חושב...";
+  const reply = await askAI("You are Vino, a helpful Hebrew assistant. Reply clearly and concisely.", t);
+  c.messages.push({ who: "Vino", text: reply || "הבקשה נקלטה." });
+  $("statusLbl").textContent = "מוכן";
+  save(); renderMsgs();
+}
+$("sendBtn").onclick = sendMsg;
+$("promptIn").onkeydown = e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendMsg(); } };
+$("vinoQuickSiteBtn").onclick = () => {
+  const name = prompt("איזה אתר לבנות ב-Vino?");
+  if(!name) return;
+  S.files["index.html"] = buildSiteHtml(name.trim());
+  save();
+  const note = S.currentUserEmail ? "" : "\nאם תרצו — אפשר להירשם לחשבון בצד לשמירת הנתונים.";
+  alert("האתר נבנה ונשמר ב-index.html (ללא AI מובנה בתוך האתר)." + note);
+};
+
+/* Code Editor & Regular AI inside Vino code & Vino code pro */
+function renderFiles(){
+  const el = $("fileList"); el.innerHTML = "";
+  Object.keys(S.files).forEach(name => {
+    const d = document.createElement("div");
+    d.className = "file-row" + (name === S.activeFile ? " active" : "");
+    const sp = document.createElement("span"); sp.textContent = name; d.appendChild(sp);
+    if(name !== "index.html"){
+      const rm = document.createElement("button"); rm.type = "button"; rm.className = "del-mini"; rm.textContent = "✕";
+      rm.onclick = e => { e.stopPropagation(); delete S.files[name]; if(S.activeFile === name) S.activeFile = "index.html"; save(); renderFiles(); renderPreview(); };
+      d.appendChild(rm);
+    }
+    d.onclick = () => { S.files[S.activeFile] = $("codeEditor").value; S.activeFile = name; renderFiles(); };
+    el.appendChild(d);
+  });
+  $("curFileLbl").textContent = S.activeFile;
+  $("codeEditor").value = S.files[S.activeFile] || "";
+}
+$("codeEditor").oninput = () => { S.files[S.activeFile] = $("codeEditor").value; save(); };
+$("addFileBtn").onclick = () => {
+  const name = prompt("שם קובץ (למשל app.js, style.css):");
+  if(!name) return;
+  const clean = name.trim(); if(!clean || S.files[clean]) return;
+  S.files[clean] = ""; S.activeFile = clean; save(); renderFiles();
+};
+
+function buildBundle(){
+  let html = S.files["index.html"] || "<!DOCTYPE html><html><body></body></html>";
+  const css = Object.entries(S.files).filter(([k]) => k.endsWith(".css")).map(([,v]) => v).join("\n");
+  const js = Object.entries(S.files).filter(([k]) => k.endsWith(".js")).map(([,v]) => v).join("\n");
+  html = html.replace(/<link[^>]+href=["'][^"']*\.css["'][^>]*>/gi, "");
+  if(css) html = html.includes("</head>") ? html.replace("</head>", "<style>" + css + "</style></head>") : ("<head><style>" + css + "</style></head>" + html);
+  if(js){ html = html.replace(/<script\s+src=["'][^"']+["']\s*><\/script>/gi, ""); html = html + "\n<script>" + js + "<\/script>"; }
+  return html;
+}
+function renderPreview(){ S.files[S.activeFile] = $("codeEditor").value; save(); $("prevFrame").srcdoc = buildBundle(); }
+$("runCodeBtn").onclick = renderPreview;
+$("refreshPrevBtn").onclick = renderPreview;
+
+$("dlHtmlBtn").onclick = () => {
+  renderPreview();
+  const blob = new Blob([buildBundle()], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = "index.html"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2500);
+};
+
+$("injectImgBtn").onclick = () => {
+  const imgs = S.assets.filter(a => a.dataUrl);
+  if(!imgs.length){ $("codeMediaIn").click(); return; }
+  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <img src="${imgs[0].dataUrl}" alt="${escapeHtml(imgs[0].name)}" style="max-width:300px;border-radius:12px;display:block;margin:16px auto">\n</body>`);
+  renderFiles(); renderPreview();
+};
+
+/* Regular AI chat button inside Vino code & Vino code pro */
+$("codeAiAskBtn").onclick = async () => {
+  const q = $("codeAiIn").value.trim(); if(!q) return;
+  $("codeAiOut").textContent = "חושב...";
+  const ans = await askAI("You are a helpful AI assistant in Hebrew. Answer general questions and coding questions clearly.", q);
+  $("codeAiOut").textContent = ans || "הבקשה נקלטה.";
+};
+
+/* Apply code changes / build site from AI */
+async function applyCodeAiPrompt(){
+  const cmd = $("codeAiIn").value.trim(); $("codeAiIn").value = ""; if(!cmd) return;
+  $("codeAiOut").textContent = "מעדכן את הקוד...";
+  S.files[S.activeFile] = $("codeEditor").value;
+  const ans = await askAI(
+    "You are a web developer. Return ONLY complete valid Hebrew RTL HTML (with embedded CSS/JS). No markdown fences.",
+    `Current file:\n${S.files[S.activeFile].slice(0, 3000)}\n\nRequest: ${cmd}`
+  );
+  const rawHtml = (ans && ans.includes("<")) ? ans.replace(/^```[a-zA-Z]*\n?/, "").replace(/\n?```$/, "").trim() : buildSiteHtml(cmd.slice(0, 40));
+  const html = rawHtml.replace(/<script[^>]*pollinations[^>]*>[\s\S]*?<\/script>/gi, "");
+  S.files[S.activeFile] = html; $("codeEditor").value = html; save(); renderPreview();
+  $("codeAiOut").textContent = `עודכן הקובץ ${S.activeFile}.`;
+  logTerm("Updated " + S.activeFile);
+}
+$("codeAiApplyBtn").onclick = applyCodeAiPrompt;
+$("codeAiIn").onkeydown = e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); applyCodeAiPrompt(); } };
+
+function logTerm(line){ $("termOut").textContent += "\n" + line; $("termOut").scrollTop = $("termOut").scrollHeight; }
+async function runTermPrompt(){
+  const cmd = $("termIn").value.trim(); $("termIn").value = ""; if(!cmd) return;
+  $("codeAiIn").value = cmd;
+  await applyCodeAiPrompt();
+}
+$("termIn").onkeydown = e => { if(e.key === "Enter") runTermPrompt(); };
+$("termSendBtn").onclick = runTermPrompt;
+
+$("importGithubBtn").onclick = async () => {
+  const url = prompt("הדבק קישור לקובץ ב-GitHub:");
+  if(!url) return;
+  let rawUrl = url.trim();
+  if(rawUrl.includes("github.com") && rawUrl.includes("/blob/")) rawUrl = rawUrl.replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/");
+  try {
+    const res = await fetch(rawUrl);
+    if(res.ok){
+      const code = await res.text();
+      const fname = (rawUrl.split("/").pop() || "imported.html").replace(/[^a-zA-Z0-9._-]/g, "_");
+      S.files[fname] = code; S.activeFile = fname; save(); renderFiles(); renderPreview();
+      logTerm("Imported " + fname);
+    }
+  } catch(e){ logTerm("Fetch failed."); }
+};
+
+/* Vino code Features */
+$("build3dBtn").onclick = () => {
+  S.files["index.html"] = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>3D Site</title><style>body{margin:0;background:#111318;color:#f1f3f7;overflow:hidden}.hud{position:fixed;top:18px;right:18px;background:#181b22;border:1px solid #2e3442;padding:14px 18px;border-radius:10px;display:grid;gap:8px}.hud button{background:#e56336;color:#111318;border:0;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer}</style></head><body><div class="hud"><h3>סצנת 3D אינטראקטיבית</h3><p>גרור עכבר או שנה מהירות סיבוב</p><button onclick="window.__rotSpeed=(window.__rotSpeed||0.015)===0.015?0.045:0.015">שנה מהירות</button></div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script><script>window.__rotSpeed=0.015;const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000),r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);const m=new THREE.Mesh(new THREE.TorusKnotGeometry(1.3,.4,120,18),new THREE.MeshStandardMaterial({color:0xe56336}));s.add(m);const l=new THREE.PointLight(0x26b7ce,2,40);l.position.set(4,4,6);s.add(l,new THREE.AmbientLight(0x444466));c.position.z=5;(function a(){requestAnimationFrame(a);m.rotation.x+=window.__rotSpeed*0.7;m.rotation.y+=window.__rotSpeed;r.render(s,c);})();<\/script></body></html>`;
+  save(); renderFiles(); renderPreview(); logTerm("Added interactive 3D scene.");
+};
+
+$("seoCardBtn").onclick = () => {
+  const meta = `\n  <meta name="description" content="אתר שנבנה באמצעות Vino Studio">\n  <meta name="robots" content="index, follow">\n  <meta property="og:title" content="האתר שלי ב-Vino Studio">\n  <meta property="og:type" content="website">\n  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Vino Studio Site"}<\/script>`;
+  S.files["index.html"] = S.files["index.html"].replace("</head>", meta + "\n</head>");
+  save(); renderFiles(); renderPreview(); logTerm("Injected SEO, OpenGraph & Schema tags.");
+};
+
+let themeIdx = 0;
+$("uiThemeBtn").onclick = () => {
+  const themes = [
+    { name: "סטודיו כהה", css: "<style>body{background:#111318 !important;color:#f1f3f7 !important}</style>" },
+    { name: "גרפיט עמוק", css: "<style>body{background:#0f141c !important;color:#eef2f7 !important}</style>" },
+    { name: "בהיר נקי", css: "<style>body{background:#f5f6f8 !important;color:#14171f !important}</style>" },
+    { name: "חם אלגנטי", css: "<style>body{background:#181412 !important;color:#f7f2ee !important}</style>" }
+  ];
+  themeIdx = (themeIdx + 1) % themes.length;
+  S.files["index.html"] = S.files["index.html"].replace("</body>", themes[themeIdx].css + "\n</body>");
+  save(); renderFiles(); renderPreview(); logTerm("Theme switched to: " + themes[themeIdx].name);
+};
+
+$("responsiveNavBtn").onclick = () => {
+  const navHtml = `\n<nav style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:12px 20px;background:#181b22;border-bottom:1px solid #2e3442"><a href="#top" style="color:inherit;text-decoration:none;font-weight:700">ראשי</a><a href="#about" style="color:inherit;text-decoration:none">אודות</a><a href="#contact" style="color:inherit;text-decoration:none">צור קשר</a></nav>`;
+  S.files["index.html"] = S.files["index.html"].replace(/<body[^>]*>/i, m => m + navHtml);
+  save(); renderFiles(); renderPreview(); logTerm("Added responsive navigation bar.");
+};
+
+$("codeAuditBtn").onclick = () => {
+  const cur = S.files[S.activeFile] || "";
+  const issues = [];
+  if(!cur.includes("viewport")) issues.push("חסרה תגית viewport לנייד");
+  if(!cur.includes("lang=")) issues.push("חסרה הגדרת שפה lang");
+  if(/<img(?![^>]*alt=)/i.test(cur)) issues.push("קיימת תמונה ללא תיאור alt");
+  if(/innerHTML\s*=/.test(cur)) issues.push("מומלץ לבדוק שימוש ב-innerHTML מול קלט משתמש");
+  const report = issues.length ? ("ממצאי בדיקה: " + issues.join(" | ")) : "בדיקת הקוד עברה בהצלחה ללא ממצאים בולטים.";
+  $("codeAiOut").textContent = report;
+  logTerm(report);
+};
+
+/* Pro Guard */
+function requirePro(){
+  if(!hasProAccess()){
+    $("plansModal").hidden = false;
+    return false;
+  }
+  return true;
+}
+
+/* Pro Skill 1: SQL */
+let sqlDbPromise = null;
+async function getSqlDb(){
+  if(!sqlDbPromise){
+    sqlDbPromise = initSqlJs({ locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${file}` })
+      .then(SQL => new SQL.Database());
+  }
+  return sqlDbPromise;
+}
+let lastSqlHtmlTable = "";
+async function executeSqlQuery(sqlText){
+  const area = $("sqlResultArea"); area.innerHTML = "<div class='hint'>מריץ SQL...</div>";
+  try {
+    const db = await getSqlDb();
+    const results = db.exec(sqlText);
+    if(!results.length){ area.innerHTML = "<div class='hint' style='color:var(--ok)'>השאילתה בוצעה בהצלחה.</div>"; lastSqlHtmlTable = "<p>בוצע בהצלחה.</p>"; return; }
+    let outHtml = "";
+    results.forEach(res => {
+      let tbl = "<table class='sql-table'><thead><tr>" + res.columns.map(c => `<th>${escapeHtml(c)}</th>`).join("") + "</tr></thead><tbody>";
+      res.values.forEach(row => { tbl += "<tr>" + row.map(v => `<td>${v === null ? "NULL" : escapeHtml(v)}</td>`).join("") + "</tr>"; });
+      tbl += "</tbody></table>"; outHtml += tbl;
+    });
+    area.innerHTML = outHtml; lastSqlHtmlTable = outHtml;
+  } catch(err){ area.innerHTML = `<div class='hint' style='color:var(--err)'>שגיאת SQL: ${escapeHtml(err.message)}</div>`; }
+}
+$("openSqlSkillBtn").onclick = () => { if(requirePro()) $("sqlModal").hidden = false; };
+$("runRawSqlBtn").onclick = () => executeSqlQuery($("sqlCodeIn").value);
+$("sqlAiGenBtn").onclick = async () => {
+  const req = $("sqlAiPrompt").value.trim(); if(!req) return;
+  const sqlAns = await askAI("Return ONLY valid SQLite SQL ending with SELECT. No markdown.", req);
+  if(sqlAns){ $("sqlCodeIn").value = sqlAns.replace(/^```[a-zA-Z]*\n?/, "").replace(/\n?```$/, "").trim(); await executeSqlQuery($("sqlCodeIn").value); }
+};
+$("exportSqlSiteBtn").onclick = () => {
+  if(!lastSqlHtmlTable) executeSqlQuery($("sqlCodeIn").value);
+  setTimeout(() => {
+    S.files["index.html"] = S.files["index.html"].replace("</body>", `  <section style="max-width:800px;margin:20px auto;padding:16px;background:#181b22;border-radius:12px"><h3>SQL Data</h3>${lastSqlHtmlTable}</section>\n</body>`);
+    $("sqlModal").hidden = true; renderFiles(); renderPreview();
+  }, 250);
+};
+
+/* Pro Skill 2: Structured Song Generator */
+let audioCtx = null, songTimer = null;
+function stopSong(){
+  if(songTimer){ clearInterval(songTimer); songTimer = null; }
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  $("songStatus").textContent = "הנגינה נעצרה.";
+}
+function playSynthBeatAndMelody(style, mood){
+  stopSong();
+  const AudioCtor = window.AudioContext || window.webkitAudioContext; if(!AudioCtor) return;
+  if(!audioCtx) audioCtx = new AudioCtor();
+  if(audioCtx.state === "suspended") audioCtx.resume();
+  const bpm = style === "electronic" ? 132 : (style === "pop" ? 118 : (style === "rap" ? 95 : 80));
+  const stepMs = (60 / bpm / 2) * 1000;
+  const notes = mood === "major" ? [261.63, 293.66, 329.63, 392.00, 440, 523.25] : (mood === "dark" ? [146.83, 174.61, 196.00, 220.00, 261.63] : [220, 261.63, 293.66, 329.63, 392.00, 440]);
+  let step = 0;
+  songTimer = setInterval(() => {
+    const now = audioCtx.currentTime;
+    if(step % 4 === 0){
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.setValueAtTime(135, now); o.frequency.exponentialRampToValueAtTime(38, now + 0.15);
+      g.gain.setValueAtTime(0.35, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+      o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.18);
+    }
+    const m = audioCtx.createOscillator(), mg = audioCtx.createGain();
+    m.type = style === "electronic" ? "sawtooth" : "triangle";
+    m.frequency.setValueAtTime(notes[step % notes.length], now);
+    mg.gain.setValueAtTime(0.11, now); mg.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    m.connect(mg); mg.connect(audioCtx.destination); m.start(now); m.stop(now + 0.25);
+    step++;
+  }, stepMs);
+}
+
+function buildStructuredFallbackLyrics(topic, structure){
+  const t = topic || "הדרך שלי";
+  if(structure === "hook-verse"){
+    return `[פזמון]\n${t} מלווה אותי בכל צעד\nלא עוצר גם כשהדרך מתארכת\nקול ברור בתוך הרעש מסביב\nכל מילה פה מתחברת לתקווה\n\n[בית 1]\nקם בבוקר עם מטרה מול העיניים\nבונה שלב אחרי שלב בלי פשרות\nלומד מכל נפילה, אוסף את הכלים\nהופך רעיון פשוט למציאות\n\n[בית 2]\nמסתכל אחורה ורואה כמה עברתי\nהקצב נשאר יציב, הראש קדימה\nכל שורה שכתבתי היא חלק מהסיפור\nממשיך לבנות את המחר ביד רמה`;
+  }
+  if(structure === "story"){
+    return `[חלק א - ההתחלה]\nבהתחלה הכול היה רק מחשבה בראש\nניסיון ראשון, טעות קטנה, ואז עוד ניסיון\n\n[חלק ב - האמצע]\nכשהעומס עלה והזמן הפך צפוף\nמצאתי שקט שעוזר להתמקד\n\n[חלק ג - התוצאה]\nעכשיו התמונה שלמה והצעדים בטוחים\nהשיר מוכן לנגן ולספר את הדרך`;
+  }
+  return `[בית 1]\nצועד קדימה בקצב מדויק\nכל אתגר הופך ליותר ברור\nמילה אחרי מילה בונה את הדרך\nבלי לוותר עד שהכיוון סגור\n\n[פזמון]\n${t} — שומעים את זה בקול\nעובדים בשקט, מרגישים את הכול\n\n[בית 2]\nכל יום מביא הזדמנות חדשה\nלשפר, לדייק ולהרים את הרמה`;
+}
+
+document.querySelectorAll("[data-song-topic]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-song-topic]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    $("songTopicIn").value = btn.dataset.songTopic;
+  };
+});
+
+$("openSongSkillBtn").onclick = () => { if(requirePro()) $("songModal").hidden = false; };
+$("stopSongBtn").onclick = stopSong;
+$("genLyricsBtn").onclick = async () => {
+  const topic = $("songTopicIn").value.trim() || "התמדה ודרך חדשה";
+  const style = $("songStyle").value;
+  const structure = $("songStructure").value;
+  $("songStatus").textContent = "כותב מילים מסודרות...";
+  const lyrics = await askAI(
+    `Write structured Hebrew song lyrics with section tags like [בית 1] and [פזמון] in ${style} style (structure: ${structure}) about: ${topic}. No extra intro/outro.`,
+    topic
+  );
+  $("songLyricsIn").value = (lyrics && lyrics.length > 20) ? lyrics : buildStructuredFallbackLyrics(topic, structure);
+  $("songStatus").textContent = "המילים מוכנות להשמעה או לעריכה.";
+};
+$("playSongBtn").onclick = () => {
+  const style = $("songStyle").value, mood = $("songMood").value, lyrics = $("songLyricsIn").value.trim();
+  playSynthBeatAndMelody(style, mood);
+  $("songStatus").textContent = `מנגן (${style}, ${mood})...`;
+  if(lyrics && "speechSynthesis" in window){
+    const cleanSpeech = lyrics.replace(/\[[^\]]+\]/g, "");
+    const u = new SpeechSynthesisUtterance(cleanSpeech); u.lang = /[א-ת]/.test(cleanSpeech) ? "he-IL" : "en-US";
+    u.onend = stopSong; speechSynthesis.speak(u);
+  }
+};
+$("embedSongSiteBtn").onclick = () => {
+  const lyrics = escapeHtml($("songLyricsIn").value.trim() || buildStructuredFallbackLyrics($("songTopicIn").value.trim(), $("songStructure").value));
+  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <section style="max-width:680px;margin:20px auto;padding:18px;background:#181b22;border:1px solid #2e3442;border-radius:12px;text-align:center"><h3>נגן שיר</h3><p style="white-space:pre-wrap;margin:10px 0;line-height:1.7">${lyrics}</p><button onclick="const u=new SpeechSynthesisUtterance(this.previousElementSibling.textContent.replace(/\\[[^\\]]+\\]/g,''));u.lang='he-IL';speechSynthesis.speak(u);" style="background:#26b7ce;color:#090c10;border:0;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer">השמע</button></section>\n</body>`);
+  $("songModal").hidden = true; renderFiles(); renderPreview();
+};
+
+/* Pro Skill 3: TTS */
+function populateVoices(){
+  const sel = $("ttsVoiceSelect"); if(!sel || !("speechSynthesis" in window)) return;
+  const voices = speechSynthesis.getVoices(); sel.innerHTML = "";
+  voices.forEach((v, idx) => {
+    const opt = document.createElement("option"); opt.value = v.name; opt.textContent = `${v.name} (${v.lang})`;
+    if(idx === 0) opt.selected = true; sel.appendChild(opt);
+  });
+  if(!voices.length){ const opt = document.createElement("option"); opt.value = ""; opt.textContent = "קול ברירת מחדל"; sel.appendChild(opt); }
+}
+if("speechSynthesis" in window){ populateVoices(); speechSynthesis.onvoiceschanged = populateVoices; }
+$("openTtsSkillBtn").onclick = () => { if(requirePro()){ populateVoices(); $("ttsModal").hidden = false; } };
+$("stopSpeakBtn").onclick = () => { if("speechSynthesis" in window) speechSynthesis.cancel(); };
+$("speakNowBtn").onclick = () => {
+  const txt = $("ttsTextIn").value.trim(); if(!txt || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  const v = speechSynthesis.getVoices().find(x => x.name === $("ttsVoiceSelect").value);
+  if(v) u.voice = v;
+  u.lang = /[א-ת]/.test(txt) ? "he-IL" : (v ? v.lang : "en-US");
+  const p = $("ttsPresetSelect").value;
+  if(p === "fast"){ u.rate = 1.25; u.pitch = 1.15; }
+  else if(p === "deep"){ u.rate = 0.9; u.pitch = 0.78; }
+  else if(p === "story"){ u.rate = 0.85; u.pitch = 1.02; }
+  speechSynthesis.speak(u);
+};
+$("embedTtsSiteBtn").onclick = () => {
+  const txt = $("ttsTextIn").value.trim() || "שלום!";
+  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <div style="max-width:660px;margin:16px auto;padding:14px;background:#181b22;border:1px solid #2e3442;border-radius:12px;display:flex;justify-content:space-between;align-items:center"><span>${escapeHtml(txt)}</span><button onclick="const u=new SpeechSynthesisUtterance(${JSON.stringify(txt)});u.lang='he-IL';speechSynthesis.speak(u);" style="background:#e56336;color:#111318;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer">הקרא</button></div>\n</body>`);
+  $("ttsModal").hidden = true; renderFiles(); renderPreview();
+};
+
+/* Pro Skill 4: Video Editor */
+let vidElement = document.createElement("video"); vidElement.muted = true; vidElement.loop = true; vidElement.playsInline = true;
+let vidAnimId = null, vidHasRealSource = false;
+let vidEditState = { subtitleText: "", subtitleColor: "#ffffff", subtitlePos: "bottom", filterCss: "none" };
+
+function parseVideoInstructionLocally(instr){
+  const lower = instr.toLowerCase();
+  if(instr.includes("אדומ") || instr.includes("אדום") || lower.includes("red")) vidEditState.subtitleColor = "#ff2a2a";
+  else if(instr.includes("צהוב") || lower.includes("yellow")) vidEditState.subtitleColor = "#ffe600";
+  else if(instr.includes("ירוק") || lower.includes("green")) vidEditState.subtitleColor = "#22c55e";
+  else if(instr.includes("כחול") || lower.includes("blue")) vidEditState.subtitleColor = "#38bdf8";
+  else vidEditState.subtitleColor = "#ffffff";
+
+  if(instr.includes("למעלה") || lower.includes("top")) vidEditState.subtitlePos = "top";
+  else if(instr.includes("באמצע") || lower.includes("center")) vidEditState.subtitlePos = "center";
+  else vidEditState.subtitlePos = "bottom";
+
+  if(instr.includes("שחור לבן") || instr.includes("שחור-לבן")) vidEditState.filterCss = "grayscale(100%)";
+  else vidEditState.filterCss = "none";
+
+  const quoteMatch = instr.match(/["'״]([^"'״]+)["'״]/);
+  if(quoteMatch) vidEditState.subtitleText = quoteMatch[1];
+  else {
+    const heMatch = instr.match(/(?:שכתוב|שיהיה כתוב|כתוביות(?:\s+אדומות|\s+צהובות|\s+לבנות|\s+ירוקות|\s+כחולות)?(?:\s+למעלה|\s+למטה|\s+באמצע)?\s*(?:של|שכתוב בהן|שכתוב)?)\s*(.+)$/);
+    vidEditState.subtitleText = (heMatch && heMatch[1]) ? heMatch[1].replace(/בסרטון/g, "").trim() : "כתוביות חדשות";
+  }
+}
+
+function startVideoCanvasLoop(){
+  if(vidAnimId) cancelAnimationFrame(vidAnimId);
+  const canvas = $("vidCanvas"), ctx = canvas.getContext("2d");
+  let t = 0;
+  function draw(){
+    t += 0.03;
+    ctx.save();
+    ctx.filter = vidEditState.filterCss;
+    if(vidHasRealSource && vidElement.readyState >= 2){
+      ctx.drawImage(vidElement, 0, 0, canvas.width, canvas.height);
+    } else {
+      ctx.fillStyle = "#111318"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+      ctx.arc(320 + Math.cos(t) * 120, 180 + Math.sin(t) * 60, 32, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(229,99,54,0.35)";
+      ctx.fill();
+    }
+    ctx.restore();
+    if(vidEditState.subtitleText){
+      ctx.save();
+      ctx.font = "800 26px Heebo, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const y = vidEditState.subtitlePos === "top" ? 50 : (vidEditState.subtitlePos === "center" ? canvas.height / 2 : canvas.height - 44);
+      const w = ctx.measureText(vidEditState.subtitleText).width;
+      ctx.fillStyle = "rgba(0,0,0,0.75)";
+      ctx.fillRect((canvas.width - w) / 2 - 16, y - 20, w + 32, 40);
+      ctx.fillStyle = vidEditState.subtitleColor;
+      ctx.fillText(vidEditState.subtitleText, canvas.width / 2, y);
+      ctx.restore();
+    }
+    vidAnimId = requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+$("openVideoSkillBtn").onclick = () => { if(requirePro()){ $("videoModal").hidden = false; startVideoCanvasLoop(); } };
+$("pickVidBtn").onclick = () => $("vidFileIn").click();
+$("vidFileIn").onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  $("vidFileName").textContent = f.name; vidElement.src = URL.createObjectURL(f); vidHasRealSource = true;
+  vidElement.play().catch(() => {}); startVideoCanvasLoop();
+};
+$("useDemoVidBtn").onclick = () => { vidHasRealSource = false; $("vidFileName").textContent = "הדגמה"; startVideoCanvasLoop(); };
+$("applyVidEditBtn").onclick = () => {
+  const instr = $("vidInstructionIn").value.trim(); if(!instr) return;
+  parseVideoInstructionLocally(instr);
+  $("vidEditLog").textContent = `הוחל: טקסט="${vidEditState.subtitleText}", צבע=${vidEditState.subtitleColor}, מיקום=${vidEditState.subtitlePos}`;
+};
+$("downloadEditedVidBtn").onclick = () => {
+  const canvas = $("vidCanvas");
+  if(!canvas.captureStream){ alert("הדפדפן לא תומך בייצוא WebM."); return; }
+  const stream = canvas.captureStream(30);
+  const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+  const chunks = [];
+  recorder.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
+  recorder.onstop = () => {
+    const url = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    const a = document.createElement("a"); a.href = url; a.download = "edited_video.webm"; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+  };
+  recorder.start();
+  $("vidEditLog").textContent = "מייצא 3 שניות של הסרטון הערוך...";
+  setTimeout(() => recorder.stop(), 3000);
+};
+$("embedVidSiteBtn").onclick = () => {
+  const dataUrl = $("vidCanvas").toDataURL("image/png");
+  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <div style="text-align:center;margin:20px"><img src="${dataUrl}" alt="סרטון" style="max-width:420px;border-radius:12px"></div>\n</body>`);
+  $("videoModal").hidden = true; renderFiles(); renderPreview();
+};
+
+/* Extra Pro Features */
+$("aiBotWidgetBtn").onclick = () => {
+  if(!requirePro()) return;
+  const widgetHtml = `
+  <div style="position:fixed;bottom:18px;left:18px;background:#161b24;color:#f3f6fb;border:1px solid #2a3342;border-radius:12px;padding:14px;width:255px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.35)">
+    <strong style="display:block;font-size:.9rem">מרכז מידע מהיר</strong>
+    <div id="botAns" style="font-size:.82rem;margin:8px 0;color:#9ba6ba">מענה קבוע לשאלות נפוצות.</div>
+    <button onclick="document.getElementById('botAns').textContent='שעות פעילות: א׳–ה׳, 09:00–18:00.';" style="background:#14b8a6;color:#081014;border:0;padding:6px 12px;border-radius:7px;font-weight:700;cursor:pointer">הצג שעות פעילות</button>
+  </div>`;
+  S.files["index.html"] = S.files["index.html"].replace("</body>", widgetHtml + "\n</body>");
+  save(); renderFiles(); renderPreview(); logTerm("Added static quick-info card (no embedded AI).");
+};
+
+$("analyticsWidgetBtn").onclick = () => {
+  if(!requirePro()) return;
+  const trackJs = `\n<script>window.__vinoClicks=(window.__vinoClicks||0);window.__vinoStart=Date.now();document.addEventListener('click',()=>window.__vinoClicks++);<\/script>`;
+  S.files["index.html"] = S.files["index.html"].replace("</body>", trackJs + "\n</body>");
+  save(); renderFiles(); renderPreview(); logTerm("Added click & session duration tracker.");
+};
+
+$("openFormBuilderBtn").onclick = () => {
+  if(!requirePro()) return;
+  $("formBuilderModal").hidden = false;
+};
+
+$("applyLpBtn").onclick = () => {
+  const brand = escapeHtml($("lpBrandIn").value.trim() || "Vino Studio");
+  const head = escapeHtml($("lpHeadlineIn").value.trim() || "בונים פתרונות דיגיטליים בקלות");
+  const cta = escapeHtml($("lpCtaIn").value.trim() || "שלח פנייה");
+  const lpSection = `\n<section style="max-width:680px;margin:24px auto;padding:24px;background:#181b22;border:1px solid #2e3442;border-radius:12px;display:grid;gap:12px"><h2>${brand}</h2><p>${head}</p><form onsubmit="event.preventDefault();document.getElementById('lpSent').textContent='הפנייה נשלחה בהצלחה!';" style="display:grid;gap:10px"><input type="text" required placeholder="שם מלא" style="padding:9px;border-radius:7px;border:1px solid #2e3442;background:#111318;color:#f1f3f7"><input type="email" required placeholder="אימייל" style="padding:9px;border-radius:7px;border:1px solid #2e3442;background:#111318;color:#f1f3f7"><button type="submit" style="background:#26b7ce;color:#090c10;border:0;padding:10px 16px;border-radius:8px;font-weight:800;cursor:pointer">${cta}</button></form><div id="lpSent" style="font-size:.85rem;color:#34c759"></div></section>`;
+  S.files["index.html"] = S.files["index.html"].replace("</body>", lpSection + "\n</body>");
+  $("formBuilderModal").hidden = true;
+  save(); renderFiles(); renderPreview(); logTerm("Added Pro landing section and contact form.");
+};
+
+
+/* Unique AI per mode (Vino code vs Vino code pro) */
+function syncUniqueAiForMode(m){
+  if(m === "pro"){
+    $("uniqueAiBadge").textContent = "Vino code pro AI — מנוע מחקר מקורות, מדיה, SQL וצמיחה";
+    $("uniqueAiBadge").style.color = "var(--pro)";
+    $("uniqueAiSub").textContent = "מתמקד בניתוח מקורות, קול/שיר/וידאו, מסדי נתונים ודפי נחיתה מתקדמים";
+  } else {
+    $("uniqueAiBadge").textContent = "Vino code AI — מנוע בניה, ארכיטקטורה, תלת-ממד ו-SEO";
+    $("uniqueAiBadge").style.color = "var(--accent)";
+    $("uniqueAiSub").textContent = "מתמקד במבנה קוד, עיצוב ממשק, אופטימיזציה ותיקון באגים";
+  }
+}
+
+function getUniqueAiRole(){
+  if(S.mode === "pro"){
+    return "You are Vino code pro AI: an advanced creative, research, data, and media engineering assistant in Hebrew. Give structured, high-value answers tailored to source synthesis, audio/video/song workflows, SQL data, and landing conversion.";
+  }
+  return "You are Vino code AI: a precision web architecture, UI/UX, 3D/interactive HTML/CSS/JS, SEO, and code-quality assistant in Hebrew. Give concise, practical engineering answers.";
+}
+
+$("codeAiAskBtn").onclick = async () => {
+  const q = $("codeAiIn").value.trim(); if(!q) return;
+  $("codeAiOut").textContent = "חושב...";
+  const ans = await askAI(getUniqueAiRole(), q);
+  $("codeAiOut").textContent = ans || "הבקשה נקלטה.";
+};
+
+/* NotebookLM-style Sources & Research Studio (Pro) */
+$("openNotebookLmBtn").onclick = () => { if(requirePro()) $("notebookLmModal").hidden = false; };
+
+function getNlmText(){
+  return $("nlmSourcesIn").value.trim() || "מקור לדוגמה: בניית מוצר דיגיטלי מחייבת מבנה ברור, בדיקת משתמשים והתמדה.";
+}
+
+$("nlmAnalyzeBtn").onclick = async () => {
+  const srcTxt = getNlmText();
+  $("nlmOut").textContent = "מסכם מקורות...";
+  const aiRes = await askAI(
+    "You are a research synthesizer like NotebookLM in Hebrew. Summarize the provided sources with clear bullet points, key concepts, and a 2-sentence takeaway.",
+    srcTxt.slice(0, 3500)
+  );
+  if(aiRes){ $("nlmOut").textContent = aiRes; return; }
+  const sentences = srcTxt.split(/[.!?
+]+/).map(s => s.trim()).filter(Boolean).slice(0, 4);
+  $("nlmOut").textContent = "סיכום מקורות:\n• " + sentences.join("\n• ");
+};
+
+$("nlmPodcastBtn").onclick = async () => {
+  const srcTxt = getNlmText();
+  $("nlmOut").textContent = "מכין תסריט פודקאסט...";
+  const aiRes = await askAI(
+    "Create a short two-host Hebrew podcast dialogue (מנחה 1 and מנחה 2) discussing the key insights from the given source text.",
+    srcTxt.slice(0, 3000)
+  );
+  $("nlmOut").textContent = aiRes || ("מנחה 1: בוא נסתכל על הנקודה המרכזית מתוך המקור:\n" + srcTxt.slice(0, 220) + "\nמנחה 2: זה בדיוק מה שהופך את הנושא למעשי וברור.");
+};
+
+$("nlmQuizBtn").onclick = async () => {
+  const srcTxt = getNlmText();
+  $("nlmOut").textContent = "מייצר שאלות מתוך המקורות...";
+  const aiRes = await askAI(
+    "Generate 3 clear comprehension questions in Hebrew based strictly on the provided source text.",
+    srcTxt.slice(0, 3000)
+  );
+  $("nlmOut").textContent = aiRes || "1. מהו הרעיון המרכזי שמופיע במקור?\n2. אילו דוגמאות או פעולות מוזכרות בו?\n3. כיצד ניתן ליישם את המידע בפועל?";
+};
+
+$("nlmEmbedBtn").onclick = () => {
+  const summary = escapeHtml($("nlmOut").textContent.trim() || getNlmText().slice(0, 260));
+  const block = `\n<section style="max-width:720px;margin:22px auto;padding:20px;background:#181b22;color:#f1f3f7;border:1px solid #2e3442;border-radius:12px"><h3>סיכום מקורות ומחקר</h3><p style="white-space:pre-wrap;line-height:1.7;margin-top:8px">${summary}</p></section>`;
+  S.files["index.html"] = S.files["index.html"].replace("</body>", block + "\n</body>");
+  $("notebookLmModal").hidden = true;
+  save(); renderFiles(); renderPreview(); logTerm("Embedded NotebookLM-style research block.");
+};
+
+/* Nano Banana 3-style Visual & Scene Studio (Pro) */
+$("openNanoBananaBtn").onclick = () => {
+  if(!requirePro()) return;
+  $("nanoBananaModal").hidden = false;
+  renderNanoBananaCanvas();
+};
+
+function renderNanoBananaCanvas(){
+  const canvas = $("nbCanvas"); if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const topic = $("nbPromptIn").value.trim() || "סטודיו ויז'ואלי מתקדם";
+  const style = $("nbStyleSel").value;
+  const accent = $("nbAccentSel").value;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if(style === "clean-editorial"){
+    ctx.fillStyle = "#f5f6f8"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = accent; ctx.fillRect(36, 36, 10, canvas.height - 72);
+    ctx.fillStyle = "#14171f";
+  } else if(style === "bold-poster"){
+    ctx.fillStyle = "#0c0e12"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(520, 130, 125, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+  } else if(style === "warm-craft"){
+    ctx.fillStyle = "#1b1512"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+    ctx.fillStyle = "#f7f2ee";
+  } else {
+    ctx.fillStyle = "#111318"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = accent; ctx.fillRect(0, canvas.height - 8, canvas.width, 8);
+    ctx.fillStyle = "#f1f3f7";
+  }
+
+  ctx.font = "800 28px Heebo, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText(topic.slice(0, 42), canvas.width - 64, 118);
+  ctx.font = "500 16px Heebo, sans-serif";
+  ctx.fillStyle = style === "clean-editorial" ? "#464e62" : "#b4bccf";
+  ctx.fillText("סגנון: " + style + " • Vino code pro Visual Studio", canvas.width - 64, 156);
+}
+
+$("nbRenderBtn").onclick = renderNanoBananaCanvas;
+$("nbPromptIn").oninput = renderNanoBananaCanvas;
+$("nbStyleSel").onchange = renderNanoBananaCanvas;
+$("nbAccentSel").onchange = renderNanoBananaCanvas;
+
+$("nbEmbedSiteBtn").onclick = () => {
+  renderNanoBananaCanvas();
+  const dataUrl = $("nbCanvas").toDataURL("image/png");
+  S.files["index.html"] = S.files["index.html"].replace("</body>", `  <div style="text-align:center;margin:20px"><img src="${dataUrl}" alt="יצירה ויזואלית" style="max-width:640px;width:100%;border-radius:12px;border:1px solid #2e3442"></div>\n</body>`);
+  $("nanoBananaModal").hidden = true;
+  save(); renderFiles(); renderPreview(); logTerm("Embedded Nano Banana 3 visual card.");
+};
+
+/* Accessibility & Israeli Law */
+$("a11yBtn").onclick = () => {
+  S.highContrast = !S.highContrast;
+  S.fontSize = S.highContrast ? 17 : 15;
+  document.documentElement.dataset.contrast = S.highContrast ? "high" : "studio";
+  document.documentElement.style.fontSize = S.fontSize + "px";
+  save();
+};
+
+const LEGAL_TEXTS = {
+  a11y: { title: "הצהרת נגישות — תקן ישראלי 5568", body: "האתר תומך בנגישות תקן 5568 (ניווט מקלדת, ARIA, ניגודיות גבוהה והגדלת גופן)." },
+  privacy: { title: "מדיניות פרטיות", body: "הנתונים נשמרים מקומית בדפדפן וניתנים למחיקה מלאה בכל עת." },
+  terms: { title: "תקנון וביטול עסקה", body: "ל-Vino code זמין ניסיון של 7 ימים. מסלול Vino code pro בתשלום (חינם לבעלים). זכות ביטול עסקה בהתאם לחוק הגנת הצרכן." },
+  cancel: { title: "ביטול מנוי מיידי", body: "אין חיובים פעילים בחשבון." }
+};
+
+document.querySelectorAll("[data-legal]").forEach(btn => {
+  btn.onclick = () => {
+    const k = btn.dataset.legal;
+    $("infoTitle").textContent = LEGAL_TEXTS[k].title;
+    $("infoBody").textContent = LEGAL_TEXTS[k].body;
+    $("infoModal").hidden = false;
+  };
+});
+
+/* Boot */
+if(S.highContrast){ document.documentElement.dataset.contrast = "high"; document.documentElement.style.fontSize = S.fontSize + "px"; }
+updateAccessUI();
+renderAccountCard();
+renderSidebarLists();
+renderMsgs();
+if(S.mode !== "chat") setMode(S.mode);
+})();
+</script>
+</body>
+</html>

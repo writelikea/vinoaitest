@@ -1,27 +1,3 @@
-הנה קובץ `index.html` המלא, המעודכן והנקי של **Vino AI Studio**, שנבנה לפי כל הדרישות שלך:
-
-### מה תוקן ונבנה בקוד:
-
-* **כפתור הורדה שעובד תמיד בחלונית התצוגה:** כפתור **הורד index.html** נמצא בראש חלונית התצוגה המקדימה, ומוריד בכל רגע את הגרסה המלאה והמעודכנת של האתר שמוצג (כולל השינויים האחרונים או הקוד שנערך).
-* **בניית אתרים חיה (בלי להדפיס קוד בצ'אט):** כשאומרים לו לבנות או לערוך אתר, האתר נבנה ומוצג מיד בתצוגה החיה (`iframe`) לצד הצ'אט, ובצ'אט מופיעה הודעת אישור נקייה. אם תרצה לראות או לערוך קוד ידנית, יש כפתור **קוד** נפרד בראש חלונית התצוגה.
-* **ממשק נקי בלי עומס כפתורים:** הוסר כפתור "צור תמונה" הנפרד והוסר חלון הפעלת הסקילים הידני. פשוט מבקשים בצ'אט (`"צור תמונה של..."` או `"בנה אתר..."`) והמערכת מזהה אוטומטית ומבצעת.
-* **סקילים מובנים + הורדת סקיל מ-GitHub בצ'אט:** כל הסקילים (עיצוב RTL מוקפד, אנימציות CSS נקיות, נגישות, טפסים חכמים ומבנה שיווקי) כבר מובנים אוטומטית ב-AI. בנוסף, אם מדביקים בצ'אט קישור GitHub (למשל `[https://github.com/](https://github.com/)...` או `[raw.githubusercontent.com/](https://raw.githubusercontent.com/)...`) וכותבים להוריד/להשתמש בו — הוא מוריד אותו, שומר אותו קבוע ומשתמש בו בכל הבקשות הבאות.
-* **חיבור Google אמיתי:** מוגדר עם Google Identity Services (כולל שדה הגדרה נוח ל-`GOOGLE_CLIENT_ID` והסבר ברור על דומיין מאושר), ושומר היסטוריית שיחות נפרדת לכל חשבון.
-* **גישה מלאה חינם + פאנל ניהול פרטי:**
-* חשבון הבעלים `fordktoplay@gmail.com` מקבל אוטומטית גישה מלאה בחינם לכל המסלולים (Vino, Vino code, Vino code pro) ולפאנל הניהול.
-* פאנל הניהול נגיש רק לבעלים (`fordktoplay@gmail.com`) ומאומת עם הסיסמה שהגדרת, ומציג נתונים מקומיים (שיחות, הודעות, קבצים, סקילים מ-GitHub וביקורים בדפדפן זה — עם הערה ברורה שספירת גולשים אמיתית מכל העולם דורשת חיבור לשרת/אנליטיקה חיצונית).
-
-
-* **ללא אזכור השם דניאל קוטליאר:** הוסר לחלוטין מהקוד, מהפוטר ומתגיות ה-meta.
-
-### מה כדאי לשים לב אליו (שקיפות מלאה):
-
-1. **Google Sign-In:** מכיוון שהקובץ מתארח אצלך ב-GitHub Pages (`writelikea.github.io` כפי שרואים בשורת הכתובת בצילום המסך), תוכל להיכנס ל-Google Cloud Console, ליצור **OAuth Client ID (Web)**, להוסיף את `[https://writelikea.github.io](https://writelikea.github.io)` תחת **Authorized JavaScript origins**, ולהדביק את ה-Client ID במשתנה `GOOGLE_CLIENT_ID` שבראש הסקריפט (או להזין אותו ישירות בהגדרות).
-2. **ספירת מבקרים:** בדפדפן טהור ללא שרת חיצוני, המונה סופר ביקורים בדפדפן הנוכחי (`localStorage`). כדי לספור מבקרים מכל העולם בזמן אמת יש לחבר בעתיד שירות חיצוני כמו Firebase או Google Analytics.
-
----
-
-```html
 <!doctype html>
 <html lang="he" dir="rtl">
   <head>
@@ -121,7 +97,7 @@
 
       /* סרגל צד */
       .sb {
-        width: 280px;
+        width: 250px;
         background: var(--sb);
         border-left: 1px solid var(--bd);
         display: flex;
@@ -130,10 +106,10 @@
       }
 
       .sb-top {
-        padding: 14px;
+        padding: 12px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
         border-bottom: 1px solid var(--bd);
       }
 
@@ -150,7 +126,7 @@
 
       .brand {
         font-weight: 800;
-        font-size: 1.08rem;
+        font-size: 1rem;
         display: flex;
         align-items: center;
         gap: 8px;
@@ -158,16 +134,16 @@
       }
 
       .gem {
-        width: 12px;
-        height: 12px;
+        width: 11px;
+        height: 11px;
         border-radius: 4px;
         background: linear-gradient(135deg, var(--ac), var(--ac2));
         box-shadow: 0 0 10px var(--ac);
       }
 
       .badge {
-        font-size: 0.7rem;
-        padding: 2px 8px;
+        font-size: 0.68rem;
+        padding: 2px 7px;
         border-radius: 99px;
         font-weight: 800;
         background: var(--card2);
@@ -186,9 +162,9 @@
       .btn-pro,
       .btn-x {
         border-radius: 8px;
-        padding: 7px 12px;
+        padding: 6px 11px;
         cursor: pointer;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-weight: 700;
         border: 1px solid var(--bd);
         background: var(--card2);
@@ -233,15 +209,15 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 6px;
-        padding: 10px 12px 4px;
+        padding: 8px 10px 4px;
       }
 
       .tab {
         background: none;
         border: 1px solid var(--bd);
         border-radius: 7px;
-        padding: 6px;
-        font-size: 0.78rem;
+        padding: 5px;
+        font-size: 0.76rem;
         font-weight: 700;
         color: var(--mute);
         cursor: pointer;
@@ -256,7 +232,7 @@
       .list {
         flex: 1;
         overflow-y: auto;
-        padding: 6px 12px;
+        padding: 6px 10px;
         display: flex;
         flex-direction: column;
         gap: 4px;
@@ -266,11 +242,11 @@
         display: flex;
         align-items: center;
         gap: 6px;
-        padding: 8px 10px;
+        padding: 7px 9px;
         border-radius: 8px;
         border: 1px solid transparent;
         cursor: pointer;
-        font-size: 0.83rem;
+        font-size: 0.82rem;
         color: var(--mute);
       }
 
@@ -293,7 +269,7 @@
         border: 0;
         color: var(--mute);
         cursor: pointer;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         padding: 2px 6px;
         border-radius: 5px;
       }
@@ -304,8 +280,8 @@
       }
 
       .av {
-        width: 30px;
-        height: 30px;
+        width: 28px;
+        height: 28px;
         border-radius: 50%;
         background: linear-gradient(135deg, #4285f4, #34a853);
         color: #ffffff;
@@ -314,7 +290,7 @@
         place-items: center;
         flex-shrink: 0;
         overflow: hidden;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
 
       .av img {
@@ -326,15 +302,15 @@
       .sb-user {
         display: flex;
         align-items: center;
-        gap: 10px;
-        margin: 8px 12px 12px;
+        gap: 8px;
+        margin: 8px 10px 10px;
         padding: 8px 10px;
         border-radius: 10px;
         background: var(--card);
         border: 1px solid var(--bd);
         cursor: pointer;
         font-weight: 700;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
 
       /* אזור עבודה מרכזי */
@@ -362,9 +338,8 @@
       }
 
       .chatcol {
-        flex: 0 0 44%;
-        max-width: 580px;
-        min-width: 320px;
+        flex: 1;
+        min-width: 340px;
         display: flex;
         flex-direction: column;
         min-height: 0;
@@ -373,10 +348,10 @@
       .msgs {
         flex: 1;
         overflow-y: auto;
-        padding: 18px 16px;
+        padding: 18px 20px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
       }
 
       .msg {
@@ -437,8 +412,8 @@
       }
 
       .chip img {
-        width: 30px;
-        height: 30px;
+        width: 28px;
+        height: 28px;
         object-fit: cover;
         border-radius: 5px;
       }
@@ -446,7 +421,7 @@
       .comp {
         border-top: 1px solid var(--bd);
         background: var(--sb);
-        padding: 12px 16px;
+        padding: 12px 18px;
       }
 
       .comp > div {
@@ -454,7 +429,7 @@
         margin: 0 auto;
         background: var(--card);
         border: 1px solid var(--bd);
-        border-radius: 18px;
+        border-radius: 16px;
         padding: 10px 12px;
         display: flex;
         flex-direction: column;
@@ -466,18 +441,18 @@
         border: 0;
         resize: none;
         outline: 0;
-        min-height: 44px;
+        min-height: 42px;
         width: 100%;
       }
 
-      /* חלונית תצוגה מקדימה / Artifacts */
+      /* חלונית מראה האתר / תצוגה מקדימה */
       .prevcol {
-        flex: 1;
+        flex: 1.15;
+        min-width: 360px;
         display: flex;
         flex-direction: column;
-        min-width: 0;
         background: var(--sb);
-        border-inline-end: 1px solid var(--bd);
+        border-inline-start: 1px solid var(--bd);
       }
 
       .pbar {
@@ -551,8 +526,8 @@
       }
 
       .busy i {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         border: 3px solid rgba(255, 255, 255, 0.2);
         border-top-color: var(--ac);
@@ -572,19 +547,19 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 14px;
-        padding: 24px;
-        max-width: 520px;
+        gap: 12px;
+        padding: 20px;
+        max-width: 500px;
       }
 
       .empty h1 {
-        font-size: 1.85rem;
+        font-size: 1.75rem;
         font-weight: 800;
       }
 
       .empty-gem {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         border-radius: 12px;
         background: linear-gradient(135deg, var(--ac), var(--ac2));
         box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
@@ -593,7 +568,7 @@
       .sugs {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 10px;
+        gap: 8px;
         width: 100%;
       }
 
@@ -601,11 +576,11 @@
         background: var(--card);
         border: 1px solid var(--bd);
         border-radius: 12px;
-        padding: 13px;
+        padding: 12px;
         cursor: pointer;
         text-align: right;
         font-weight: 600;
-        font-size: 0.85rem;
+        font-size: 0.84rem;
       }
 
       .sug:hover {
@@ -689,13 +664,7 @@
         border: 1px solid var(--bd);
         border-radius: 8px;
         padding: 8px 10px;
-        font-size: 0.85rem;
-      }
-
-      .g2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        font-size: 0.84rem;
       }
 
       .g3 {
@@ -716,7 +685,7 @@
         gap: 6px;
       }
 
-      @media (max-width: 980px) {
+      @media (max-width: 1050px) {
         .sb {
           position: fixed;
           top: 0;
@@ -737,7 +706,6 @@
 
         .chatcol {
           flex: 1;
-          max-width: none;
           min-width: 0;
         }
 
@@ -746,7 +714,6 @@
           display: none;
         }
 
-        .g2,
         .g3 {
           grid-template-columns: 1fr;
         }
@@ -779,11 +746,11 @@
         </div>
         <div class="tabs">
           <button class="tab on" id="tabChats">שיחות (<span id="chatCnt">0</span>)</button>
-          <button class="tab" id="tabItems">קבצים ומדיה (<span id="itemCnt">0</span>)</button>
+          <button class="tab" id="tabItems">קבצים (<span id="itemCnt">0</span>)</button>
         </div>
         <div class="list" id="chatList"></div>
         <div class="list" id="itemList" hidden></div>
-        <div class="row" style="padding: 8px 12px">
+        <div class="row" style="padding: 8px 10px">
           <button class="btn-x" id="delAll" style="flex: 1">נקה היסטוריה</button>
         </div>
         <button class="sb-user" id="sbUser">
@@ -799,8 +766,9 @@
             <button class="btn" id="menuBtn" aria-label="תפריט">☰</button>
             <div class="mtabs" role="tablist">
               <button class="tab on" id="paneChat" role="tab">צ'אט</button>
-              <button class="tab" id="panePrev" role="tab">תצוגה מקדימה</button>
+              <button class="tab" id="panePrev" role="tab">מראה האתר</button>
             </div>
+            <button class="btn" id="showPrevBtn" hidden>הצג מראה האתר</button>
           </div>
           <div class="row">
             <button class="btn" id="adminBtn" hidden>פאנל ניהול</button>
@@ -844,8 +812,8 @@
             </div>
           </section>
 
-          <!-- תצוגה חיה / Artifacts -->
-          <section class="prevcol" aria-label="תצוגה מקדימה">
+          <!-- חלונית מראה האתר -->
+          <section class="prevcol" id="prevCol" aria-label="מראה האתר">
             <div class="pbar">
               <span class="row">
                 <button class="btn" id="undoBtn" title="גרסה קודמת">↶</button>
@@ -858,10 +826,11 @@
                 <button class="btn" id="upSite">העלה מדיה</button>
                 <input type="file" id="siteIn" multiple hidden accept="image/*,video/*,audio/*" />
                 <button class="btn-p" id="dl">הורד index.html</button>
+                <button class="btn-x" id="hidePrevBtn" title="הסר את חלונית מראה האתר מהמסך">הסר מראה אתר</button>
               </span>
             </div>
             <div class="stage" id="stage">
-              <iframe id="frame" title="תצוגה חיה של האתר" sandbox="allow-scripts"></iframe>
+              <iframe id="frame" title="מראה האתר" sandbox="allow-scripts"></iframe>
               <div class="busy" id="busy" hidden role="status">
                 <i></i>
                 <span id="busyTxt">בונה את האתר...</span>
@@ -1010,10 +979,7 @@
       (function () {
         "use strict";
 
-        /* =====================================================================
-           1. הגדרות ראשיות ובעלים
-           ===================================================================== */
-        var DEFAULT_GOOGLE_CLIENT_ID = ""; // הדבק כאן את ה-Client ID מ-Google Cloud Console
+        var DEFAULT_GOOGLE_CLIENT_ID = "";
         var OWNER_EMAIL = "fordktoplay@gmail.com";
         var OWNER_PASS_HASH = "w1538641608";
 
@@ -1023,7 +989,6 @@
           return "w" + Math.abs(h);
         }
 
-        // חישוב חד-פעמי של הסיסמה שהוגדרה לאימות בעלים
         OWNER_PASS_HASH = hashPass("tQ7bqBw!Q?/BceS");
 
         var $ = function (id) {
@@ -1074,9 +1039,6 @@
           });
         }
 
-        /* =====================================================================
-           2. State — ניהול מצב, ביקורים והרשאות בעלים
-           ===================================================================== */
         var state = {
           tier: "vino",
           ownerUnlocked: false,
@@ -1091,6 +1053,7 @@
           githubSkills: [],
           siteHtml: "",
           hasSite: false,
+          previewHidden: false,
           history: [],
           hIdx: -1,
           systemPrompt:
@@ -1164,9 +1127,27 @@
           );
         }
 
-        /* =====================================================================
-           3. סקילים מובנים + הורדת סקילים מ-GitHub בצ'אט
-           ===================================================================== */
+        /* הסרה והחזרה של חלונית מראה האתר */
+        function applyPreviewVisibility() {
+          var hidden = !!state.previewHidden;
+          $("prevCol").hidden = hidden;
+          $("showPrevBtn").hidden = !hidden;
+          if (!hidden) pane("prev");
+          else pane("chat");
+        }
+
+        $("hidePrevBtn").onclick = function () {
+          state.previewHidden = true;
+          save();
+          applyPreviewVisibility();
+        };
+
+        $("showPrevBtn").onclick = function () {
+          state.previewHidden = false;
+          save();
+          applyPreviewVisibility();
+        };
+
         var BUILTIN_SKILLS_PROMPT =
           "\n\nBuilt-in Web & Design Standards (always active):\n" +
           "- Use clean Hebrew RTL (dir='rtl' lang='he') and modern Heebo typography when writing Hebrew.\n" +
@@ -1222,9 +1203,6 @@
             });
         }
 
-        /* =====================================================================
-           4. AI Engine — צ'אט, תמונות ובניית אתרים אמיתית
-           ===================================================================== */
         function sysPrompt() {
           var tierNote =
             state.tier === "code"
@@ -1437,8 +1415,10 @@
         }
 
         function handleSiteRequest(req) {
+          state.previewHidden = false;
+          applyPreviewVisibility();
           var edit = !!state.hasSite && !/אתר חדש|מחדש|^\s*(בנה|צור)\s*(לי\s*)?אתר/i.test(req);
-          setBusy(true, edit ? "מעדכן את האתר בתצוגה..." : "בונה את האתר בתצוגה...");
+          setBusy(true, edit ? "מעדכן את האתר במראה האתר..." : "בונה את האתר במראה האתר...");
           return aiBuildOrEditSite(req, edit)
             .then(function (html) {
               if (html) {
@@ -1446,8 +1426,8 @@
                 pane("prev");
                 setBusy(false);
                 return edit
-                  ? "עדכנתי את האתר. תוכל לראות את השינוי בתצוגה המקדימה ולהוריד את הקובץ."
-                  : "האתר נבנה ומוצג כעת בתצוגה המקדימה לצד הצ'אט. לחץ על 'הורד index.html' כדי לשמור אותו.";
+                  ? "עדכנתי את האתר. תוכל לראות את השינוי במראה האתר ולהוריד את הקובץ."
+                  : "האתר נבנה ומוצג כעת במראה האתר לצד הצ'אט. לחץ על 'הורד index.html' כדי לשמור אותו.";
               }
               if (edit) {
                 var localMsg = localSiteEdit(req);
@@ -1456,7 +1436,7 @@
                   pane("prev");
                   return localMsg;
                 }
-                return "לא הצלחתי לעדכן דרך שרת ה-AI כרגע. נסה שוב בעוד רגע או ערוך ידנית דרך כפתור 'קוד' למעלה.";
+                return "לא הצלחתי לעדכן דרך שרת ה-AI כרגע. נסה שוב בעוד רגע או ערוך ידנית דרך כפתור 'קוד'.";
               }
               var cleanTitle =
                 req
@@ -1470,7 +1450,7 @@
               commitSite(buildDefaultSite(cleanTitle, accent));
               pane("prev");
               setBusy(false);
-              return 'בניתי את האתר "' + cleanTitle + '" והצגתי אותו בחלונית התצוגה המקדימה.';
+              return 'בניתי את האתר "' + cleanTitle + '" והצגתי אותו במראה האתר.';
             })
             .catch(function () {
               setBusy(false);
@@ -1478,9 +1458,6 @@
             });
         }
 
-        /* =====================================================================
-           5. Live Preview — תצוגה חיה, היסטוריה והורדת index.html
-           ===================================================================== */
         var EMPTY_PREVIEW =
           '<!DOCTYPE html><html lang="he" dir="rtl"><body style="margin:0;display:grid;place-items:center;height:100vh;background:#090d16;color:#94a3b8;font-family:Heebo,sans-serif;text-align:center;padding:24px"><div><div style="font-size:1.6rem;font-weight:800;color:#f8fafc;margin-bottom:8px">Vino Preview</div><p>בקש בצ\'אט לבנות אתר, והוא יופיע כאן מיד.<br>תוכל להוריד את הקובץ המלא בכל שלב מכפתור ההורדה למעלה.</p></div></body></html>';
 
@@ -1566,6 +1543,9 @@
         };
 
         $("panePrev").onclick = function () {
+          state.previewHidden = false;
+          save();
+          applyPreviewVisibility();
           pane("prev");
         };
 
@@ -1585,7 +1565,6 @@
           $("codeBtn").textContent = "קוד";
         };
 
-        // הורדה ישירה של האתר שמוצג בחלונית התצוגה המקדימה
         $("dl").onclick = function () {
           var currentHtml = !$("codePane").hidden ? $("code").value : state.siteHtml;
           if (!currentHtml || !currentHtml.trim()) {
@@ -1604,9 +1583,6 @@
           }, 1000);
         };
 
-        /* =====================================================================
-           6. Chat — שליחת הודעות, זיהוי תמונות, אתרים וסקילים מ-GitHub
-           ===================================================================== */
         function renderEmpty(box) {
           var name = state.user && state.user.name ? state.user.name.split(" ")[0] : "";
           box.innerHTML =
@@ -1709,7 +1685,6 @@
           lists();
           render();
 
-          // 1. זיהוי בקשה להורדת סקיל מ-GitHub
           var ghMatch = txt.match(/https?:\/\/(?:raw\.)?github(?:usercontent)?\.com\/[^\s]+/i);
           if (ghMatch && /סקיל|skill|הורד|תוריד|תשתמש|טען|import/i.test(txt)) {
             var waitGh = { who: "Vino", text: "מוריד את הסקיל מ-GitHub..." };
@@ -1735,7 +1710,6 @@
             return;
           }
 
-          // 2. זיהוי בקשה ליצירת תמונה
           if (/^(צור|תיצור|צייר|תצייר|תמונה\s+של|generate\s+image)/i.test(txt)) {
             var waitImg = { who: "Vino", text: "יוצר תמונה לפי הבקשה..." };
             c.msgs.push(waitImg);
@@ -1757,13 +1731,12 @@
             return;
           }
 
-          // 3. זיהוי בקשה לבניית אתר או עריכת אתר קיים
           var siteW = /אתר|דף\s*נחיתה|website|landing\s*page/i.test(txt);
           var editW =
             /הוסף|שנה|תחליף|צבע|כותרת|הסר|מחק|טופס|מחיר|שאלות|כפתור|טקסט|עדכן|תקן|עיצוב|תפריט|לוגו|גלריה/i.test(txt);
 
           if (siteW || (state.hasSite && editW)) {
-            var w0 = { who: "Vino", text: "בונה את האתר בתצוגה המקדימה..." };
+            var w0 = { who: "Vino", text: "בונה את האתר במראה האתר..." };
             c.msgs.push(w0);
             render();
             handleSiteRequest(txt).then(function (msg) {
@@ -1774,7 +1747,6 @@
             return;
           }
 
-          // 4. שיחה רגילה / שאלה / קבצים
           var ctx = atts
             .map(function (a) {
               return a.text ? "\n[קובץ " + a.name + "]\n" + a.text : "";
@@ -1799,9 +1771,6 @@
           }
         };
 
-        /* =====================================================================
-           7. קבצים ומדיה
-           ===================================================================== */
         function pend() {
           var s = $("pending");
           s.innerHTML = "";
@@ -1834,6 +1803,8 @@
               };
               state.items.unshift(it);
               if (toSite && it.dataUrl) {
+                state.previewHidden = false;
+                applyPreviewVisibility();
                 var tag =
                   it.type.indexOf("image/") === 0
                     ? '<img src="' +
@@ -1880,9 +1851,6 @@
           e.target.value = "";
         };
 
-        /* =====================================================================
-           8. סרגל צד, מסלולים (חינם לבעלים) והתחברות אמיתית ל-Google
-           ===================================================================== */
         $("menuBtn").onclick = function () {
           $("sb").classList.toggle("open");
         };
@@ -2023,7 +1991,6 @@
           save();
         };
 
-        /* Google Identity Services */
         function parseJwt(t) {
           try {
             var b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
@@ -2154,10 +2121,6 @@
           };
         });
 
-        /* =====================================================================
-           9. סטודיו Pro (פתוח בחינם לבעלים)
-           ===================================================================== */
-        var actx = null;
         var beat = null;
 
         function stopAudio() {
@@ -2229,6 +2192,8 @@
 
         $("proEmbed").onclick = function () {
           if (!isOwner()) return;
+          state.previewHidden = false;
+          applyPreviewVisibility();
           var s = state.siteHtml || buildDefaultSite("האתר שלי", "#38bdf8");
           var idx = s.lastIndexOf("</main>");
           if (idx < 0) idx = s.lastIndexOf("</body>");
@@ -2243,9 +2208,6 @@
           pane("prev");
         };
 
-        /* =====================================================================
-           10. פאנל ניהול פרטי לבעלים (fordktoplay@gmail.com)
-           ===================================================================== */
         var adminSessionVerified = false;
 
         function openAdminModal() {
@@ -2306,7 +2268,6 @@
 
         $("adminBtn").onclick = requestOwnerAuth;
 
-        // קיצור דרך סודי לפתיחת אימות בעלים (5 לחיצות על הלוגו או Ctrl+Alt+V)
         var logoClicks = 0;
         $("logo").onclick = function () {
           if (++logoClicks >= 5) {
@@ -2342,9 +2303,6 @@
           });
         };
 
-        /* =====================================================================
-           11. אתחול המערכת
-           ===================================================================== */
         applyTheme();
         updateTierUI();
         gCard();
@@ -2354,11 +2312,9 @@
         initHistory();
         syncSite();
         updateHist();
-        pane("chat");
+        applyPreviewVisibility();
         initGoogle(0);
       })();
     </script>
   </body>
 </html>
-
-```
